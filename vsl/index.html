@@ -197,16 +197,30 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var player = null, started = false, unlocked = false, timer = null;
-  var milestones = { 25: false, 50: false, 75: false };
+  // Marcos de retenção: cada um dispara 1 evento VSL_<n> no Pixel e no GA4 (25/50/75 mantêm os nomes antigos)
+  var MILESTONES = [10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90];
 
   var saved = readStore();
   var maxWatched = saved.maxWatched || 0;
+  var sent = saved.sent || {};   // marcos já enviados, guardados para não duplicar em revisitas
 
   function readStore() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
   }
   function writeStore(data) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) { /* modo anônimo: segue sem salvar */ }
+  }
+  function save() {
+    writeStore({ maxWatched: maxWatched, unlocked: unlocked, sent: sent });
+  }
+  function fmtTime(sec) {
+    var s = Math.floor(sec);
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function videoParams(pct) {
+    var p = { porcentagem: Math.round(pct), segundo: Math.floor(maxWatched), minuto: fmtTime(maxWatched) };
+    if (player && player.getDuration) p.duracao = Math.round(player.getDuration());
+    return p;
   }
   function track(event, params) {
     if (window.fbq) fbq('trackCustom', event, params || {});
@@ -236,9 +250,14 @@
     $('btn-comprar').href = checkoutUrl();
     $('oferta').hidden = false;
     $('aviso').hidden = true;
-    writeStore({ maxWatched: maxWatched, unlocked: true });
+    if (reason === 'assistiu' && !sent.completo) {
+      sent.completo = true;
+      track('VSL_Completo', videoParams(100));
+    } else if (reason === 'falha_youtube') {
+      track('VSL_Falha', { motivo: reason });   // separado para não inflar o VSL_Completo
+    }
+    save();
     if (reason !== 'revisita') {
-      track('VSL_Completo', { motivo: reason });
       $('oferta').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
@@ -255,13 +274,13 @@
     }
     if (t > maxWatched) {
       maxWatched = t;
-      writeStore({ maxWatched: maxWatched, unlocked: unlocked });
+      save();
     }
 
     var pct = (maxWatched / dur) * 100;
     $('bar').style.width = Math.min(pct, 100) + '%';
-    Object.keys(milestones).forEach(function (m) {
-      if (!milestones[m] && pct >= +m) { milestones[m] = true; track('VSL_' + m); }
+    MILESTONES.forEach(function (m) {
+      if (!sent[m] && pct >= m) { sent[m] = true; save(); track('VSL_' + m, videoParams(m)); }
     });
     if (t >= dur - END_MARGIN) {
       unlock('assistiu');
@@ -307,7 +326,7 @@
     if (started) return;
     started = true;
     $('ov-start').hidden = true;
-    track('VSL_Play');
+    if (!sent.play) { sent.play = true; save(); track('VSL_Play'); }
     if (window.YT && YT.Player) { createPlayer(); return; }
     window.onYouTubeIframeAPIReady = createPlayer;
     var s = document.createElement('script');
