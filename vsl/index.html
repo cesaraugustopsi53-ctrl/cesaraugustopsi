@@ -119,7 +119,7 @@
   }
 
   /* OFERTA (liberada no fim do vídeo) */
-  .oferta { padding: 8px 0 48px; }
+  .oferta { padding: 24px 0 48px; }
   .oferta[hidden] { display: none; }
   .oferta-card {
     max-width: 540px; margin: 0 auto;
@@ -140,8 +140,11 @@
     transition: opacity 0.2s;
   }
   .btn-primary:hover { opacity: 0.9; }
+  .preco-parcela { font-size: 1.1rem; font-weight: 600; color: var(--verde); line-height: 1.1; }
+  .preco-parcela strong { font-size: 2.4rem; font-weight: 800; color: var(--dourado); }
+  .preco-vista { font-size: 0.92rem; color: var(--cinza); margin: 4px 0 18px; }
   .parcelas { font-size: 0.9rem; color: var(--cinza); margin-top: 12px; }
-  .seguro { font-size: 0.78rem; color: var(--cinza); margin-top: 6px; }
+  .seguro { font-size: 0.78rem; color: var(--cinza); margin-top: 12px; }
   @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
   /* PROVAS SOCIAIS */
@@ -218,22 +221,22 @@
         <p class="overlay-hint">Continuar assistindo</p>
       </div>
       <div class="overlay" id="ov-end" hidden>
-        <p class="overlay-txt">Seu acesso foi <em>liberado</em> logo abaixo.</p>
+        <p class="overlay-txt">Seu acesso está <em>logo abaixo</em>.</p>
       </div>
     </div>
     <div class="progress"><div class="progress-bar" id="bar"></div></div>
 
-    <p class="aviso" id="aviso">O botão para entrar no curso aparece ao final do vídeo.</p>
   </div>
 </section>
 
-<section class="oferta" id="oferta" hidden>
+<section class="oferta" id="oferta">
   <div class="container">
     <div class="oferta-card">
       <h2>Comece agora a sua reconstrução</h2>
+      <p class="preco-parcela">12x de <strong>R$42,52</strong></p>
+      <p class="preco-vista">ou R$387,90 à vista</p>
       <a href="#" class="btn-primary" id="btn-comprar">Quero entrar no Reconstrução Masculina</a>
-      <p class="parcelas">12x de R$42,52 ou R$387,90 à vista</p>
-      <p class="seguro">Pagamento 100% seguro via Hotmart</p>
+      <p class="seguro">Garantia incondicional de 7 dias · Pagamento seguro via Hotmart</p>
     </div>
   </div>
 </section>
@@ -345,7 +348,6 @@
     unlocked = true;
     $('btn-comprar').href = checkoutUrl('btn-vsl');
     $('oferta').hidden = false;
-    $('aviso').hidden = true;
     if (reason === 'assistiu' && !sent.completo) {
       sent.completo = true;
       track('VSL_Completo', videoParams(100));
@@ -528,6 +530,7 @@
 
   if (saved.unlocked) unlock('revisita');
   if (maxWatched > 0 && !saved.unlocked) $('ov-hint').textContent = 'Ele continua de onde você parou';
+  $('btn-comprar').href = checkoutUrl('btn-vsl');   // botão visível desde o início
   loadPlayer();
 })();
 </script>
