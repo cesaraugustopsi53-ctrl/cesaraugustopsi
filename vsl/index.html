@@ -78,11 +78,18 @@
     background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 100%);
   }
   .overlay[hidden] { display: none; }
-  .overlay-start {
-    background:
-      linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 100%),
-      url('../img/casamento.jpeg') center / cover;
+  .player { background: #000 url('../img/casamento.jpeg') center / cover; }
+  /* Vídeo já rodando sem som por trás: o overlay só convida a ligar o áudio */
+  .overlay-start { background: rgba(0,0,0,0.5); gap: 10px; }
+  .som-btn {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--dourado); color: #fff;
+    font-weight: 800; font-size: clamp(0.95rem, 3vw, 1.1rem);
+    padding: 14px 22px; border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+    animation: pulse 2s infinite;
   }
+  .som-btn svg { width: 24px; height: 24px; fill: #fff; flex-shrink: 0; }
   .overlay-txt {
     font-size: clamp(1rem, 3.4vw, 1.3rem); font-weight: 800;
     text-align: center; line-height: 1.35;
@@ -137,6 +144,51 @@
   .seguro { font-size: 0.78rem; color: var(--cinza); margin-top: 6px; }
   @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
+  /* PROVAS SOCIAIS */
+  .provas { background: var(--bege); color: var(--texto); padding: 52px 0 44px; text-align: center; }
+  .provas-num { font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 800; color: var(--dourado); line-height: 1; }
+  .provas h2 { font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 800; color: var(--verde); line-height: 1.25; margin: 8px 0 10px; }
+  .provas-sub { font-size: 0.95rem; color: var(--cinza); margin-bottom: 28px; }
+  .provas-grid { columns: 2; column-gap: 14px; text-align: left; }
+  .provas-grid img {
+    width: 100%; display: block; break-inside: avoid; margin-bottom: 14px;
+    border-radius: 12px; border: 1.5px solid rgba(201,168,76,0.45);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08); background: #fff;
+  }
+  @media (max-width: 560px) { .provas-grid { columns: 1; } }
+  .provas-voltar {
+    display: inline-block; margin-top: 18px;
+    color: var(--verde); font-weight: 700; font-size: 0.95rem;
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+
+  /* POPUP DE SAÍDA */
+  .saida {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(10,20,15,0.78);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .saida[hidden] { display: none; }
+  .saida-card {
+    position: relative; max-width: 460px; width: 100%;
+    background: var(--bege); color: var(--texto);
+    border-radius: 18px; padding: 34px 24px 22px; text-align: center;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.45);
+    animation: aparecer 0.35s ease;
+  }
+  .saida-x {
+    position: absolute; top: 8px; right: 12px;
+    background: none; border: 0; font-size: 1.8rem; line-height: 1;
+    color: var(--cinza); cursor: pointer; padding: 6px;
+  }
+  .saida-over { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dourado); margin-bottom: 10px; }
+  .saida-card h2 { font-size: 1.3rem; font-weight: 800; color: var(--verde); line-height: 1.28; margin-bottom: 12px; }
+  .saida-txt { font-size: 0.95rem; color: var(--texto); margin-bottom: 20px; }
+  .saida-voltar {
+    margin-top: 14px; background: none; border: 0; cursor: pointer;
+    font-family: inherit; font-size: 0.88rem; color: var(--cinza); text-decoration: underline;
+  }
+
   footer { padding: 24px 20px 32px; text-align: center; }
   footer p { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.8; }
   footer a { color: rgba(255,255,255,0.6); }
@@ -154,9 +206,12 @@
       <div id="yt"></div>
       <div class="shield" id="shield"></div>
       <div class="overlay overlay-start" id="ov-start">
-        <p class="overlay-txt">Ela ficou.<br><em>Ainda há tempo</em> de se tornar<br>o homem que ela merece.</p>
-        <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-        <p class="overlay-hint">Clique para assistir com som</p>
+        <p class="overlay-txt">Seu vídeo <em>já começou</em></p>
+        <div class="som-btn">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5l5 5m0-5l-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span>Clique para ouvir</span>
+        </div>
+        <p class="overlay-hint" id="ov-hint">Ele vai recomeçar do início com som</p>
       </div>
       <div class="overlay" id="ov-pause" hidden>
         <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
@@ -183,6 +238,42 @@
   </div>
 </section>
 
+<section class="provas">
+  <div class="container">
+    <p class="provas-num">+800</p>
+    <h2>homens transformados e casamentos restaurados</h2>
+    <p class="provas-sub">Prints reais de mensagens que recebo de alunos e das esposas deles.</p>
+    <div class="provas-grid">
+      <img loading="lazy" src="../img/dep-1.jpeg" alt="Depoimento de aluno após 3 aulas">
+      <img loading="lazy" src="../img/mais-dep-03-esposa.jpeg" alt="Esposa relatando a mudança do marido">
+      <img loading="lazy" src="../img/dep-novo-3-traicao-reconstrucao.jpeg" alt="Depois de trair, reconstruindo o casamento">
+      <img loading="lazy" src="../img/dep-2.jpeg" alt="Depoimento de esposa">
+      <img loading="lazy" src="../img/dep-novo-5-23-anos.jpeg" alt="23 anos de casamento em reconstrução">
+      <img loading="lazy" src="../img/dep-3.jpeg" alt="Recuperando o casamento">
+      <img loading="lazy" src="../img/dep-novo-4-traicao-recente.jpeg" alt="Reconstrução começando dias após a traição">
+      <img loading="lazy" src="../img/IMG_2521.JPEG" alt="Melhorei em muitos aspectos">
+      <img loading="lazy" src="../img/mais-dep-13-caderno.jpeg" alt="Caderno de anotações de um aluno">
+      <img loading="lazy" src="../img/mais-dep-08.jpeg" alt="Consegui dar espaço para ela conversar">
+      <img loading="lazy" src="../img/mais-dep-02.jpeg" alt="Mudou minha mente e minha vida">
+      <img loading="lazy" src="../img/mais-dep-07.jpeg" alt="Tenho me tornado um homem melhor">
+    </div>
+    <a href="#player" class="provas-voltar" id="provas-voltar">Volte ao vídeo e assista até o final</a>
+  </div>
+</section>
+
+<div class="saida" id="saida" hidden role="dialog" aria-modal="true" aria-labelledby="saida-tit">
+  <div class="saida-card">
+    <button type="button" class="saida-x" id="saida-x" aria-label="Fechar">&times;</button>
+    <p class="saida-over">Espera, antes de sair</p>
+    <h2 id="saida-tit">Você não precisa descobrir sozinho como reconquistar a confiança dela.</h2>
+    <p class="saida-txt">Mais de 800 homens já usaram o Reconstrução Masculina para voltar a ser o homem em quem a esposa confia.</p>
+    <a href="#" class="btn-primary" id="btn-saida">Quero entrar no Reconstrução Masculina</a>
+    <p class="parcelas">12x de R$42,52 ou R$387,90 à vista</p>
+    <p class="seguro">Garantia incondicional de 7 dias · Pagamento seguro via Hotmart</p>
+    <button type="button" class="saida-voltar" id="saida-voltar">Prefiro terminar de assistir o vídeo</button>
+  </div>
+</div>
+
 <footer>
   <p>César Augusto · Terapeuta masculino e psicanalista<br><a href="../privacidade.html">Política de privacidade</a></p>
 </footer>
@@ -197,7 +288,9 @@
   var API_TIMEOUT_MS = 10000;  // se o YouTube não carregar, libera o botão pra não perder a venda
 
   var $ = function (id) { return document.getElementById(id); };
-  var player = null, started = false, unlocked = false, timer = null;
+  // started = a pessoa clicou para ouvir. Antes disso o vídeo roda mudo (autoplay) e não conta retenção.
+  var player = null, ready = false, started = false, unlocked = false, timer = null;
+  var exitShown = false, resumeAfterExit = false;
   // Marcos de retenção: cada um dispara 1 evento VSL_<n> no Pixel e no GA4 (25/50/75 mantêm os nomes antigos)
   var MILESTONES = [10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90];
 
@@ -229,7 +322,7 @@
   }
 
   // Repassa as UTMs do anúncio para o checkout da Hotmart
-  function checkoutUrl() {
+  function checkoutUrl(origem) {
     var incoming = new URLSearchParams(location.search);
     var out = new URLSearchParams({
       off: 'ov4si51p',
@@ -242,13 +335,15 @@
     incoming.forEach(function (value, key) {
       if (/^(utm_|src$|sck$|fbclid$)/.test(key)) out.set(key, value);
     });
+    // src diz de qual botão veio a venda (fim do vídeo ou popup de saída) sem apagar a UTM do anúncio
+    if (!incoming.has('src')) out.set('src', origem || 'btn-vsl');
     return CHECKOUT + '?' + out.toString();
   }
 
   function unlock(reason) {
     if (unlocked) return;
     unlocked = true;
-    $('btn-comprar').href = checkoutUrl();
+    $('btn-comprar').href = checkoutUrl('btn-vsl');
     $('oferta').hidden = false;
     $('aviso').hidden = true;
     if (reason === 'assistiu' && !sent.completo) {
@@ -264,7 +359,7 @@
   }
 
   function tick() {
-    if (!player || !player.getDuration) return;
+    if (!started || !player || !player.getDuration) return;
     var dur = player.getDuration();
     var t = player.getCurrentTime();
     if (!dur) return;
@@ -298,29 +393,54 @@
   function onState(e) {
     var S = YT.PlayerState;
     if (e.data === S.PLAYING) {
+      if (!started && !sent.autoplay) { sent.autoplay = true; save(); track('VSL_Autoplay'); }
       $('ov-pause').hidden = true;
       if (!timer) timer = setInterval(tick, 500);
-    } else if (e.data === S.PAUSED && !unlocked) {
+    } else if (e.data === S.PAUSED && started && !unlocked) {
       $('ov-pause').hidden = false;
     } else if (e.data === S.ENDED) {
+      if (!started) { player.seekTo(0, true); player.playVideo(); return; }  // prévia muda em loop
       unlock('assistiu');
       endScreen();
     }
+  }
+
+  // Liga o som e volta para o ponto certo (início, ou onde parou numa revisita)
+  function playWithSound() {
+    player.unMute();
+    player.setVolume(100);
+    player.seekTo(maxWatched, true);
+    player.playVideo();
   }
 
   function createPlayer() {
     player = new YT.Player('yt', {
       videoId: VIDEO_ID,
       playerVars: {
-        autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0,
+        autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0,
         modestbranding: 1, playsinline: 1, iv_load_policy: 3,
         start: Math.floor(maxWatched)
       },
       events: {
-        onReady: function (e) { e.target.playVideo(); },
+        onReady: function (e) {
+          ready = true;
+          if (started) { playWithSound(); return; }   // clicou antes do player terminar de carregar
+          e.target.mute();
+          e.target.playVideo();
+        },
         onStateChange: onState
       }
     });
+  }
+
+  // Carrega o YouTube assim que a página abre, para o vídeo já começar mudo
+  function loadPlayer() {
+    if (window.YT && YT.Player) { createPlayer(); return; }
+    window.onYouTubeIframeAPIReady = createPlayer;
+    var s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(s);
+    setTimeout(function () { if (!ready) unlock('falha_youtube'); }, API_TIMEOUT_MS);
   }
 
   function start() {
@@ -328,15 +448,11 @@
     started = true;
     $('ov-start').hidden = true;
     if (!sent.play) { sent.play = true; save(); track('VSL_Play'); }
-    if (window.YT && YT.Player) { createPlayer(); return; }
-    window.onYouTubeIframeAPIReady = createPlayer;
-    var s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(s);
-    setTimeout(function () { if (!player) unlock('falha_youtube'); }, API_TIMEOUT_MS);
+    if (ready) playWithSound();
   }
 
   function togglePlay() {
+    if (!started) { start(); return; }
     if (!player || !player.getPlayerState || unlocked) return;
     if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
     else player.playVideo();
@@ -345,13 +461,74 @@
   $('ov-start').addEventListener('click', start);
   $('ov-pause').addEventListener('click', togglePlay);
   $('shield').addEventListener('click', togglePlay);
-  $('btn-comprar').addEventListener('click', function () {
-    if (window.fbq) fbq('track', 'InitiateCheckout');
-    if (window.gtag) gtag('event', 'begin_checkout', { origem: 'vsl' });
+  function onCheckoutClick(origem) {
+    return function () {
+      if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: origem });
+      if (window.gtag) gtag('event', 'begin_checkout', { origem: origem });
+    };
+  }
+  $('btn-comprar').addEventListener('click', onCheckoutClick('vsl'));
+  $('btn-saida').addEventListener('click', onCheckoutClick('popup_saida'));
+
+  // ── POPUP DE SAÍDA: aparece 1x por visita, quando a pessoa tenta sair ──
+  var EXIT_KEY = 'rm_vsl_saida';
+  var EXIT_ARM_MS = 5000;   // não dispara nos primeiros segundos (mouse ainda entrando na página)
+  var exitArmed = false;
+
+  function exitAlreadyShown() {
+    try { return sessionStorage.getItem(EXIT_KEY) === '1'; } catch (e) { return exitShown; }
+  }
+
+  function showExit(origem) {
+    if (exitShown || exitAlreadyShown()) return;
+    exitShown = true;
+    try { sessionStorage.setItem(EXIT_KEY, '1'); } catch (e) { /* segue */ }
+    $('btn-saida').href = checkoutUrl('btn-saida');
+    resumeAfterExit = started && player && player.getPlayerState &&
+      player.getPlayerState() === YT.PlayerState.PLAYING;
+    if (resumeAfterExit) player.pauseVideo();
+    $('saida').hidden = false;
+    var dur = player && player.getDuration ? player.getDuration() : 0;
+    var params = videoParams(dur ? (maxWatched / dur) * 100 : 0);
+    params.origem = origem;
+    track('VSL_Popup_Saida', params);
+  }
+
+  function closeExit() {
+    $('saida').hidden = true;
+    if (resumeAfterExit && player && player.playVideo) player.playVideo();
+  }
+
+  $('saida-x').addEventListener('click', closeExit);
+  $('saida-voltar').addEventListener('click', closeExit);
+  $('saida').addEventListener('click', function (e) { if (e.target === this) closeExit(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('saida').hidden) closeExit(); });
+
+  setTimeout(function () { exitArmed = true; }, EXIT_ARM_MS);
+
+  // Computador: mouse saindo pelo topo da janela (indo para a aba, barra de endereço ou fechar)
+  document.addEventListener('mouseout', function (e) {
+    if (exitArmed && !e.relatedTarget && e.clientY <= 0) showExit('mouse');
+  });
+
+  // Celular: botão voltar. Cria 1 passo extra no histórico; ao voltar, mostra o popup.
+  // Depois do popup, o próximo "voltar" sai normalmente.
+  if (!exitAlreadyShown() && window.history && history.pushState) {
+    history.pushState({ vslSaida: true }, '');
+    window.addEventListener('popstate', function () {
+      if (!exitShown) showExit('voltar');
+    });
+  }
+
+  // Link "volte ao vídeo" sem mexer no histórico (não pode disparar o popstate)
+  $('provas-voltar').addEventListener('click', function (e) {
+    e.preventDefault();
+    $('player').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   if (saved.unlocked) unlock('revisita');
-  if (maxWatched > 0 && !saved.unlocked) $('ov-start').querySelector('.overlay-hint').textContent = 'Continuar de onde parou';
+  if (maxWatched > 0 && !saved.unlocked) $('ov-hint').textContent = 'Ele continua de onde você parou';
+  loadPlayer();
 })();
 </script>
 

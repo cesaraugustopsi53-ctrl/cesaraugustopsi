@@ -21,6 +21,13 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500&display=swap" rel="stylesheet">
 
 
+  <!-- Meta Pixel (mesmo da VSL: 991122353694142) -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','991122353694142',(function(){var d={};try{var k='rm_xid',v=localStorage.getItem(k);if(!v){v=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(k,v);}d.external_id=v;}catch(e){}return d;})());
+    fbq('track','PageView');
+  </script>
+
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VS98RGD9JY"></script>
   <script>
@@ -407,6 +414,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=991122353694142&ev=PageView&noscript=1" alt=""/></noscript>
 
 <!-- HEADER -->
 <header>
@@ -912,6 +920,27 @@ document.querySelectorAll('.faq-question').forEach(function(btn) {
 });
 var firstFaq = document.querySelector('.faq-item');
 if (firstFaq) firstFaq.classList.add('open');
+</script>
+
+<script>
+// Checkout Hotmart: InitiateCheckout no Pixel + repassa UTMs do anúncio (tráfego pago) para a venda
+(function () {
+  var incoming = new URLSearchParams(location.search);
+  var temAnuncio = false;
+  incoming.forEach(function (v, k) { if (/^(utm_|fbclid$)/.test(k)) temAnuncio = true; });
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) {
+    var url = new URL(a.href);
+    var botao = url.searchParams.get('utm_content') || 'site';
+    if (temAnuncio) {
+      incoming.forEach(function (v, k) { if (/^(utm_|src$|sck$|fbclid$)/.test(k)) url.searchParams.set(k, v); });
+      if (!incoming.has('src')) url.searchParams.set('src', botao);
+      a.href = url.toString();
+    }
+    a.addEventListener('click', function () {
+      if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: botao });
+    });
+  });
+})();
 </script>
 
 </body>
