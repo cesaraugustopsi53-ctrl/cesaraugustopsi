@@ -69,7 +69,24 @@
     background: #000;
     box-shadow: 0 8px 32px rgba(0,0,0,0.35);
   }
-  .player iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .capa {
+    position: absolute; inset: 0; z-index: 2; border: 0; cursor: pointer;
+    background: rgba(0,0,0,0.28); color: #fff; font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+  .capa[hidden] { display: none; }
+  .capa-play {
+    width: 78px; height: 78px; border-radius: 50%;
+    background: var(--dourado); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.45); animation: pulse 2s infinite;
+  }
+  .capa-play svg { width: 32px; height: 32px; fill: #fff; margin-left: 5px; }
+  .capa-txt { font-weight: 800; font-size: 1.05rem; text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.55); }
+    50% { box-shadow: 0 0 0 16px rgba(201,168,76,0); }
+  }
   .restante { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.75); }
   .restante strong { color: var(--dourado); }
   .progress { height: 5px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-top: 10px; overflow: hidden; }
@@ -168,7 +185,11 @@
     <p class="sub">Assista a este vídeo até o final. Ele mostra o caminho para você se tornar um homem confiável novamente.</p>
 
     <div class="player" id="player">
-      <div id="yt"></div>
+      <video id="video" src="video/vsl.mp4" poster="video/poster.jpg" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture></video>
+      <button type="button" class="capa" id="capa" aria-label="Assistir ao vídeo">
+        <span class="capa-play"><svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg></span>
+        <span class="capa-txt">Clique para assistir</span>
+      </button>
     </div>
     <div class="progress"><div class="progress-bar" id="bar"></div></div>
     <p class="restante" id="restante">Clique no play para assistir</p>
@@ -230,16 +251,14 @@
 
 <script>
 (function () {
-  var VIDEO_ID = 'pdxydVN07Tw';
   var CHECKOUT = 'https://pay.hotmart.com/K106821212I';
   var STORE_KEY = 'rm_vsl_v1';
   var SEEK_TOLERANCE = 2;      // segundos que o player pode adiantar sozinho sem contar como pulo
-  var END_MARGIN = 2;          // libera o botão nos últimos segundos, antes da tela final do YouTube
-  var API_TIMEOUT_MS = 10000;  // se o YouTube não carregar, libera o botão pra não perder a venda
+  var END_MARGIN = 2;          // conta como vídeo completo nos últimos 2 segundos
 
   var $ = function (id) { return document.getElementById(id); };
   // started = a pessoa deu play pela primeira vez
-  var player = null, ready = false, started = false, unlocked = false, timer = null;
+  var player = $('video'), started = false, unlocked = false;   // vídeo hospedado no próprio site
   var exitShown = false, resumeAfterExit = false;
   // Marcos de retenção: cada um dispara 1 evento VSL_<n> no Pixel e no GA4 (25/50/75 mantêm os nomes antigos)
   var MILESTONES = [10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90];
@@ -263,7 +282,7 @@
   }
   function videoParams(pct) {
     var p = { porcentagem: Math.round(pct), segundo: Math.floor(maxWatched), minuto: fmtTime(maxWatched) };
-    if (player && player.getDuration) p.duracao = Math.round(player.getDuration());
+    if (player.duration && isFinite(player.duration)) p.duracao = Math.round(player.duration);
     return p;
   }
   function track(event, params) {
@@ -298,7 +317,7 @@
     if (reason === 'assistiu' && !sent.completo) {
       sent.completo = true;
       track('VSL_Completo', videoParams(100));
-    } else if (reason === 'falha_youtube') {
+    } else if (reason === 'falha_video') {
       track('VSL_Falha', { motivo: reason });   // separado para não inflar o VSL_Completo
     }
     save();
@@ -315,10 +334,9 @@
   }
 
   function tick() {
-    if (!player || !player.getDuration) return;
-    var dur = player.getDuration();
-    var t = player.getCurrentTime();
-    if (!dur) return;
+    var dur = player.duration;
+    var t = player.currentTime;
+    if (!dur || !isFinite(dur)) return;
 
     // Retenção conta só o que foi assistido em sequência (pular para frente não conta)
     if (t > maxWatched && t <= maxWatched + SEEK_TOLERANCE) {
@@ -335,50 +353,33 @@
     if (maxWatched >= dur - END_MARGIN) unlock('assistiu');
   }
 
-  function onState(e) {
-    var S = YT.PlayerState;
-    if (e.data === S.PLAYING) {
+  function setupVideo() {
+    function onMeta() {
+      var dur = player.duration;
+      if (!dur || !isFinite(dur) || started) return;
+      var retomar = !saved.unlocked && maxWatched > 5 && maxWatched < dur - END_MARGIN;
+      if (retomar) player.currentTime = maxWatched;   // revisita continua de onde parou
+      $('restante').innerHTML = retomar
+        ? 'Clique no play para continuar de onde parou'
+        : 'Clique no play · vídeo de <strong>' + fmtTime(dur) + '</strong>';
+    }
+    player.addEventListener('loadedmetadata', onMeta);
+    if (player.readyState >= 1) onMeta();   // metadados já carregados antes deste script rodar
+    player.addEventListener('play', function () {
+      $('capa').hidden = true;
       if (!started) {
         started = true;
         if (!sent.play) { sent.play = true; save(); track('VSL_Play'); }
       }
-      if (!timer) timer = setInterval(tick, 500);
-    } else if (e.data === S.ENDED) {
       tick();
-      showRemaining(1, 1);
-    }
-  }
-
-  function createPlayer() {
-    player = new YT.Player('yt', {
-      videoId: VIDEO_ID,
-      playerVars: {
-        autoplay: 0, controls: 1, rel: 0, fs: 1,
-        modestbranding: 1, playsinline: 1, iv_load_policy: 3,
-        start: saved.unlocked ? 0 : Math.floor(maxWatched)   // revisita continua de onde parou
-      },
-      events: {
-        onReady: function (e) {
-          ready = true;
-          var dur = e.target.getDuration();
-          if (dur) {
-            $('restante').innerHTML = maxWatched > 5 && !saved.unlocked
-              ? 'Clique no play para continuar de onde parou'
-              : 'Clique no play · vídeo de <strong>' + fmtTime(dur) + '</strong>';
-          }
-        },
-        onStateChange: onState
-      }
     });
-  }
-
-  function loadPlayer() {
-    if (window.YT && YT.Player) { createPlayer(); return; }
-    window.onYouTubeIframeAPIReady = createPlayer;
-    var s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(s);
-    setTimeout(function () { if (!ready) unlock('falha_youtube'); }, API_TIMEOUT_MS);
+    player.addEventListener('timeupdate', tick);
+    player.addEventListener('ended', function () { tick(); showRemaining(1, 1); });
+    player.addEventListener('error', function () { unlock('falha_video'); });
+    $('capa').addEventListener('click', function () {
+      var p = player.play();
+      if (p && p.catch) p.catch(function () { /* navegador bloqueou: controles nativos continuam disponíveis */ });
+    });
   }
 
   function onCheckoutClick(origem) {
@@ -404,11 +405,10 @@
     exitShown = true;
     try { sessionStorage.setItem(EXIT_KEY, '1'); } catch (e) { /* segue */ }
     $('btn-saida').href = checkoutUrl('btn-saida');
-    resumeAfterExit = started && player && player.getPlayerState &&
-      player.getPlayerState() === YT.PlayerState.PLAYING;
-    if (resumeAfterExit) player.pauseVideo();
+    resumeAfterExit = started && !player.paused;
+    if (resumeAfterExit) player.pause();
     $('saida').hidden = false;
-    var dur = player && player.getDuration ? player.getDuration() : 0;
+    var dur = isFinite(player.duration) ? player.duration : 0;
     var params = videoParams(dur ? (maxWatched / dur) * 100 : 0);
     params.origem = origem;
     track('VSL_Popup_Saida', params);
@@ -416,7 +416,7 @@
 
   function closeExit() {
     $('saida').hidden = true;
-    if (resumeAfterExit && player && player.playVideo) player.playVideo();
+    if (resumeAfterExit) player.play();
   }
 
   $('saida-x').addEventListener('click', closeExit);
@@ -448,7 +448,7 @@
 
   if (saved.unlocked) unlock('revisita');
   $('btn-comprar').href = checkoutUrl('btn-vsl');   // botão visível desde o início
-  loadPlayer();
+  setupVideo();
 })();
 </script>
 
