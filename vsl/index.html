@@ -70,46 +70,8 @@
     box-shadow: 0 8px 32px rgba(0,0,0,0.35);
   }
   .player iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .shield { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
-  .overlay {
-    position: absolute; inset: 0; z-index: 3;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 16px; padding: 24px 20px; cursor: pointer;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.75) 100%);
-  }
-  .overlay[hidden] { display: none; }
-  .player { background: #000 url('../img/casamento.jpeg') center / cover; }
-  /* Vídeo já rodando sem som por trás: o overlay só convida a ligar o áudio */
-  .overlay-start { background: rgba(0,0,0,0.5); gap: 10px; }
-  .som-btn {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--dourado); color: #fff;
-    font-weight: 800; font-size: clamp(0.95rem, 3vw, 1.1rem);
-    padding: 14px 22px; border-radius: 50px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.45);
-    animation: pulse 2s infinite;
-  }
-  .som-btn svg { width: 24px; height: 24px; fill: #fff; flex-shrink: 0; }
-  .overlay-txt {
-    font-size: clamp(1rem, 3.4vw, 1.3rem); font-weight: 800;
-    text-align: center; line-height: 1.35;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
-  }
-  .overlay-txt em { color: var(--dourado); font-style: normal; }
-  .play-btn {
-    width: 72px; height: 72px; border-radius: 50%;
-    background: rgba(201,168,76,0.92);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.45);
-    animation: pulse 2s infinite;
-  }
-  .play-btn svg { width: 30px; height: 30px; fill: #fff; margin-left: 5px; }
-  .overlay-hint { font-size: 0.78rem; color: rgba(255,255,255,0.75); letter-spacing: 0.06em; text-transform: uppercase; }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.55); }
-    50% { box-shadow: 0 0 0 16px rgba(201,168,76,0); }
-  }
-
+  .restante { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: rgba(255,255,255,0.75); }
+  .restante strong { color: var(--dourado); }
   .progress { height: 5px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-top: 10px; overflow: hidden; }
   .progress-bar { height: 100%; width: 0; background: var(--dourado); transition: width 0.5s linear; }
 
@@ -207,24 +169,9 @@
 
     <div class="player" id="player">
       <div id="yt"></div>
-      <div class="shield" id="shield"></div>
-      <div class="overlay overlay-start" id="ov-start">
-        <p class="overlay-txt">Seu vídeo <em>já começou</em></p>
-        <div class="som-btn">
-          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.5l5 5m0-5l-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-          <span>Clique para ouvir</span>
-        </div>
-        <p class="overlay-hint" id="ov-hint">Ele vai recomeçar do início com som</p>
-      </div>
-      <div class="overlay" id="ov-pause" hidden>
-        <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-        <p class="overlay-hint">Continuar assistindo</p>
-      </div>
-      <div class="overlay" id="ov-end" hidden>
-        <p class="overlay-txt">Seu acesso está <em>logo abaixo</em>.</p>
-      </div>
     </div>
     <div class="progress"><div class="progress-bar" id="bar"></div></div>
+    <p class="restante" id="restante">Clique no play para assistir</p>
 
   </div>
 </section>
@@ -291,7 +238,7 @@
   var API_TIMEOUT_MS = 10000;  // se o YouTube não carregar, libera o botão pra não perder a venda
 
   var $ = function (id) { return document.getElementById(id); };
-  // started = a pessoa clicou para ouvir. Antes disso o vídeo roda mudo (autoplay) e não conta retenção.
+  // started = a pessoa deu play pela primeira vez
   var player = null, ready = false, started = false, unlocked = false, timer = null;
   var exitShown = false, resumeAfterExit = false;
   // Marcos de retenção: cada um dispara 1 evento VSL_<n> no Pixel e no GA4 (25/50/75 mantêm os nomes antigos)
@@ -360,82 +307,71 @@
     }
   }
 
+  function showRemaining(dur, t) {
+    var falta = Math.max(0, dur - t);
+    $('restante').innerHTML = falta > 1
+      ? 'Faltam <strong>' + fmtTime(falta) + '</strong> para o vídeo acabar'
+      : 'Vídeo concluído';
+  }
+
   function tick() {
-    if (!started || !player || !player.getDuration) return;
+    if (!player || !player.getDuration) return;
     var dur = player.getDuration();
     var t = player.getCurrentTime();
     if (!dur) return;
 
-    if (t > maxWatched + SEEK_TOLERANCE) {
-      player.seekTo(maxWatched, true);
-      return;
-    }
-    if (t > maxWatched) {
+    // Retenção conta só o que foi assistido em sequência (pular para frente não conta)
+    if (t > maxWatched && t <= maxWatched + SEEK_TOLERANCE) {
       maxWatched = t;
       save();
     }
+    $('bar').style.width = Math.min((t / dur) * 100, 100) + '%';
+    if (started) showRemaining(dur, t);
 
     var pct = (maxWatched / dur) * 100;
-    $('bar').style.width = Math.min(pct, 100) + '%';
     MILESTONES.forEach(function (m) {
       if (!sent[m] && pct >= m) { sent[m] = true; save(); track('VSL_' + m, videoParams(m)); }
     });
-    if (t >= dur - END_MARGIN) {
-      unlock('assistiu');
-      endScreen();
-    }
-  }
-
-  function endScreen() {
-    if (player && player.pauseVideo) player.pauseVideo();
-    $('ov-end').hidden = false;
-    $('ov-pause').hidden = true;
+    if (maxWatched >= dur - END_MARGIN) unlock('assistiu');
   }
 
   function onState(e) {
     var S = YT.PlayerState;
     if (e.data === S.PLAYING) {
-      if (!started && !sent.autoplay) { sent.autoplay = true; save(); track('VSL_Autoplay'); }
-      $('ov-pause').hidden = true;
+      if (!started) {
+        started = true;
+        if (!sent.play) { sent.play = true; save(); track('VSL_Play'); }
+      }
       if (!timer) timer = setInterval(tick, 500);
-    } else if (e.data === S.PAUSED && started && !unlocked) {
-      $('ov-pause').hidden = false;
     } else if (e.data === S.ENDED) {
-      if (!started) { player.seekTo(0, true); player.playVideo(); return; }  // prévia muda em loop
-      unlock('assistiu');
-      endScreen();
+      tick();
+      showRemaining(1, 1);
     }
-  }
-
-  // Liga o som e volta para o ponto certo (início, ou onde parou numa revisita)
-  function playWithSound() {
-    player.unMute();
-    player.setVolume(100);
-    player.seekTo(maxWatched, true);
-    player.playVideo();
   }
 
   function createPlayer() {
     player = new YT.Player('yt', {
       videoId: VIDEO_ID,
       playerVars: {
-        autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0,
+        autoplay: 0, controls: 1, rel: 0, fs: 1,
         modestbranding: 1, playsinline: 1, iv_load_policy: 3,
-        start: Math.floor(maxWatched)
+        start: saved.unlocked ? 0 : Math.floor(maxWatched)   // revisita continua de onde parou
       },
       events: {
         onReady: function (e) {
           ready = true;
-          if (started) { playWithSound(); return; }   // clicou antes do player terminar de carregar
-          e.target.mute();
-          e.target.playVideo();
+          var dur = e.target.getDuration();
+          if (dur) {
+            $('restante').innerHTML = maxWatched > 5 && !saved.unlocked
+              ? 'Clique no play para continuar de onde parou'
+              : 'Clique no play · vídeo de <strong>' + fmtTime(dur) + '</strong>';
+          }
         },
         onStateChange: onState
       }
     });
   }
 
-  // Carrega o YouTube assim que a página abre, para o vídeo já começar mudo
   function loadPlayer() {
     if (window.YT && YT.Player) { createPlayer(); return; }
     window.onYouTubeIframeAPIReady = createPlayer;
@@ -445,24 +381,6 @@
     setTimeout(function () { if (!ready) unlock('falha_youtube'); }, API_TIMEOUT_MS);
   }
 
-  function start() {
-    if (started) return;
-    started = true;
-    $('ov-start').hidden = true;
-    if (!sent.play) { sent.play = true; save(); track('VSL_Play'); }
-    if (ready) playWithSound();
-  }
-
-  function togglePlay() {
-    if (!started) { start(); return; }
-    if (!player || !player.getPlayerState || unlocked) return;
-    if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
-    else player.playVideo();
-  }
-
-  $('ov-start').addEventListener('click', start);
-  $('ov-pause').addEventListener('click', togglePlay);
-  $('shield').addEventListener('click', togglePlay);
   function onCheckoutClick(origem) {
     return function () {
       if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: origem });
@@ -529,7 +447,6 @@
   });
 
   if (saved.unlocked) unlock('revisita');
-  if (maxWatched > 0 && !saved.unlocked) $('ov-hint').textContent = 'Ele continua de onde você parou';
   $('btn-comprar').href = checkoutUrl('btn-vsl');   // botão visível desde o início
   loadPlayer();
 })();
