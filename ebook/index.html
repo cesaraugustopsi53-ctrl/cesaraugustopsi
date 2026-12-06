@@ -12,7 +12,7 @@
 
 <meta property="og:title" content="Depois da Traição · E-book de César Augusto">
 <meta property="og:description" content="O que precisa morrer em você para o seu casamento viver. Para ele e para ela. R$ 37,90.">
-<meta property="og:image" content="https://cesaraugustopsi.com.br/img/hero-cesar.jpg">
+<meta property="og:image" content="https://cesaraugustopsi.com.br/ebook/capa-depois-da-traicao.jpg">
 <meta property="og:url" content="https://cesaraugustopsi.com.br/ebook/">
 <meta property="og:type" content="website">
 
@@ -107,13 +107,8 @@
   .mini-proof span{font-size:13px;color:var(--dim)}
 
   /* Capa CSS */
-  .book{position:relative;width:min(300px,72vw);aspect-ratio:3/4.3;margin:0 auto;border-radius:4px 12px 12px 4px;background:linear-gradient(135deg,#1d1a14 0%,#0b0b0b 60%,#17130b 100%);box-shadow:-10px 0 0 -4px #070707,0 30px 60px rgba(0,0,0,.7),0 0 0 1px rgba(201,168,76,.35) inset;padding:34px 26px;display:flex;flex-direction:column;justify-content:space-between;transform:perspective(1200px) rotateY(-10deg)}
-  .book::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(201,168,76,.3)}
-  .book .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-  .book .t{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(36px,10vw,46px);line-height:.95}
-  .book .s{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.4}
-  .book .a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);border-top:1px solid rgba(201,168,76,.35);padding-top:12px}
-  @media(max-width:899px){.hero-grid>div:last-child{order:-1}.book{width:min(220px,58vw)}.book .t{font-size:34px}}
+  .cover{width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
+  @media(max-width:899px){.hero-grid>div:last-child{order:-1}.cover{max-width:300px;width:78vw}}
 
   /* Barra de confiança */
   .trust{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px}
@@ -286,14 +281,7 @@
         </div>
       </div>
       <div>
-        <div class="book" role="img" aria-label="Capa do e-book Depois da Traição">
-          <div class="k">E-book · 37 capítulos</div>
-          <div>
-            <div class="t">Depois da Traição</div>
-            <div class="s">O que precisa morrer em você para o seu casamento viver</div>
-          </div>
-          <div class="a">César Augusto</div>
-        </div>
+        <img class="cover" src="capa-depois-da-traicao.jpg" width="760" height="950" alt="Capa do e-book Depois da Traição" fetchpriority="high">
       </div>
     </div>
 
