@@ -3,6 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://connect.facebook.net">
+<link rel="preload" href="https://connect.facebook.net/en_US/fbevents.js" as="script">
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','991122353694142',(function(){var d={};try{var k='rm_xid',v=localStorage.getItem(k);if(!v){v=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(k,v);}d.external_id=v;}catch(e){}return d;})());
+  window.EBOOK_PARAMS={value:37.90,currency:'BRL',content_ids:['G106891361O'],content_type:'product',content_name:'Depois da Traição'};
+  fbq('track','PageView');
+  fbq('track','ViewContent',window.EBOOK_PARAMS);
+</script>
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#1B3A2D">
 <title>Depois da Traição · E-book de César Augusto</title>
@@ -18,19 +28,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
 
-<!-- Meta Pixel -->
-<script>
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init','991122353694142',(function(){var d={};try{var k='rm_xid',v=localStorage.getItem(k);if(!v){v=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(k,v);}d.external_id=v;}catch(e){}return d;})());
-  window.EBOOK_PARAMS={value:37.90,currency:'BRL',content_ids:['G106891361O'],content_type:'product',content_name:'Depois da Traição'};
-  fbq('track','PageView');
-  fbq('track','ViewContent',window.EBOOK_PARAMS);
-</script>
 
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VS98RGD9JY"></script>
+<!-- Google Analytics (carregado depois do load) -->
 <script>
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
@@ -38,7 +39,13 @@
   gtag('config','G-VS98RGD9JY');
 </script>
 <script>
-  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","vxds1uep01");
+  // Analytics e Clarity só carregam depois da página aberta, para não disputar a rede com o pixel (eventos ficam na fila até lá)
+  window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+  window.addEventListener("load",function(){
+    setTimeout(function(){
+      [["https://www.googletagmanager.com/gtag/js?id=G-VS98RGD9JY"],["https://www.clarity.ms/tag/vxds1uep01"]].forEach(function(u){var t=document.createElement("script");t.async=true;t.src=u[0];document.head.appendChild(t);});
+    },1200);
+  });
 </script>
 
 <style>
