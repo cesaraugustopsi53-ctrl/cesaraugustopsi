@@ -230,16 +230,6 @@
   footer a:hover{color:var(--gold2)}
 
   /* Checklist */
-  .self{display:grid;gap:10px;margin-top:24px;text-align:left}
-  .self label{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s}
-  .self input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:24px;height:24px;margin-top:1px;border:2px solid var(--gold);border-radius:7px;display:grid;place-content:center;cursor:pointer}
-  .self input::before{content:"";width:6px;height:11px;border:solid #141005;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
-  .self input:checked{background:var(--gold2)}
-  .self input:checked::before{opacity:1}
-  .self label:has(input:checked){border-color:var(--gold);background:linear-gradient(180deg,rgba(201,168,76,.10),var(--card))}
-  .self-out{margin-top:22px;padding:24px 20px;border:1px solid var(--gold);border-radius:var(--r);background:var(--gold-soft)}
-  .self-out p{font-family:var(--serif);font-style:italic;font-weight:600;font-size:28px;line-height:1.15;color:var(--gold2)}
-  .self-out .cta{margin-top:16px}
 
   /* É / não é */
   .fit{display:grid;gap:14px;margin-top:28px}
@@ -307,14 +297,12 @@
   .hero{background:var(--bg2)}
   .hero h1{color:var(--verde)}
   .cover{border-radius:0;box-shadow:none}
-  .price-card,.aud,.learn li,.toc details,.faq details,.stats div,.pbox,.steps li,.self label,.proof,.guar{box-shadow:0 4px 24px rgba(0,0,0,.06)}
+  .price-card,.aud,.learn li,.toc details,.faq details,.stats div,.pbox,.steps li,.proof,.guar{box-shadow:0 4px 24px rgba(0,0,0,.06)}
   .bg2{background:var(--bg2)}
   .truth,.fit div{background:#fff}
   .trust div{background:#fff}
   .quote-band{background:var(--verde);color:#fff}
   .quote-band cite{color:var(--gold);opacity:1}
-  .self input::before{border-color:#fff}
-  .self-out p{color:var(--verde)}
   .final{background:var(--verde);color:#fff}
   .final h2{color:#fff;font-family:inherit;font-style:normal;font-weight:800}
   .final .lead,.final .micro{color:rgba(255,255,255,.78)}
@@ -392,39 +380,8 @@
   </div>
 </section>
 
-<section class="bg2">
-  <div class="wrap narrow center">
-    <span class="eyebrow">Você se reconhece?</span>
-    <h2>Marque o que <em>você vive hoje</em></h2>
-    <p class="lead">Ninguém vai ver. É só para você.</p>
-    <div class="self" data-self>
-      <label><input type="checkbox">Você prometeu parar, parou uma semana e voltou</label>
-      <label><input type="checkbox">Ela traz a dor de volta e você não sabe como responder</label>
-      <label><input type="checkbox">Você não sabe explicar nem para si mesmo por que fez</label>
-      <label><input type="checkbox">Você parou, mas ela ainda não confia em você</label>
-      <label><input type="checkbox">Você vive uma vida dupla com a pornografia escondida</label>
-      <label><input type="checkbox">Você quer voltar a ser confiável, não só um homem que parou</label>
-    </div>
-    <p class="micro" style="margin-top:14px">É a esposa? O livro também foi escrito para você entender a cabeça dele.</p>
-    <div class="self-out" data-self-out hidden>
-      <p>Este livro foi escrito para você.</p>
-      <div class="cta">
-        <a class="btn buy" data-origem="checklist" href="https://pay.hotmart.com/G106891361O?checkoutMode=10&amp;bid=1796652450793">Quero ler agora</a>
-        <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- 2. CITAÇÃO -->
-<section class="quote-band">
-  <div class="wrap">
-    <blockquote>"Ela não está te atacando.<br>Ela está sangrando."</blockquote>
-    <cite>Capítulo 28 · Depois da Traição</cite>
-  </div>
-</section>
-
-<!-- 3. DEPOIMENTO -->
+<!-- 2. DEPOIMENTO -->
 <section id="depoimento">
   <div class="wrap narrow center">
     <span class="badge">Quem já leu · Mensagem real</span>
@@ -444,6 +401,15 @@
     </div>
   </div>
 </section>
+
+<!-- 3. CITAÇÃO -->
+<section class="quote-band">
+  <div class="wrap">
+    <blockquote>"Ela não está te atacando.<br>Ela está sangrando."</blockquote>
+    <cite>Capítulo 28 · Depois da Traição</cite>
+  </div>
+</section>
+
 
 <!-- 4. PARA QUEM -->
 <section class="bg2">
@@ -820,13 +786,6 @@
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=991122353694142&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
 
-<script>
-  (function(){
-    var box = document.querySelector('[data-self]'), out = document.querySelector('[data-self-out]');
-    if (!box || !out) return;
-    box.addEventListener('change', function(){ out.hidden = !box.querySelector('input:checked'); });
-  })();
-</script>
 <script>
   (function(){
     var a = document.querySelector('[data-amostra]');
