@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0E0E0E">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#1B3A2D">
 <title>Depois da Traição · E-book de César Augusto</title>
 <meta name="description" content="Depois da Traição: o que precisa morrer em você para o seu casamento viver. 73 páginas, 37 capítulos. Para o homem que traiu e para a mulher que foi traída. R$ 37,90 ou 7x de R$ 6,43.">
 <link rel="canonical" href="https://cesaraugustopsi.com.br/ebook/">
@@ -12,7 +12,7 @@
 
 <meta property="og:title" content="Depois da Traição · E-book de César Augusto">
 <meta property="og:description" content="O que precisa morrer em você para o seu casamento viver. Para ele e para ela. R$ 37,90.">
-<meta property="og:image" content="https://cesaraugustopsi.com.br/ebook/mockup-depois-da-traicao.jpg">
+<meta property="og:image" content="https://cesaraugustopsi.com.br/ebook/capa-clara.jpg">
 <meta property="og:url" content="https://cesaraugustopsi.com.br/ebook/">
 <meta property="og:type" content="website">
 
@@ -44,9 +44,10 @@
 <style>
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
   :root{
-    --bg:#0E0E0E;--bg2:#151515;--card:#1A1A1A;--line:#2A2A2A;
-    --txt:#FFFFFF;--muted:#B5B0A8;--dim:#8A857D;
-    --gold:#C9A84C;--gold2:#E2C77A;--gold-soft:rgba(201,168,76,.12);
+    --verde:#1B3A2D;--verde2:#122a20;
+    --bg:#EFEBE3;--bg2:#F5F0E8;--card:#FFFFFF;--line:rgba(27,58,45,.12);
+    --txt:#1B3A2D;--muted:#555E59;--dim:#7A817D;
+    --gold:#C9A84C;--gold2:#A8862F;--gold-soft:rgba(201,168,76,.14);
     --serif:'Cormorant Garamond',Georgia,serif;
     --r:16px;
   }
@@ -112,7 +113,7 @@
   @media(max-width:899px){.hero-grid>div:last-child{order:-1}.cover{max-width:300px;width:78vw}}
   .cover.mockup{border-radius:0;box-shadow:none;max-width:480px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
   @media(max-width:899px){.cover.mockup{max-width:330px;width:86vw;margin-bottom:-18px}}
-  .pbox-img{width:180px;height:auto;margin:-8px auto 6px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+  .pbox-img{width:150px;height:auto;margin:0 auto 14px;border-radius:4px;box-shadow:0 12px 26px rgba(27,58,45,.25)}
 
   /* Barra de confiança */
   .trust{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px}
@@ -290,6 +291,43 @@
   .sticky .sp span{font-size:12.5px;color:var(--muted)}
   .sticky .btn{width:auto;font-size:14.5px;padding:13px 16px;box-shadow:none;flex-shrink:0}
   @media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+
+  /* Tema Reconstrução Masculina */
+  html{color-scheme:light only}
+  body{background:var(--bg)}
+  h1,h2,h3{color:var(--verde)}
+  h2 em,h1 em{font-family:inherit;font-style:normal;font-weight:800;color:var(--gold2)}
+  .btn{background:var(--gold);color:#fff;border-radius:12px;box-shadow:none;font-weight:700}
+  .btn:hover{box-shadow:0 6px 20px rgba(201,168,76,.4)}
+  .btn-ghost{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+  .btn-ghost:hover{background:var(--verde);color:#fff;border-color:var(--verde)}
+  .top{background:var(--verde);border-bottom:0;box-shadow:0 2px 12px rgba(0,0,0,.15)}
+  .brand,.brand b{color:#fff}
+  .brand b{font-family:inherit;font-style:normal;font-weight:800;font-size:16px}
+  .hero{background:var(--bg2)}
+  .hero h1{color:var(--verde)}
+  .cover{border-radius:6px;box-shadow:0 24px 50px rgba(27,58,45,.28)}
+  .price-card,.aud,.learn li,.toc details,.faq details,.stats div,.pbox,.steps li,.self label,.proof,.guar{box-shadow:0 4px 24px rgba(0,0,0,.06)}
+  .bg2{background:var(--bg2)}
+  .truth,.fit div{background:#fff}
+  .trust div{background:#fff}
+  .quote-band{background:var(--verde);color:#fff}
+  .quote-band cite{color:var(--gold);opacity:1}
+  .self input::before{border-color:#fff}
+  .self-out p{color:var(--verde)}
+  .final{background:var(--verde);color:#fff}
+  .final h2{color:#fff;font-family:inherit;font-style:normal;font-weight:800}
+  .final .lead,.final .micro{color:rgba(255,255,255,.78)}
+  .final .steps-t{color:var(--gold)}
+  .final .steps li{color:var(--txt)}
+  .final .guar{background:#fff;color:var(--txt)}
+  .final .ps{color:rgba(255,255,255,.8)}
+  .final .ps b{color:#fff}
+  .sticky{background:var(--verde);border-top:0}
+  .sticky .sp b{color:#fff}
+  .sticky .sp span{color:rgba(255,255,255,.75)}
+  .peek img{box-shadow:0 14px 30px rgba(27,58,45,.18)}
+  footer{background:var(--bg)}
 </style>
 </head>
 <body>
@@ -339,7 +377,7 @@
         </div>
       </div>
       <div>
-        <img class="cover mockup" src="mockup-depois-da-traicao.jpg" width="900" height="1193" alt="E-book Depois da Traição, de César Augusto" fetchpriority="high">
+        <img class="cover" src="capa-clara.jpg" width="760" height="950" alt="Capa do e-book Depois da Traição, de César Augusto" fetchpriority="high">
       </div>
     </div>
 
@@ -653,7 +691,7 @@
         </div>
       </div>
       <div class="pbox">
-        <img class="pbox-img" src="mockup-depois-da-traicao.jpg" width="900" height="1193" loading="lazy" alt="E-book Depois da Traição">
+        <img class="pbox-img" src="capa-clara.jpg" width="760" height="950" loading="lazy" alt="Capa do e-book Depois da Traição">
         <div class="k">E-book</div>
         <div class="n">Depois da Traição</div>
         <div class="inst">7x de</div>
