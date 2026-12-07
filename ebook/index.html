@@ -12,7 +12,7 @@
 
 <meta property="og:title" content="Depois da Traição · E-book de César Augusto">
 <meta property="og:description" content="O que precisa morrer em você para o seu casamento viver. Para ele e para ela. R$ 37,90.">
-<meta property="og:image" content="https://cesaraugustopsi.com.br/ebook/capa-depois-da-traicao.jpg">
+<meta property="og:image" content="https://cesaraugustopsi.com.br/ebook/mockup-depois-da-traicao.jpg">
 <meta property="og:url" content="https://cesaraugustopsi.com.br/ebook/">
 <meta property="og:type" content="website">
 
@@ -110,6 +110,9 @@
   /* Capa CSS */
   .cover{width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.7)}
   @media(max-width:899px){.hero-grid>div:last-child{order:-1}.cover{max-width:300px;width:78vw}}
+  .cover.mockup{border-radius:0;box-shadow:none;max-width:480px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+  @media(max-width:899px){.cover.mockup{max-width:330px;width:86vw;margin-bottom:-18px}}
+  .pbox-img{width:180px;height:auto;margin:-8px auto 6px;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
 
   /* Barra de confiança */
   .trust{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:44px}
@@ -336,7 +339,7 @@
         </div>
       </div>
       <div>
-        <img class="cover" src="capa-depois-da-traicao.jpg" width="760" height="950" alt="Capa do e-book Depois da Traição" fetchpriority="high">
+        <img class="cover mockup" src="mockup-depois-da-traicao.jpg" width="900" height="1193" alt="E-book Depois da Traição, de César Augusto" fetchpriority="high">
       </div>
     </div>
 
@@ -650,6 +653,7 @@
         </div>
       </div>
       <div class="pbox">
+        <img class="pbox-img" src="mockup-depois-da-traicao.jpg" width="900" height="1193" loading="lazy" alt="E-book Depois da Traição">
         <div class="k">E-book</div>
         <div class="n">Depois da Traição</div>
         <div class="inst">7x de</div>
