@@ -351,7 +351,7 @@
       .sticky-bar{transition:transform .3s ease}
 
       @media (max-width:900px){
-        .hero-grid{grid-template-columns:1fr;gap:40px}
+        .hero-grid{display:flex;flex-direction:column;gap:0}.hero-grid>div:first-child{display:contents}.hero-grid>div:last-child{order:1;margin:24px 0 2px}.hero-price,.hero-note,.hero .cta,.hero-trust{order:2}
         .hero{padding-top:42px}
         .books,.pillars{grid-template-columns:1fr}
         .book-card .book{width:46%}
