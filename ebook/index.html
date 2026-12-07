@@ -224,12 +224,67 @@
   footer a{color:var(--muted);text-decoration:none;margin:0 8px}
   footer a:hover{color:var(--gold2)}
 
+  /* Checklist */
+  .self{display:grid;gap:10px;margin-top:24px;text-align:left}
+  .self label{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;font-weight:500;transition:border-color .15s,background .15s}
+  .self input{appearance:none;-webkit-appearance:none;flex-shrink:0;width:24px;height:24px;margin-top:1px;border:2px solid var(--gold);border-radius:7px;display:grid;place-content:center;cursor:pointer}
+  .self input::before{content:"";width:6px;height:11px;border:solid #141005;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+  .self input:checked{background:var(--gold2)}
+  .self input:checked::before{opacity:1}
+  .self label:has(input:checked){border-color:var(--gold);background:linear-gradient(180deg,rgba(201,168,76,.10),var(--card))}
+  .self-out{margin-top:22px;padding:24px 20px;border:1px solid var(--gold);border-radius:var(--r);background:var(--gold-soft)}
+  .self-out p{font-family:var(--serif);font-style:italic;font-weight:600;font-size:28px;line-height:1.15;color:var(--gold2)}
+  .self-out .cta{margin-top:16px}
+
+  /* É / não é */
+  .fit{display:grid;gap:14px;margin-top:28px}
+  @media(min-width:860px){.fit{grid-template-columns:1fr 1fr}}
+  .fit div{border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;background:var(--bg)}
+  .fit b{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+  .fit .sim b{color:var(--gold2)}
+  .fit .nao b{color:var(--dim)}
+  .fit p{font-size:17px}
+
+  /* Veja por dentro */
+  .peek{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 20px 14px;margin:28px -20px 0;scrollbar-width:none}
+  .peek::-webkit-scrollbar{display:none}
+  .peek figure{flex:0 0 78%;max-width:300px;scroll-snap-align:center}
+  @media(min-width:860px){.peek{justify-content:center;overflow:visible;margin:28px 0 0;padding:6px 0}.peek figure{flex:0 1 300px}}
+  .peek img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.55)}
+  .peek figcaption{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+  .peek-hint{font-size:13px;color:var(--dim);text-align:center;margin-top:4px}
+  @media(min-width:860px){.peek-hint{display:none}}
+
+  /* Pilha de valor */
+  .stack{max-width:560px;margin:28px auto 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .stack div{display:flex;justify-content:space-between;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--muted)}
+  .stack div b{color:var(--txt);white-space:nowrap}
+  .stack div:last-child{border-bottom:0;background:var(--gold-soft);color:var(--txt);font-weight:600}
+  .stack div:last-child b{color:var(--gold2);font-size:18px}
+  .perday{font-size:15px;color:var(--gold2);margin-top:10px;font-weight:600}
+
+  /* Prova na oferta */
+  .proof{max-width:560px;margin:24px auto 0;display:flex;gap:16px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .proof img{width:76px;height:96px;object-fit:cover;object-position:top;flex-shrink:0;border-radius:8px;border:1px solid var(--line)}
+  .proof>div{min-width:0}
+  .proof p{font-style:italic;margin:4px 0;font-size:16px}
+  .proof span{font-size:13px;color:var(--dim)}
+
+  /* Como funciona + P.S. */
+  .steps{list-style:none;display:grid;gap:10px;margin:26px auto 0;max-width:520px;text-align:left;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:16px}
+  .steps li::before{content:counter(s);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--gold);color:#141005;font-weight:800;display:grid;place-content:center;font-size:15px}
+  .steps-t{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:30px}
+  .final .guar{max-width:520px;margin:18px auto 0;text-align:left}
+  .ps{max-width:560px;margin:34px auto 0;text-align:left;display:grid;gap:14px;color:var(--muted);font-size:16.5px}
+  .ps b{color:var(--txt)}
+
   /* Barra fixa mobile */
   .sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(14,14,14,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
   .sticky .sp{flex:1;min-width:0;line-height:1.2}
-  .sticky .sp b{display:block;font-size:16px}
+  .sticky .sp b{display:block;font-size:15px}
   .sticky .sp span{font-size:12.5px;color:var(--muted)}
-  .sticky .btn{width:auto;font-size:15px;padding:13px 18px;box-shadow:none;flex-shrink:0}
+  .sticky .btn{width:auto;font-size:14.5px;padding:13px 16px;box-shadow:none;flex-shrink:0}
   @media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
 </style>
 </head>
@@ -268,9 +323,9 @@
           <div class="p3">Pix também aceito · Menos que um lanche para entender tudo</div>
         </div>
         <div class="cta">
-          <a class="btn buy" data-origem="hero" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora</a>
+          <a class="btn buy" data-origem="hero" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora · R$ 37,90</a>
+          <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
           <a class="btn btn-ghost" href="#sumario">Ver os 37 capítulos</a>
-          <p class="micro">Pagamento seguro via Hotmart · Acesso imediato no seu e-mail · 7 dias de garantia</p>
         </div>
         <p class="meta">73 páginas · 37 capítulos · 5 partes · PDF imediato</p>
         <div class="mini-proof">
@@ -293,6 +348,27 @@
   </div>
 </section>
 
+<section class="bg2">
+  <div class="wrap narrow center">
+    <span class="eyebrow">Você se reconhece?</span>
+    <h2>Marque o que <em>você vive hoje</em></h2>
+    <div class="self" data-self>
+      <label><input type="checkbox">Ele diz que parou, mas você continua sangrando todos os dias</label>
+      <label><input type="checkbox">Você não consegue parar de pensar no que descobriu</label>
+      <label><input type="checkbox">Você quer entender por que ele fez, por que mentiu, por que repetiu</label>
+      <label><input type="checkbox">Você já prometeu parar, parou uma semana e voltou</label>
+      <label><input type="checkbox">Ela traz a dor de volta e você não sabe como responder</label>
+    </div>
+    <div class="self-out" data-self-out hidden>
+      <p>Este livro foi escrito para você.</p>
+      <div class="cta">
+        <a class="btn buy" data-origem="checklist" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora · R$ 37,90</a>
+        <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 2. CITAÇÃO -->
 <section class="quote-band">
   <div class="wrap">
@@ -302,7 +378,7 @@
 </section>
 
 <!-- 3. DEPOIMENTO -->
-<section>
+<section id="depoimento">
   <div class="wrap narrow center">
     <span class="badge">Quem já leu · Mensagem real</span>
     <h2>"Eu sangro todos os dias. <em>Esse livro me deu clareza.</em>"</h2>
@@ -316,7 +392,7 @@
     </div>
     <div class="cta">
       <a class="btn buy" data-origem="depoimento" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero essa clareza também · R$ 37,90</a>
-      <p class="micro">Leitura imediata · ou 7x de R$ 6,43 no cartão</p>
+      <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
     </div>
   </div>
 </section>
@@ -357,6 +433,10 @@
         <p class="note">"Quem trai é um homem fraco. Não é ataque. É diagnóstico. E diagnóstico tem tratamento."</p>
       </article>
     </div>
+    <div class="fit">
+      <div class="sim"><b>É para você se</b><p>Você quer entender a raiz, não só cortar o sintoma.</p></div>
+      <div class="nao"><b>Não é para você se</b><p>Você procura uma fórmula mágica ou quer provar que o outro é o único culpado.</p></div>
+    </div>
   </div>
 </section>
 
@@ -376,8 +456,8 @@
       <li>O que fazer a partir de hoje: próximo passo claro, sozinha, a dois ou com acompanhamento</li>
     </ol>
     <div class="cta">
-      <a class="btn buy" data-origem="aprendizados" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Começar agora · R$ 37,90</a>
-      <p class="micro">Acesso imediato · Pix ou 7x de R$ 6,43 · 7 dias de garantia</p>
+      <a class="btn buy" data-origem="aprendizados" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Começar agora · 7x de R$ 6,43</a>
+      <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
     </div>
   </div>
 </section>
@@ -473,10 +553,34 @@
     <div class="start">
       <p>Você não precisa ler tudo hoje. <b>Comece pelo capítulo 1 hoje à noite.</b> Em 10 minutos você já entende por que a traição é fumaça, e onde está o incêndio.</p>
       <div class="cta">
-        <a class="btn buy" data-origem="sumario" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero começar pelo capítulo 1</a>
-        <p class="micro">R$ 37,90 à vista ou 7x de R$ 6,43 · Acesso imediato</p>
+        <a class="btn buy" data-origem="sumario" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero começar pelo capítulo 1 · R$ 37,90</a>
+        <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="bg2">
+  <div class="wrap">
+    <div class="narrow center">
+      <span class="eyebrow">Veja por dentro</span>
+      <h2>Páginas reais <em>do livro</em></h2>
+      <p class="lead">É assim que você vai ler: capítulos curtos, frases que ficam, e exercícios no fim de cada parte.</p>
+    </div>
+    <div class="peek">
+      <figure><img src="pagina-8.jpg" width="640" height="960" loading="lazy" alt="Página 8 do e-book: Capítulo 1, A traição é a fumaça, não o incêndio"><figcaption>Cap. 1 · A traição é a fumaça, não o incêndio</figcaption></figure>
+      <figure><img src="pagina-18.jpg" width="640" height="960" loading="lazy" alt="Página 18 do e-book: Missão da Parte 1, exercício com três perguntas"><figcaption>Missão da Parte 1 · exercício prático</figcaption></figure>
+      <figure><img src="pagina-3.jpg" width="640" height="960" loading="lazy" alt="Página 3 do e-book: sumário com as partes 1, 2 e 3"><figcaption>O sumário · 5 partes, 37 capítulos</figcaption></figure>
+    </div>
+    <p class="peek-hint">Arraste para o lado para ver mais →</p>
+  </div>
+</section>
+
+<section id="bonus" hidden>
+  <div class="wrap narrow center">
+    <span class="eyebrow">Bônus</span>
+    <h2>Você também leva</h2>
+    <p class="lead">[PENDENTE: o César define os 2 bônus, a capa e o valor de cada um]</p>
   </div>
 </section>
 
@@ -509,6 +613,19 @@
       <h2>Por menos que uma pizza, <em>o mapa inteiro da reconstrução.</em></h2>
       <p class="lead">Não é um curso de R$ 397. É o primeiro passo, no preço de um teste: você lê, entende a raiz, e decide com clareza qual é o próximo passo, sozinha, a dois, ou dentro do Reconstrução Masculina.</p>
     </div>
+    <div class="stack">
+      <div><span>Uma sessão de terapia</span><b>R$ 300 a R$ 800</b></div>
+      <div><span>O programa Reconstrução Masculina</span><b>R$ 397,90</b></div>
+      <div><span>O livro completo, 5 partes e 37 capítulos</span><b>R$ 37,90</b></div>
+    </div>
+    <a class="proof" href="#depoimento" style="text-decoration:none">
+      <img src="depoimento-dm.jpg" width="918" height="1212" loading="lazy" alt="Miniatura do print da mensagem da leitora">
+      <div>
+        <div class="stars" aria-label="5 estrelas">★★★★★</div>
+        <p>"Seu livro me trouxe muito mais clareza do que fazer para me reconstruir como esposa ferida."</p>
+        <span>Leitora do Depois da Traição · mensagem real, nome preservado</span>
+      </div>
+    </a>
     <div class="offer-grid">
       <div>
         <ul class="ok">
@@ -533,6 +650,7 @@
         <div class="big"><small>R$</small> 6,43</div>
         <div class="cash">no cartão ou <b>R$ 37,90 à vista no Pix</b></div>
         <div class="once">Pagamento único, sem mensalidade</div>
+        <div class="perday">Menos de R$ 1,30 por dia. Menos que um lanche para entender tudo.</div>
         <div class="specs">
           <div><span>Formato</span><b>PDF digital</b></div>
           <div><span>Conteúdo</span><b>5 partes · 37 capítulos</b></div>
@@ -541,8 +659,8 @@
           <div><span>Plataforma</span><b>Hotmart</b></div>
         </div>
         <div class="cta">
-          <a class="btn buy" data-origem="oferta" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora</a>
-          <p class="micro">Você será levada ao checkout seguro da Hotmart</p>
+          <a class="btn buy" data-origem="oferta" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora · R$ 37,90</a>
+          <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
         </div>
       </div>
     </div>
@@ -567,6 +685,14 @@
         <p>Pode, e é o que muitas esposas fazem. Você compra com o seu e-mail, recebe o PDF e compartilha com ele, ou vocês leem juntos, um capítulo por vez. É um jeito concreto de começar a conversa que a indireta não conseguiu começar.</p>
       </details>
       <details>
+        <summary>E se ele não quiser ler?</summary>
+        <p>O livro foi feito para ser lido primeiro por quem está com a dor. Você não depende dele para entender o que aconteceu e o que fazer com a sua ferida. Muitas esposas leem primeiro e depois entregam para ele.</p>
+      </details>
+      <details>
+        <summary>E se eu já tentei de tudo?</summary>
+        <p>Tentar de tudo sem entender a raiz é cortar o sintoma. Por isso volta. O livro mostra a raiz: o vazio que vinha antes da traição e o que precisa morrer para ela não se repetir.</p>
+      </details>
+      <details>
         <summary>Como recebo o e-book depois de pagar?</summary>
         <p>O pagamento é processado pela Hotmart. Assim que ele é confirmado, você recebe o acesso ao PDF no e-mail cadastrado na compra. Pix costuma liberar em minutos. Você pode ler no celular, tablet ou computador, na hora.</p>
       </details>
@@ -584,8 +710,8 @@
       </details>
     </div>
     <div class="cta">
-      <a class="btn buy" data-origem="faq" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Tirar minha dúvida lendo · R$ 37,90</a>
-      <p class="micro">Se não for para você, a garantia de 7 dias devolve seu dinheiro</p>
+      <a class="btn buy" data-origem="faq" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Tirar minha dúvida lendo · 7x de R$ 6,43</a>
+      <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
     </div>
   </div>
 </section>
@@ -595,10 +721,27 @@
   <div class="wrap narrow">
     <h2>Tudo que não melhora, está morrendo.</h2>
     <p class="lead">Você pode continuar cortando o sintoma e esperando que ele mude sozinho. Ou pode olhar para a raiz hoje, por R$ 37,90, e começar a reconstrução de verdade: por você, por ele, pelo casamento.</p>
+    <p class="steps-t">Como funciona a sua compra</p>
+    <ol class="steps">
+      <li>Clique em "Quero ler agora"</li>
+      <li>Pague com Pix ou cartão na Hotmart (Pix libera em minutos)</li>
+      <li>Receba o PDF no seu e-mail e comece hoje à noite pelo capítulo 1</li>
+    </ol>
     <div class="cta">
-      <a class="btn buy" data-origem="fechamento" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero o Depois da Traição · R$ 37,90</a>
+      <a class="btn buy" data-origem="fechamento" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora · R$ 37,90</a>
+      <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
     </div>
-    <div class="chips"><span>Leitura imediata</span><span>7 dias de garantia</span><span>Pix ou cartão</span></div>
+    <div class="guar">
+      <div class="seal7">7<small>dias</small></div>
+      <div>
+        <b>Garantia de 7 dias: risco zero</b>
+        <p>Se você ler e sentir que não era para você, peça o reembolso dentro de 7 dias pela Hotmart. Sem perguntas, sem burocracia.</p>
+      </div>
+    </div>
+    <div class="ps">
+      <p><b>P.S.:</b> Você não precisa ler tudo hoje. Comece pelo capítulo 1 hoje à noite. Em 10 minutos você já entende por que a traição é fumaça, e onde está o incêndio.</p>
+      <p><b>P.P.S.:</b> Cada semana sem entender a raiz é mais uma semana sangrando pelo mesmo motivo. O livro custa menos que um lanche.</p>
+    </div>
   </div>
 </section>
 
@@ -612,12 +755,19 @@
 </footer>
 
 <div class="sticky">
-  <div class="sp"><b>7x de R$ 6,43</b><span>ou R$ 37,90 à vista</span></div>
-  <a class="btn buy" data-origem="barra-fixa" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora</a>
+  <div class="sp"><b>7x de R$ 6,43</b><span>7 dias de garantia</span></div>
+  <a class="btn buy" data-origem="barra-fixa" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Quero ler agora · R$ 37,90</a>
 </div>
 
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=991122353694142&amp;ev=PageView&amp;noscript=1" alt=""></noscript>
 
+<script>
+  (function(){
+    var box = document.querySelector('[data-self]'), out = document.querySelector('[data-self-out]');
+    if (!box || !out) return;
+    box.addEventListener('change', function(){ out.hidden = !box.querySelector('input:checked'); });
+  })();
+</script>
 <script>
   // InitiateCheckout em qualquer botão de compra, disparado antes de ir pro checkout
   (function(){
