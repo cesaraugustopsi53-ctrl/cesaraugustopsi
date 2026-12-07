@@ -481,6 +481,22 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="narrow center">
+      <span class="eyebrow">Veja por dentro</span>
+      <h2>Páginas reais <em>do livro</em></h2>
+      <p class="lead">É assim que você vai ler: capítulos curtos, frases que ficam, e exercícios no fim de cada parte.</p>
+    </div>
+    <div class="peek">
+      <figure><img src="pagina-8.jpg" width="640" height="960" loading="lazy" alt="Página 8 do e-book: Capítulo 1, A traição é a fumaça, não o incêndio"><figcaption>Cap. 1 · A traição é a fumaça, não o incêndio</figcaption></figure>
+      <figure><img src="pagina-18.jpg" width="640" height="960" loading="lazy" alt="Página 18 do e-book: Missão da Parte 1, exercício com três perguntas"><figcaption>Missão da Parte 1 · exercício prático</figcaption></figure>
+      <figure><img src="pagina-3.jpg" width="640" height="960" loading="lazy" alt="Página 3 do e-book: sumário com as partes 1, 2 e 3"><figcaption>O sumário · 5 partes, 37 capítulos</figcaption></figure>
+    </div>
+    <p class="peek-hint">Arraste para o lado para ver mais →</p>
+  </div>
+</section>
+
 <!-- 7. SUMÁRIO -->
 <section id="sumario">
   <div class="wrap narrow">
@@ -563,22 +579,6 @@
   </div>
 </section>
 
-<section class="bg2">
-  <div class="wrap">
-    <div class="narrow center">
-      <span class="eyebrow">Veja por dentro</span>
-      <h2>Páginas reais <em>do livro</em></h2>
-      <p class="lead">É assim que você vai ler: capítulos curtos, frases que ficam, e exercícios no fim de cada parte.</p>
-    </div>
-    <div class="peek">
-      <figure><img src="pagina-8.jpg" width="640" height="960" loading="lazy" alt="Página 8 do e-book: Capítulo 1, A traição é a fumaça, não o incêndio"><figcaption>Cap. 1 · A traição é a fumaça, não o incêndio</figcaption></figure>
-      <figure><img src="pagina-18.jpg" width="640" height="960" loading="lazy" alt="Página 18 do e-book: Missão da Parte 1, exercício com três perguntas"><figcaption>Missão da Parte 1 · exercício prático</figcaption></figure>
-      <figure><img src="pagina-3.jpg" width="640" height="960" loading="lazy" alt="Página 3 do e-book: sumário com as partes 1, 2 e 3"><figcaption>O sumário · 5 partes, 37 capítulos</figcaption></figure>
-    </div>
-    <p class="peek-hint">Arraste para o lado para ver mais →</p>
-  </div>
-</section>
-
 <section id="bonus" hidden>
   <div class="wrap narrow center">
     <span class="eyebrow">Bônus</span>
@@ -617,7 +617,7 @@
       <p class="lead">Não é um curso de R$ 397. É o primeiro passo, no preço de um teste: você lê, entende a raiz, e decide com clareza qual é o próximo passo, sozinha, a dois, ou dentro do Reconstrução Masculina.</p>
     </div>
     <div class="stack">
-      <div><span>Uma sessão de terapia</span><b>R$ 300 a R$ 800</b></div>
+      <div><span>Uma sessão de terapia comigo</span><b>R$ 500</b></div>
       <div><span>O programa Reconstrução Masculina</span><b>R$ 397,90</b></div>
       <div><span>O livro completo, 5 partes e 37 capítulos</span><b>R$ 37,90</b></div>
     </div>
@@ -653,7 +653,7 @@
         <div class="big"><small>R$</small> 6,43</div>
         <div class="cash">no cartão ou <b>R$ 37,90 à vista no Pix</b></div>
         <div class="once">Pagamento único, sem mensalidade</div>
-        <div class="perday">Menos de R$ 1,30 por dia. Menos que um lanche para entender tudo.</div>
+        <div class="perday">Menos de um décimo de uma sessão. Menos de R$ 1,30 por dia.</div>
         <div class="specs">
           <div><span>Formato</span><b>PDF digital</b></div>
           <div><span>Conteúdo</span><b>5 partes · 37 capítulos</b></div>
@@ -721,6 +721,7 @@
       </details>
     </div>
     <div class="cta">
+      <a class="btn btn-ghost" href="amostra-depois-da-traicao.pdf" target="_blank" rel="noopener" data-amostra>Ler o capítulo 1 grátis</a>
       <a class="btn buy" data-origem="faq" href="https://pay.hotmart.com/G106891361O?sck=HOTMART_PRODUCT_PAGE&amp;hotfeature=32&amp;bid=1796571448994">Tirar minha dúvida lendo · 7x de R$ 6,43</a>
       <p class="micro">7 dias de garantia · Acesso imediato no e-mail · Pix ou cartão</p>
     </div>
@@ -777,6 +778,16 @@
     var box = document.querySelector('[data-self]'), out = document.querySelector('[data-self-out]');
     if (!box || !out) return;
     box.addEventListener('change', function(){ out.hidden = !box.querySelector('input:checked'); });
+  })();
+</script>
+<script>
+  (function(){
+    var a = document.querySelector('[data-amostra]');
+    if (!a) return;
+    a.addEventListener('click', function(){
+      try { if (window.fbq) fbq('trackCustom', 'AmostraGratis', window.EBOOK_PARAMS); } catch (err) { console.warn('pixel', err); }
+      try { if (window.gtag) gtag('event', 'amostra_gratis'); } catch (err) { console.warn('ga', err); }
+    });
   })();
 </script>
 <script>
