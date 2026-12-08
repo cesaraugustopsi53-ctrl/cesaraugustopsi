@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var PLANILHA = 'https://script.google.com/macros/s/AKfycbzbQbE54zMK_vAzKjXw_izEkOpeaD4RGneIoHCwJoEQLuA-7gu8983VTAoCfrYhyqTd/exec';
+  var PLANILHA = 'https://script.google.com/macros/s/AKfycbwrEnBbYZPCVfYOfAUfPyPlH7HJM9LPHTXcJ0gl-j9uNOmR5QrEvPn0eNRJ3Mq9XAh5/exec';
   var OBRIGADO = 'obrigado/';
   var ESPERA_MAX_MS = 2500;
 
