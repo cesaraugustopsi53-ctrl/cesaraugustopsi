@@ -127,6 +127,7 @@
   @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
   /* PROVAS SOCIAIS */
+  .provas[hidden] { display: none; }
   .provas { background: #F5F0E8; color: var(--texto); padding: 52px 0 44px; text-align: center; }
   .provas-num { font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 800; color: var(--dourado); line-height: 1; }
   .provas h2 { font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 800; color: var(--verde); line-height: 1.25; margin: 8px 0 10px; }
@@ -206,7 +207,7 @@
   </div>
 </section>
 
-<section class="provas">
+<section class="provas" id="provas" hidden>
   <div class="container">
     <p class="provas-num">+800</p>
     <h2>homens transformados e casamentos restaurados</h2>
@@ -342,6 +343,7 @@
     unlocked = true;
     $('btn-comprar').href = checkoutUrl('btn-vsl');
     $('oferta').hidden = false;
+    $('provas').hidden = false;   // depoimentos entram junto com o botão
     if (reason === 'falha_video') {
       track('VSL_Falha', { motivo: reason });   // separado para não inflar o VSL_Completo
     }
