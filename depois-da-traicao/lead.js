@@ -1,4 +1,4 @@
-// Formulário do e-book grátis: valida, salva na planilha do César, dispara o Lead e leva ao obrigado.
+// Formulário do ebook grátis: valida, salva na planilha do César, dispara o Lead e leva ao obrigado.
 (function () {
   'use strict';
 
@@ -21,8 +21,9 @@
 
   function validar(dados) {
     if (dados.nome.length < 2) return { campo: 'nome', msg: 'Escreva seu nome.' };
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(dados.email)) return { campo: 'email', msg: 'Confira o seu e-mail.' };
-    if (dados.whatsapp.length < 10 || dados.whatsapp.length > 11) return { campo: 'whatsapp', msg: 'Digite o WhatsApp com DDD, só números.' };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(dados.email)) return { campo: 'email', msg: 'Confira o seu email.' };
+    // Celular com DDD e o 9 na frente (11 dígitos): formato que a Meta reconhece no público personalizado
+    if (!/^[1-9]{2}9\d{8}$/.test(dados.whatsapp)) return { campo: 'whatsapp', msg: 'Digite seu celular com DDD e o 9 na frente.' };
     return null;
   }
 
@@ -69,7 +70,7 @@
       }
       erro.classList.remove('on');
       btn.disabled = true;
-      btn.textContent = 'Liberando seu e-book...';
+      btn.textContent = 'Liberando seu ebook...';
 
       var corpo = new URLSearchParams({
         nome: dados.nome,
