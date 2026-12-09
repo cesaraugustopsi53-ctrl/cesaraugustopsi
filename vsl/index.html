@@ -73,12 +73,29 @@
   .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   /* tampa a faixa do título do YouTube: tocar no nome do vídeo levaria a pessoa para fora da página */
   .yt-tampa { position: absolute; left: 0; right: 0; top: 0; height: 58px; z-index: 2; }
+  /* tampa o "Assistir no YouTube" que aparece embaixo antes do play */
+  .yt-tampa-baixo { top: auto; bottom: 0; height: 52px; }
+  /* depois do primeiro play, uma camada cobre o vídeo inteiro: nenhum toque chega ao YouTube */
+  .escudo { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .veu { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(15, 32, 25, 0.82); color: #fff; pointer-events: none; }
+  .veu[hidden], .escudo[hidden], .ctrl[hidden] { display: none; }
+  .veu-play { width: 68px; height: 68px; border-radius: 50%; background: var(--dourado); color: #1B3A2D; display: flex; align-items: center; justify-content: center; font-size: 26px; padding-left: 5px; box-shadow: 0 10px 28px -8px rgba(0,0,0,0.6); }
+  .veu-txt { font-weight: 700; font-size: 0.95rem; }
+  .ctrl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 4px; padding: 18px 8px 6px; background: linear-gradient(transparent, rgba(0,0,0,0.55)); }
+  .ctrl button { min-width: 40px; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: rgba(0,0,0,0.35); color: #fff; font: 700 0.85rem/1 inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ctrl button:active { background: rgba(0,0,0,0.6); }
+  .ctrl-esp { flex: 1; }
+  .player:fullscreen, .player:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
   .capa {
     position: absolute; inset: 0; z-index: 2; border: 0; cursor: pointer;
     background: rgba(0,0,0,0.28); color: #fff; font-family: inherit;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   }
   .capa[hidden] { display: none; }
+  /* capa da aula: a imagem cobre a interface do YouTube e o toque passa direto para o vídeo (necessário no iPhone) */
+  #capa { pointer-events: none; cursor: default; background: #000 url('https://i.ytimg.com/vi/KMG3R0jVK4s/maxresdefault.jpg') center / cover no-repeat; }
+  #capa::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.3); }
+  #capa > * { position: relative; }
   .capa-play {
     width: 78px; height: 78px; border-radius: 50%;
     background: var(--dourado); display: flex; align-items: center; justify-content: center;
@@ -220,7 +237,18 @@
 
     <div class="player" id="player">
       <div id="yt"></div>
+      <div class="capa" id="capa" aria-hidden="true"><span class="capa-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="capa-txt">Clique para assistir a aula</span></div>
       <div class="yt-tampa" aria-hidden="true"></div>
+      <div class="yt-tampa yt-tampa-baixo" aria-hidden="true"></div>
+      <div class="veu" id="veu" hidden aria-hidden="true"><span class="veu-play">▶</span><span class="veu-txt" id="veu-txt">Continuar assistindo</span></div>
+      <button class="escudo" id="escudo" type="button" aria-label="Pausar ou continuar a aula" hidden></button>
+      <div class="ctrl" id="ctrl" hidden>
+        <button type="button" id="c-play" aria-label="Pausar">❚❚</button>
+        <button type="button" id="c-som" aria-label="Tirar o som">🔊</button>
+        <span class="ctrl-esp"></span>
+        <button type="button" id="c-vel" aria-label="Mudar a velocidade">1x</button>
+        <button type="button" id="c-tela" aria-label="Tela cheia">⛶</button>
+      </div>
     </div>
     <div class="progress"><div class="progress-bar" id="bar"></div></div>
     <p class="promessa">Em alguns minutos você vai entender por que o homem trai e como restaurar o casamento.</p>
@@ -423,7 +451,11 @@
       play: function () { if (yt) yt.playVideo(); return Promise.resolve(); },
       pause: function () { if (yt) yt.pauseVideo(); },
       seek: function (seg) { if (yt) { api.seekAlvo = seg; api.seekEm = Date.now(); yt.seekTo(seg, true); } },
-      seekAlvo: null, seekEm: 0, inicio: inicio || 0
+      seekAlvo: null, seekEm: 0, inicio: inicio || 0,
+      setRate: function (r) { if (yt && yt.setPlaybackRate) yt.setPlaybackRate(r); },
+      isMuted: function () { return !!(yt && yt.isMuted && yt.isMuted()); },
+      mute: function () { if (yt) yt.mute(); },
+      unMute: function () { if (yt) yt.unMute(); }
     };
     function emit(nome) { alvo.dispatchEvent(new Event(nome)); }
     // o YouTube não avisa o tempo sozinho: lê a cada 250 ms (também parado, para pegar arrasto da barra)
@@ -438,7 +470,7 @@
       yt = new YT.Player(idDiv, {
         host: 'https://www.youtube-nocookie.com',
         videoId: idVideo,
-        playerVars: { rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, fs: 1, origin: location.origin },
+        playerVars: { rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, controls: 0, fs: 0, disablekb: 1, origin: location.origin },
         events: {
           onReady: function () {
             api.duration = yt.getDuration() || NaN;
@@ -577,6 +609,58 @@
     if (maxWatched >= dur - END_MARGIN && !sent.completo) { sent.completo = true; save(); track('VSL_Completo', videoParams(100)); }
   }
 
+  // Controles próprios por cima do YouTube (nenhum toque no player leva para o YouTube)
+  function montarControles() {
+    var escudo = $('escudo'), veu = $('veu'), ctrl = $('ctrl');
+    var VELOCIDADES = [1, 1.25, 1.5, 2];
+    var vel = 0, terminou = false;
+    var alvoTela = $('player');
+    var podeTelaCheia = !!(alvoTela.requestFullscreen || alvoTela.webkitRequestFullscreen);
+
+    function alternar() {
+      if (terminou) { terminou = false; player.seek(0); player.play(); return; }
+      if (player.paused) player.play(); else player.pause();
+    }
+    escudo.addEventListener('click', alternar);
+    $('c-play').addEventListener('click', alternar);
+    $('c-som').addEventListener('click', function () {
+      if (player.isMuted()) player.unMute(); else player.mute();
+      setTimeout(atualizarSom, 150);
+    });
+    $('c-vel').addEventListener('click', function () {
+      vel = (vel + 1) % VELOCIDADES.length;
+      player.setRate(VELOCIDADES[vel]);
+      this.textContent = String(VELOCIDADES[vel]).replace('.', ',') + 'x';
+    });
+    if (!podeTelaCheia) $('c-tela').hidden = true;   // iPhone não deixa
+    $('c-tela').addEventListener('click', function () {
+      var dentro = document.fullscreenElement || document.webkitFullscreenElement;
+      if (dentro) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (alvoTela.requestFullscreen || alvoTela.webkitRequestFullscreen).call(alvoTela);
+    });
+
+    function atualizarSom() { $('c-som').textContent = player.isMuted() ? '🔇' : '🔊'; }
+    player.addEventListener('play', function () {
+      terminou = false;
+      $('capa').hidden = true;
+      escudo.hidden = false; ctrl.hidden = false; veu.hidden = true;
+      $('c-play').textContent = '❚❚'; $('c-play').setAttribute('aria-label', 'Pausar');
+      atualizarSom();
+    });
+    player.addEventListener('pause', function () {
+      if (terminou) return;
+      $('veu-txt').textContent = 'Continuar assistindo';
+      veu.hidden = false;
+      $('c-play').textContent = '▶'; $('c-play').setAttribute('aria-label', 'Continuar');
+    });
+    player.addEventListener('ended', function () {
+      terminou = true;
+      $('veu-txt').textContent = 'Assistir de novo';
+      veu.hidden = false;
+      $('c-play').textContent = '▶';
+    });
+  }
+
   function setupVideo() {
     function onMeta() {
       var dur = player.duration;
@@ -662,6 +746,7 @@
 
 
   if (saved.unlocked) unlock('revisita');
+  montarControles();
   ligarCheckouts();   // tudo fica escondido até 16:30
   setupVideo();
 })();
