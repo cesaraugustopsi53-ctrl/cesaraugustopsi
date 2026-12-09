@@ -87,10 +87,12 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.55); }
     50% { box-shadow: 0 0 0 16px rgba(201,168,76,0); }
   }
-  .restante { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: #555E59; }
-  .restante strong { color: #A8862F; }
-  .progress { height: 5px; background: rgba(27,58,45,0.12); border-radius: 3px; margin-top: 10px; overflow: hidden; }
-  .progress-bar { height: 100%; width: 0; background: var(--dourado); transition: width 0.5s linear; }
+  .velocidade {
+    margin: 14px auto 0; max-width: 520px; font-size: 0.9rem; line-height: 1.45; color: #555E59;
+    background: #fff; border: 1px solid rgba(201,168,76,0.45); border-radius: 12px; padding: 10px 14px;
+  }
+  .velocidade strong { color: var(--verde); }
+  .velocidade .engr { color: #A8862F; font-size: 1.05rem; }
 
   .aviso {
     margin-top: 18px;
@@ -189,8 +191,7 @@
     <div class="player" id="player">
       <iframe id="bunny" title="Aula gratuita: por que o homem trai" src="https://iframe.mediadelivery.net/embed/836142/a5eff364-35cd-4a31-92e0-d8cd1df4dc4a?autoplay=false&amp;preload=true&amp;responsive=false" loading="eager" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </div>
-    <div class="progress"><div class="progress-bar" id="bar"></div></div>
-    <p class="restante" id="restante">Clique no play para assistir</p>
+    <p class="velocidade"><span class="engr" aria-hidden="true">⚙</span> <strong>Quer assistir mais rápido?</strong> Toque na engrenagem do vídeo e escolha 1,25×, 1,5× ou 2×.</p>
 
   </div>
 </section>
@@ -353,13 +354,6 @@
     }
   }
 
-  function showRemaining(dur, t) {
-    var falta = Math.max(0, dur - t);
-    $('restante').innerHTML = falta > 1
-      ? 'Faltam <strong>' + fmtTime(falta) + '</strong> para o vídeo acabar'
-      : 'Vídeo concluído';
-  }
-
   function tick() {
     var dur = player.duration;
     var t = player.currentTime;
@@ -378,8 +372,6 @@
       maxWatched = t;
       save();
     }
-    $('bar').style.width = Math.min((t / dur) * 100, 100) + '%';
-    if (started) showRemaining(dur, t);
 
     var pct = (maxWatched / dur) * 100;
     MILESTONES.forEach(function (m) {
@@ -398,9 +390,6 @@
       if (!dur || !isFinite(dur) || started) return;
       var retomar = !saved.unlocked && maxWatched > 5 && maxWatched < dur - END_MARGIN;
       if (retomar) player.seek(maxWatched);   // revisita continua de onde parou
-      $('restante').innerHTML = retomar
-        ? 'Clique no play para continuar de onde parou'
-        : 'Clique no play · vídeo de <strong>' + fmtTime(dur) + '</strong>';
     }
     player.addEventListener('loadedmetadata', onMeta);
     if (player.readyState >= 1) onMeta();   // metadados já carregados antes deste script rodar
@@ -414,7 +403,7 @@
       tick();
     });
     player.addEventListener('timeupdate', tick);
-    player.addEventListener('ended', function () { tick(); showRemaining(1, 1); });
+    player.addEventListener('ended', tick);
     player.addEventListener('error', function () { unlock('falha_video'); });
   }
 
