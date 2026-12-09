@@ -87,6 +87,8 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.55); }
     50% { box-shadow: 0 0 0 16px rgba(201,168,76,0); }
   }
+  .progress { height: 5px; background: rgba(27,58,45,0.12); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+  .progress-bar { height: 100%; width: 0; background: var(--dourado); transition: width 0.5s linear; }
   .promessa { margin: 14px auto 0; max-width: 520px; font-size: 1rem; font-weight: 700; line-height: 1.45; color: var(--verde); }
 
   .aviso {
@@ -216,6 +218,7 @@
     <div class="player" id="player">
       <iframe id="bunny" title="Aula gratuita: por que o homem trai" src="https://iframe.mediadelivery.net/embed/836142/a5eff364-35cd-4a31-92e0-d8cd1df4dc4a?autoplay=false&amp;preload=true&amp;responsive=false" loading="eager" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </div>
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
     <p class="promessa">Em alguns minutos você vai entender por que o homem trai e como restaurar o casamento.</p>
 
   </div>
@@ -516,6 +519,7 @@
       maxWatched = t;
       save();
     }
+    $('bar').style.width = Math.min((t / dur) * 100, 100) + '%';
 
     var pct = (maxWatched / dur) * 100;
     MILESTONES.forEach(function (m) {
