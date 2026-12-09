@@ -87,12 +87,8 @@
     0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.55); }
     50% { box-shadow: 0 0 0 16px rgba(201,168,76,0); }
   }
-  .velocidade {
-    margin: 14px auto 0; max-width: 520px; font-size: 0.9rem; line-height: 1.45; color: #555E59;
-    background: #fff; border: 1px solid rgba(201,168,76,0.45); border-radius: 12px; padding: 10px 14px;
-  }
-  .velocidade strong { color: var(--verde); }
-  .velocidade .engr { color: #A8862F; font-size: 1.05rem; }
+  .dica-vel { margin-top: 8px; font-size: 11px; color: #8A918D; text-align: right; }
+  .promessa { margin: 14px auto 0; max-width: 520px; font-size: 1rem; font-weight: 700; line-height: 1.45; color: var(--verde); }
 
   .aviso {
     margin-top: 18px;
@@ -128,12 +124,23 @@
   .seguro { font-size: 0.78rem; color: var(--cinza); margin-top: 12px; }
   @keyframes aparecer { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
-  /* PROVAS SOCIAIS */
-  .provas[hidden] { display: none; }
-  .provas { background: #F5F0E8; color: var(--texto); padding: 52px 0 44px; text-align: center; }
+  /* PÁGINA DE VENDAS (liberada junto com o botão) */
+  #lp[hidden] { display: none; }
+  .lp-sec { padding: 48px 0; text-align: center; color: var(--texto); }
+  .lp-sec .estreito { max-width: 560px; }
+  .lp-provas { background: #F5F0E8; }
+  .lp-branco { background: #fff; }
+  .lp-verde { background: var(--verde); color: #fff; }
+  .lp-tit { font-size: clamp(1.3rem, 4.4vw, 1.7rem); font-weight: 800; color: var(--verde); line-height: 1.25; margin-bottom: 22px; }
   .provas-num { font-size: clamp(2.6rem, 9vw, 3.6rem); font-weight: 800; color: var(--dourado); line-height: 1; }
-  .provas h2 { font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 800; color: var(--verde); line-height: 1.25; margin: 8px 0 10px; }
-  .provas-sub { font-size: 0.95rem; color: var(--cinza); margin-bottom: 28px; }
+  .lp-provas h2 { font-size: clamp(1.25rem, 4vw, 1.6rem); font-weight: 800; color: var(--verde); line-height: 1.25; margin: 8px 0 10px; }
+  .lp-sub { font-size: 0.95rem; color: var(--cinza); margin-bottom: 28px; }
+  .dep-pill {
+    display: inline-block; margin-bottom: 10px; padding: 8px 16px; border-radius: 999px;
+    background: #fff; border: 1px solid rgba(201,168,76,0.5); font-size: 0.87rem; font-weight: 700; color: #A8862F;
+  }
+  .dep-img { max-width: 540px; margin: 0 auto 26px; border: 1.5px solid rgba(201,168,76,0.45); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .dep-img img { width: 100%; display: block; }
   .provas-grid { columns: 2; column-gap: 14px; text-align: left; }
   .provas-grid img {
     width: 100%; display: block; break-inside: avoid; margin-bottom: 14px;
@@ -141,11 +148,30 @@
     box-shadow: 0 2px 12px rgba(0,0,0,0.08); background: #fff;
   }
   @media (max-width: 560px) { .provas-grid { columns: 1; } }
-  .provas-voltar {
-    display: inline-block; margin-top: 18px;
-    color: var(--verde); font-weight: 700; font-size: 0.95rem;
-    text-decoration: underline; text-underline-offset: 4px;
-  }
+  .lp-lista { list-style: none; text-align: left; display: grid; gap: 10px; }
+  .lp-lista li { display: flex; gap: 10px; align-items: flex-start; background: #F5F0E8; border-radius: 12px; padding: 13px 14px; font-weight: 600; color: var(--verde); line-height: 1.4; }
+  .lp-lista svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke: var(--dourado); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .lp-lista.recebe { margin-bottom: 22px; }
+  .lp-lista.recebe li { background: #FBF8F1; font-size: 0.95rem; }
+  .modulo { background: #fff; border: 1px solid rgba(27,58,45,0.1); border-left: 4px solid var(--dourado); border-radius: 12px; padding: 18px; margin-bottom: 14px; text-align: left; }
+  .modulo h3 { font-size: 1.05rem; font-weight: 800; color: var(--verde); margin-bottom: 6px; }
+  .modulo p { font-size: 0.95rem; color: #555E59; line-height: 1.55; }
+  .modulo.bonus { background: #FBF6E9; }
+  .autor-foto { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid var(--dourado); margin: 0 auto 20px; display: block; }
+  .autor-tit { font-size: 1.15rem; font-weight: 800; line-height: 1.4; margin-bottom: 14px; }
+  .autor-tit span { color: var(--dourado); }
+  .autor-txt { font-size: 0.96rem; line-height: 1.7; color: rgba(255,255,255,0.85); }
+  .garantia p { font-size: 1rem; line-height: 1.65; color: #555E59; }
+  .faq { text-align: left; background: #fff; border: 1px solid rgba(27,58,45,0.1); border-radius: 12px; margin-bottom: 10px; }
+  .faq summary { cursor: pointer; padding: 15px 16px; font-weight: 700; color: var(--verde); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; flex: 0 0 auto; color: var(--dourado); font-weight: 800; }
+  .faq[open] summary::after { content: '–'; }
+  .faq p { padding: 0 16px 16px; font-size: 0.95rem; line-height: 1.6; color: #555E59; }
+  .lp-final h2 { font-size: clamp(1.4rem, 5vw, 1.9rem); font-weight: 800; margin-bottom: 10px; }
+  .lp-final > .container > p:not(.preco-parcela):not(.preco-vista):not(.seguro) { color: rgba(255,255,255,0.85); margin-bottom: 22px; }
+  .lp-final .preco-parcela { color: #fff; }
+  .lp-final .preco-vista, .lp-final .seguro { color: rgba(255,255,255,0.7); }
 
   /* POPUP DE SAÍDA */
   .saida {
@@ -191,7 +217,8 @@
     <div class="player" id="player">
       <iframe id="bunny" title="Aula gratuita: por que o homem trai" src="https://iframe.mediadelivery.net/embed/836142/a5eff364-35cd-4a31-92e0-d8cd1df4dc4a?autoplay=false&amp;preload=true&amp;responsive=false" loading="eager" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </div>
-    <p class="velocidade"><span class="engr" aria-hidden="true">⚙</span> <strong>Quer assistir mais rápido?</strong> Toque na engrenagem do vídeo e escolha 1,25×, 1,5× ou 2×.</p>
+    <p class="dica-vel">⚙ Dá para acelerar na engrenagem do vídeo</p>
+    <p class="promessa">Em alguns minutos você vai entender por que o homem trai e como restaurar o casamento.</p>
 
   </div>
 </section>
@@ -202,34 +229,146 @@
       <h2>Comece agora a sua reconstrução</h2>
       <p class="preco-parcela">12x de <strong>R$42,52</strong></p>
       <p class="preco-vista">ou R$387,90 à vista</p>
-      <a href="#" class="btn-primary" id="btn-comprar">Quero entrar no Reconstrução Masculina</a>
+      <a href="#" class="btn-primary js-checkout" id="btn-comprar" data-src="btn-vsl">Quero entrar no Reconstrução Masculina</a>
       <p class="seguro">Garantia incondicional de 7 dias · Pagamento seguro via Hotmart</p>
     </div>
   </div>
 </section>
 
-<section class="provas" id="provas" hidden>
+<div id="lp" hidden>
+
+<section class="lp-sec lp-provas">
   <div class="container">
     <p class="provas-num">+800</p>
     <h2>homens transformados e casamentos restaurados</h2>
-    <p class="provas-sub">Prints reais de mensagens que recebo de alunos e das esposas deles.</p>
-    <div class="provas-grid">
-      <img loading="lazy" src="../img/dep-1.jpeg" alt="Depoimento de aluno após 3 aulas">
-      <img loading="lazy" src="../img/mais-dep-03-esposa.jpeg" alt="Esposa relatando a mudança do marido">
-      <img loading="lazy" src="../img/dep-novo-3-traicao-reconstrucao.jpeg" alt="Depois de trair, reconstruindo o casamento">
-      <img loading="lazy" src="../img/dep-2.jpeg" alt="Depoimento de esposa">
-      <img loading="lazy" src="../img/dep-novo-5-23-anos.jpeg" alt="23 anos de casamento em reconstrução">
-      <img loading="lazy" src="../img/dep-3.jpeg" alt="Recuperando o casamento">
-      <img loading="lazy" src="../img/dep-novo-4-traicao-recente.jpeg" alt="Reconstrução começando dias após a traição">
-      <img loading="lazy" src="../img/IMG_2521.JPEG" alt="Melhorei em muitos aspectos">
-      <img loading="lazy" src="../img/mais-dep-13-caderno.jpeg" alt="Caderno de anotações de um aluno">
-      <img loading="lazy" src="../img/mais-dep-08.jpeg" alt="Consegui dar espaço para ela conversar">
-      <img loading="lazy" src="../img/mais-dep-02.jpeg" alt="Mudou minha mente e minha vida">
-      <img loading="lazy" src="../img/mais-dep-07.jpeg" alt="Tenho me tornado um homem melhor">
-    </div>
-    <a href="#player" class="provas-voltar" id="provas-voltar">Volte ao vídeo e assista até o final</a>
+    <p class="lp-sub">Prints reais de mensagens que recebo de alunos e das esposas deles.</p>
+    <div class="dep-pill">⭐ Aluno após 3 aulas</div>
+    <div class="dep-img"><img loading="lazy" src="../img/dep-1.jpeg" alt="Depoimento: aluno após 3 aulas"></div>
+    <div class="dep-pill">⭐ A esposa conta a mudança do marido</div>
+    <div class="dep-img"><img loading="lazy" src="../img/mais-dep-03-esposa.jpeg" alt="Depoimento: a esposa conta a mudança do marido"></div>
+    <div class="dep-pill">⭐ Traiu e está reconstruindo</div>
+    <div class="dep-img"><img loading="lazy" src="../img/dep-novo-3-traicao-reconstrucao.jpeg" alt="Depoimento: traiu e está reconstruindo"></div>
+    <div class="dep-pill">⭐ Poucos dias depois de a traição ser descoberta</div>
+    <div class="dep-img"><img loading="lazy" src="../img/dep-novo-4-traicao-recente.jpeg" alt="Depoimento: poucos dias depois de a traição ser descoberta"></div>
+    <div class="dep-pill">⭐ Esposa sobre terapia</div>
+    <div class="dep-img"><img loading="lazy" src="../img/dep-2.jpeg" alt="Depoimento: esposa sobre terapia"></div>
+    <div class="dep-pill">⭐ 23 anos de casamento, filhos, separação</div>
+    <div class="dep-img"><img loading="lazy" src="../img/dep-novo-5-23-anos.jpeg" alt="Depoimento: 23 anos de casamento, filhos, separação"></div>
   </div>
 </section>
+
+<section class="lp-sec lp-branco">
+  <div class="container estreito">
+    <h2 class="lp-tit">Este curso é para você se...</h2>
+    <ul class="lp-lista">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Você traiu sua esposa e foi descoberto</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Você quer salvar o casamento de verdade</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Você quer entender por que traiu e parar de repetir</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Você quer se tornar um homem diferente, não só pedir desculpa</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container estreito">
+    <h2 class="lp-tit">O que você vai aprender</h2>
+    <div class="modulo">
+      <h3>Módulo 1 · Reconstrução do Homem</h3>
+      <p>Padrões inconscientes, autossabotagem, impulso sexual, masculinidade, disciplina mental, autoestima e como sustentar a mudança.</p>
+    </div>
+    <div class="modulo">
+      <h3>Módulo 2 · Reconstrução do Relacionamento</h3>
+      <p>Verdade brutal, perdão e ferida, reconquista da confiança, desejo e intimidade, linguagens do amor e o novo homem.</p>
+    </div>
+    <div class="modulo bonus">
+      <h3>Bônus · Vença a Pornografia</h3>
+      <p>Estratégias práticas para romper o ciclo e reconstruir a intimidade real.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec lp-verde">
+  <div class="container estreito">
+    <img class="autor-foto" loading="lazy" src="../img/hero-cesar.jpg" alt="César Augusto, terapeuta masculino e psicanalista">
+    <p class="autor-tit">Reconstrução Masculina não é sobre "salvar casamento".<br><span>É sobre reconstruir o homem.</span></p>
+    <p class="autor-txt">Sou terapeuta masculino, psicanalista, cristão e casado. Atendo há anos homens em crise conjugal e já acompanhei centenas de casos de traição, frieza e relacionamentos à beira do fim. Este curso nasceu da prática clínica. Não é teoria, não é motivação. É método.</p>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container">
+    <div class="oferta-card">
+      <h2>O que você recebe</h2>
+      <ul class="lp-lista recebe">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Módulo 1: Reconstrução do Homem</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Módulo 2: Restauração do Casamento</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Bônus: Vença a Pornografia</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Bônus: +3 horas de encontros ao vivo gravados</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Bônus: Ebook Depois da Traição</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Acesso por 1 ano, no celular, tablet ou PC</li>
+      </ul>
+      <p class="preco-parcela">12x de <strong>R$42,52</strong></p>
+      <p class="preco-vista">ou R$387,90 à vista</p>
+      <a href="#" class="btn-primary js-checkout" data-src="lp-oferta">Quero começar agora</a>
+      <p class="seguro">Garantia incondicional de 7 dias · Pagamento seguro via Hotmart</p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec lp-provas">
+  <div class="container">
+    <h2 class="lp-tit">Mais homens, mais histórias reais</h2>
+    <div class="provas-grid">
+      <img loading="lazy" src="../img/dep-3.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/IMG_2521.JPEG" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-13-caderno.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-08.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-02.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-07.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-10.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-11.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-12.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-14.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-15.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+      <img loading="lazy" src="../img/mais-dep-17.jpeg" alt="Depoimento de aluno do Reconstrução Masculina">
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec lp-branco">
+  <div class="container estreito">
+    <div class="garantia">
+      <h2 class="lp-tit">Garantia incondicional de 7 dias</h2>
+      <p>Se dentro de 7 dias você sentir que o curso não é pra você, é só pedir e você recebe <strong>100% do seu investimento</strong> de volta. Sem perguntas, sem burocracia. O risco é todo meu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container estreito">
+    <h2 class="lp-tit">Perguntas frequentes</h2>
+    <details class="faq"><summary>Em quanto tempo vejo resultados?</summary><p>Muitos alunos relatam mudanças internas já nas primeiras aulas. Os resultados no relacionamento costumam aparecer em semanas, dependendo do seu comprometimento com o processo.</p></details>
+    <details class="faq"><summary>Funciona mesmo que minha esposa esteja fria?</summary><p>Sim. O curso foca na sua transformação interna. Quando o homem muda de verdade, a esposa percebe, e o relacionamento começa a responder.</p></details>
+    <details class="faq"><summary>E se minha esposa não quiser me perdoar?</summary><p>O curso não controla a decisão dela. Mas te prepara para ser o homem que dá a ela motivos reais para escolher ficar, e para lidar com qualquer desfecho com maturidade.</p></details>
+    <details class="faq"><summary>Funciona para casos graves de traição?</summary><p>Sim. O curso foi criado para situações de crise profunda: traição descoberta, relacionamento à beira do fim.</p></details>
+    <details class="faq"><summary>Posso acessar pelo celular?</summary><p>Sim. Celular, tablet ou computador, quando e onde quiser.</p></details>
+    <details class="faq"><summary>Por quanto tempo terei acesso?</summary><p>1 ano completo a partir da compra. Tempo para assistir, rever e aplicar com calma.</p></details>
+    <details class="faq"><summary>O curso substitui terapia?</summary><p>Não. Ele é complementar. Entrega o método que o César desenvolveu na prática clínica, mas o acompanhamento individual tem seu valor.</p></details>
+  </div>
+</section>
+
+<section class="lp-sec lp-verde lp-final">
+  <div class="container estreito">
+    <h2>O momento de mudar é agora</h2>
+    <p>Você pode continuar prometendo mudança. Ou pode se tornar um homem diferente.</p>
+    <p class="preco-parcela">12x de <strong>R$42,52</strong></p>
+      <p class="preco-vista">ou R$387,90 à vista</p>
+    <a href="#" class="btn-primary js-checkout" data-src="lp-final">Começar minha transformação</a>
+    <p class="seguro">Garantia incondicional de 7 dias · Pagamento seguro via Hotmart</p>
+  </div>
+</section>
+
+</div>
 
 <div class="saida" id="saida" hidden role="dialog" aria-modal="true" aria-labelledby="saida-tit">
   <div class="saida-card">
@@ -339,12 +478,17 @@
     return CHECKOUT + '?' + out.toString();
   }
 
+  // Todos os botões vão direto para o checkout da Hotmart; o src diz qual botão vendeu
+  function ligarCheckouts() {
+    document.querySelectorAll('.js-checkout').forEach(function (a) { a.href = checkoutUrl(a.getAttribute('data-src')); });
+  }
+
   function unlock(reason) {
     if (unlocked) return;
     unlocked = true;
-    $('btn-comprar').href = checkoutUrl('btn-vsl');
+    ligarCheckouts();
     $('oferta').hidden = false;
-    $('provas').hidden = false;   // depoimentos entram junto com o botão
+    $('lp').hidden = false;   // a página de vendas inteira entra junto com o botão
     if (reason === 'falha_video') {
       track('VSL_Falha', { motivo: reason });   // separado para não inflar o VSL_Completo
     }
@@ -413,7 +557,9 @@
       if (window.gtag) gtag('event', 'begin_checkout', { origem: origem });
     };
   }
-  $('btn-comprar').addEventListener('click', onCheckoutClick('vsl'));
+  document.querySelectorAll('.js-checkout').forEach(function (a) {
+    a.addEventListener('click', onCheckoutClick(a.getAttribute('data-src') === 'btn-vsl' ? 'vsl' : a.getAttribute('data-src')));
+  });
   $('btn-saida').addEventListener('click', onCheckoutClick('popup_saida'));
 
   // ── POPUP DE SAÍDA: aparece 1x por visita, quando a pessoa tenta sair ──
@@ -465,14 +611,9 @@
     });
   }
 
-  // Link "volte ao vídeo" sem mexer no histórico (não pode disparar o popstate)
-  $('provas-voltar').addEventListener('click', function (e) {
-    e.preventDefault();
-    $('player').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
 
   if (saved.unlocked) unlock('revisita');
-  $('btn-comprar').href = checkoutUrl('btn-vsl');   // o card fica escondido até 16:30
+  ligarCheckouts();   // tudo fica escondido até 16:30
   setupVideo();
 })();
 </script>
