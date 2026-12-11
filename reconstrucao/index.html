@@ -130,6 +130,10 @@
     .yt-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; }
     .yt-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
     /* VSL nova é vertical 9:16: player inteiro, sem cortar, cabendo na tela */
+    /* Capa no mesmo formato vertical da VSL, para não pular de tamanho ao dar play */
+    .vsl-facade-wrap .vsl-thumbnail { aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 40px) * 9 / 16)); margin: 0 auto; }
+    .vsl-facade-wrap .vsl-thumbnail img.vsl-bg { object-position: center; }
+    .vsl-facade-wrap .vsl-overlay { justify-content: flex-start; padding-top: 16%; background: linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0) 75%); }
     .yt-vertical { padding-bottom: 0; height: auto; aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 40px) * 9 / 16)); margin: 0 auto; background: #000; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
 
     /* ── VSL THUMBNAIL FACADE ── */
