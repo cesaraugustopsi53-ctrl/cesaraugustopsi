@@ -84,38 +84,77 @@
     });
   }
 
-  function html5(video) {
-    if (!video) return;
-    video.addEventListener('play', function () { disparar('Video_Play'); });
-    video.addEventListener('timeupdate', function () { avaliar(video.currentTime, video.duration); });
-    video.addEventListener('ended', function () { avaliar(video.duration, video.duration); });
+  // <video> próprio. opcoes.autoplayMudo: entra tocando sem som; só vira Video_Play (e só mede
+  // 25/50/75/90/pitch/completo) depois do ativarSom(), que precisa ser chamado DENTRO do toque da pessoa.
+  function html5(video, opcoes) {
+    if (!video) return null;
+    var mudo = !!(opcoes && opcoes.autoplayMudo);
+    var ativo = !mudo;
+    video.addEventListener('playing', function () { disparar(ativo ? 'Video_Play' : 'Video_Autoplay'); });
+    video.addEventListener('timeupdate', function () { if (ativo) avaliar(video.currentTime, video.duration); });
+    video.addEventListener('ended', function () { if (ativo) avaliar(video.duration, video.duration); });
+    return {
+      ativarSom: function () {
+        ativo = true;
+        disparar('Video_Play', { origem: mudo ? 'ativou_som' : 'play' });
+        video.muted = false;
+        video.currentTime = 0;
+        var tentativa = video.play();
+        if (tentativa && tentativa.catch) tentativa.catch(function (err) { console.warn('RMVideo: play com som recusado', err); });
+      }
+    };
   }
 
   // Bunny Stream: iframe.mediadelivery.net/embed/<biblioteca>/<video> + player.js
-  function bunny(iframe) {
-    if (!iframe) return;
-    iframe.src = iframe.getAttribute('data-src') || iframe.src;
+  // opcoes.autoplayMudo: o vídeo já entra tocando sem som. Nesse modo só conta como Video_Play
+  // (e só mede 25/50/75/90/pitch/completo) depois que a pessoa ativa o som pelo retorno ativarSom().
+  function bunny(iframe, opcoes) {
+    if (!iframe) return null;
+    var mudo = !!(opcoes && opcoes.autoplayMudo);
+    var ativo = !mudo;
+    var player = null, pronto = false, pedidoSom = false;
+    var src = iframe.getAttribute('data-src');
+    if (src && iframe.src !== src) iframe.src = src;
+
+    function ligarSom() {
+      ativo = true;
+      disparar('Video_Play', { origem: mudo ? 'ativou_som' : 'play' });
+      player.setCurrentTime(0);
+      player.unmute();
+      player.setVolume(100);
+      player.play();
+    }
+
     function montar() {
-      var player = new playerjs.Player(iframe);
+      player = new playerjs.Player(iframe);
       var duracao = 0;
       player.on('ready', function () {
+        pronto = true;
         player.getDuration(function (d) { duracao = d; });
-        player.on('play', function () { disparar('Video_Play'); });
-        // Com autoplay o 'play' pode acontecer antes de os ouvintes existirem: o tempo andando também conta como play
-        player.getPaused(function (pausado) { if (!pausado) disparar('Video_Play'); });
+        if (mudo) { player.mute(); player.play(); }
+        function tocando() { if (ativo) disparar('Video_Play'); else disparar('Video_Autoplay'); }
+        player.on('play', tocando);
+        // Com autoplay o 'play' pode acontecer antes de os ouvintes existirem: o tempo andando também conta
+        player.getPaused(function (pausado) { if (!pausado) tocando(); });
         player.on('timeupdate', function (t) {
-          if (t.seconds > 0.5) disparar('Video_Play');
-          avaliar(t.seconds, t.duration || duracao);
+          if (t.seconds > 0.5) tocando();
+          if (ativo) avaliar(t.seconds, t.duration || duracao);
         });
-        player.on('ended', function () { avaliar(duracao, duracao); });
+        player.on('ended', function () { if (ativo) avaliar(duracao, duracao); });
+        if (pedidoSom) ligarSom();
       });
     }
-    if (window.playerjs) return montar();
-    var s = document.createElement('script');
-    s.src = 'https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js';
-    s.onload = montar;
-    s.onerror = function () { console.warn('RMVideo: player.js do Bunny não carregou, progresso não será medido'); };
-    document.head.appendChild(s);
+    if (window.playerjs) montar();
+    else {
+      var s = document.createElement('script');
+      s.src = 'https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js';
+      s.onload = montar;
+      s.onerror = function () { console.warn('RMVideo: player.js do Bunny não carregou, progresso não será medido'); };
+      document.head.appendChild(s);
+    }
+    return {
+      ativarSom: function () { if (pronto) ligarSom(); else pedidoSom = true; }
+    };
   }
 
   window.RMVideo = { youtube: youtube, html5: html5, bunny: bunny };

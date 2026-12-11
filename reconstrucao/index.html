@@ -128,12 +128,20 @@
     /* ── PARA QUEM ── */
     #para-quem { padding: 0 0 60px; text-align: center; }
     .yt-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; }
+    .yt-vertical video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; background: #000; }
     .yt-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
     /* VSL nova é vertical 9:16: player inteiro, sem cortar, cabendo na tela */
     /* Capa no mesmo formato vertical da VSL, para não pular de tamanho ao dar play */
     .vsl-facade-wrap .vsl-thumbnail { aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 40px) * 9 / 16)); margin: 0 auto; }
     .vsl-facade-wrap .vsl-thumbnail img.vsl-bg { object-position: center; }
     .vsl-facade-wrap .vsl-overlay { justify-content: flex-start; padding-top: 16%; background: linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0) 75%); }
+    .vsl-som { position: absolute; inset: 0; z-index: 2; width: 100%; border: 0; cursor: pointer; background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 30%, rgba(0,0,0,0) 45%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 9% 16px 0; color: #fff; font-family: inherit; border-radius: 14px; }
+    .vsl-som-ico { width: 64px; height: 64px; border-radius: 50%; background: var(--dourado); display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.45); animation: vsl-pulso 1.6s ease-in-out infinite; }
+    .vsl-som-txt { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: .85; margin-top: 6px; }
+    .vsl-som-cta { font-size: 1.15rem; font-weight: 800; }
+    @keyframes vsl-pulso { 50% { transform: scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { .vsl-som-ico { animation: none; } }
+    #hero .vsl-facade-wrap + .sub { margin-top: 4px; }
     .yt-vertical { padding-bottom: 0; height: auto; aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 40px) * 9 / 16)); margin: 0 auto; background: #000; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
 
     /* ── VSL THUMBNAIL FACADE ── */
@@ -434,23 +442,18 @@
 <section id="hero">
   <div class="container">
     <h1>Você traiu, feriu e quase perdeu a mulher da sua vida?</h1>
-    <p class="sub">Aprenda o caminho para se tornar um homem confiável novamente e reconstruir a confiança, a admiração e o vínculo com sua esposa.</p>
-    <!-- VSL com thumbnail -->
+    <!-- VSL nova: já entra tocando sem som; o toque liga o som e recomeça do início -->
     <div class="vsl-facade-wrap">
-      <div class="vsl-thumbnail" id="vsl-thumb" onclick="loadVSL(this)">
-        <img src="../img/casamento.jpeg" alt="César Augusto e sua esposa" class="vsl-bg">
-        <div class="vsl-overlay">
-          <p class="vsl-phrase">Ela ficou.<br><em>Ainda há tempo</em> de se tornar<br>o homem que ela merece.</p>
-          <div class="vsl-play-btn">
-            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
-          </div>
-          <p class="vsl-hint">Assistir ao vídeo</p>
-        </div>
-      </div>
-      <div id="vsl-player" style="display:none" class="yt-wrapper yt-vertical">
-        <iframe src="" data-src="https://iframe.mediadelivery.net/embed/839377/28ebc2b8-bcbe-43b6-b5f3-70a05f9185f3?autoplay=true&preload=true&responsive=true" title="Reconstrução Masculina — César Augusto" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div id="vsl-player" class="yt-wrapper yt-vertical">
+        <video id="vsl-video" muted autoplay playsinline preload="auto" poster="https://vz-fdbd1afd-3d1.b-cdn.net/28ebc2b8-bcbe-43b6-b5f3-70a05f9185f3/thumbnail.jpg"></video>
+        <button type="button" class="vsl-som" id="vsl-som" aria-label="Ativar o som e assistir do início">
+          <span class="vsl-som-ico" aria-hidden="true">🔊</span>
+          <span class="vsl-som-txt">Seu vídeo já começou</span>
+          <span class="vsl-som-cta">Toque para ouvir</span>
+        </button>
       </div>
     </div>
+    <p class="sub">Aprenda o caminho para se tornar um homem confiável novamente e reconstruir a confiança, a admiração e o vínculo com sua esposa.</p>
     <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-hero" class="btn-primary" id="btn-hero">Quero iniciar minha restauração</a>
     <p class="hero-parcelas">12x de R$43,61</p>
     <div class="hero-img">
@@ -890,14 +893,44 @@
 
 <script>
 // VSL facade — troca thumbnail pelo iframe ao clicar
-function loadVSL(el) {
-  el.style.display = 'none';
-  var player = document.getElementById('vsl-player');
-  var iframe = player.querySelector('iframe');
-  if (window.RMVideo) RMVideo.bunny(iframe); // VSL nova no Bunny Stream: liga a medição e carrega o vídeo
-  else iframe.src = iframe.getAttribute('data-src');
-  player.style.display = 'block';
-}
+// VSL: vídeo do Bunny tocando direto na página (HLS), mudo no autoplay; o toque liga o som e volta ao início.
+// Precisa ser <video> na própria página: dentro do iframe do Bunny o navegador não deixa o toque daqui ligar o som.
+document.addEventListener('DOMContentLoaded', function () {
+  var BUNNY = 'https://vz-fdbd1afd-3d1.b-cdn.net/28ebc2b8-bcbe-43b6-b5f3-70a05f9185f3/';
+  var video = document.getElementById('vsl-video');
+  var botao = document.getElementById('vsl-som');
+  if (!video) return;
+  var controle = window.RMVideo ? RMVideo.html5(video, { autoplayMudo: true }) : null;
+
+  // Autoplay sempre mudo (é o único que o navegador permite sem toque)
+  function tocarMudo() { if (!video.muted) return; var t = video.play(); if (t && t.catch) t.catch(function () {}); }
+  video.addEventListener('loadedmetadata', tocarMudo);
+  video.addEventListener('canplay', tocarMudo);
+  function mp4() { video.src = BUNNY + 'play_720p.mp4'; tocarMudo(); }
+  if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = BUNNY + 'playlist.m3u8'; // iPhone/Safari tocam HLS nativo
+  } else {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.light.min.js';
+    s.onload = function () {
+      if (!window.Hls || !Hls.isSupported()) return mp4();
+      var hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
+      hls.on(Hls.Events.ERROR, function (_, d) { if (d.fatal) { hls.destroy(); mp4(); } });
+      hls.loadSource(BUNNY + 'playlist.m3u8');
+      hls.on(Hls.Events.MANIFEST_PARSED, tocarMudo);
+      hls.attachMedia(video);
+    };
+    s.onerror = mp4;
+    document.head.appendChild(s);
+  }
+
+  botao.addEventListener('click', function () {
+    botao.remove();
+    video.controls = true;
+    if (controle) controle.ativarSom();
+    else { video.muted = false; video.currentTime = 0; video.play(); }
+  });
+});
 
 // Sticky CTA bar — show after hero, hide when #oferta is visible
 (function() {
@@ -935,7 +968,7 @@ if (firstFaq) firstFaq.classList.add('open');
   window.RM_VIDEO = { variante: 'site-vsl-nova', pitchSeg: 792 };
   window.RM_TESTE_SRC = 'teste-site-vsl-nova';
 </script>
-<script src="../js/video-medicao.js?v=3"></script>
+<script src="../js/video-medicao.js?v=5"></script>
 
 <script>
 // Checkout Hotmart: InitiateCheckout no Pixel + repassa UTMs do anúncio (tráfego pago) para a venda
