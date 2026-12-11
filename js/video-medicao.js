@@ -1,0 +1,94 @@
+/*
+ * Medição de progresso do vídeo do topo (teste de sites do RM, fase 1).
+ * Os mesmos nomes de evento nas duas páginas:
+ *   Video_Play, Video_25, Video_50, Video_75, Video_90, Video_Pitch, Video_Completo
+ * Cada evento dispara uma vez por visita (sessionStorage).
+ *
+ * Uso: window.RM_VIDEO = { variante: 'site-atual', pitchSeg: null | 988 };
+ *      RMVideo.youtube(iframe)  -> mede um iframe do YouTube (liga enablejsapi sozinho)
+ *      RMVideo.html5(videoEl)   -> mede um <video> próprio
+ * pitchSeg null = Video_Pitch dispara aos 75% (vídeo atual).
+ */
+(function () {
+  'use strict';
+  var CFG = window.RM_VIDEO || {};
+  var VARIANTE = CFG.variante || 'desconhecida';
+  var CHAVE = 'rm_video_' + VARIANTE;
+  var MARCOS = [25, 50, 75, 90];
+
+  function enviados() {
+    try { return JSON.parse(sessionStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; }
+  }
+  var feitos = enviados();
+
+  function disparar(nome, extra) {
+    if (feitos[nome]) return;
+    feitos[nome] = 1;
+    try { sessionStorage.setItem(CHAVE, JSON.stringify(feitos)); } catch (e) { /* aba privada: segue só em memória */ }
+    var dados = { variante: VARIANTE };
+    if (extra) for (var k in extra) dados[k] = extra[k];
+    try { if (window.fbq) fbq('trackCustom', nome, dados); } catch (e) { console.warn('pixel', nome, e); }
+    try { if (window.gtag) gtag('event', nome, dados); } catch (e) { /* GA opcional */ }
+  }
+
+  // Recebe tempo atual e duração a cada segundo e dispara o que já foi alcançado
+  function avaliar(atual, duracao) {
+    if (!duracao || duracao < 1) return;
+    var pct = atual / duracao * 100;
+    MARCOS.forEach(function (m) { if (pct >= m) disparar('Video_' + m, { segundo: Math.round(atual) }); });
+    var pitch = CFG.pitchSeg ? atual >= CFG.pitchSeg : pct >= 75;
+    if (pitch) disparar('Video_Pitch', { segundo: Math.round(atual) });
+    if (duracao - atual <= 1.5) disparar('Video_Completo', { duracao: Math.round(duracao) });
+  }
+
+  function carregarApiYouTube(pronto) {
+    if (window.YT && window.YT.Player) return pronto();
+    var anterior = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (anterior) anterior(); pronto(); };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = function () { console.warn('RMVideo: API do YouTube não carregou, progresso não será medido'); };
+      document.head.appendChild(s);
+    }
+  }
+
+  function youtube(iframe) {
+    if (!iframe) return;
+    var url = new URL(iframe.getAttribute('data-src') || iframe.src, location.href);
+    url.searchParams.set('enablejsapi', '1');
+    url.searchParams.set('origin', location.origin);
+    if (!iframe.id) iframe.id = 'rm-video-yt';
+    iframe.src = url.toString();
+
+    carregarApiYouTube(function () {
+      var relogio = null;
+      var player = new YT.Player(iframe.id, {
+        events: {
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) {
+              disparar('Video_Play');
+              if (!relogio) relogio = setInterval(function () {
+                try { avaliar(player.getCurrentTime(), player.getDuration()); } catch (err) { /* player ainda montando */ }
+              }, 1000);
+            } else if (e.data === YT.PlayerState.ENDED) {
+              avaliar(player.getDuration(), player.getDuration());
+              clearInterval(relogio); relogio = null;
+            } else if (relogio) {
+              clearInterval(relogio); relogio = null;
+            }
+          }
+        }
+      });
+    });
+  }
+
+  function html5(video) {
+    if (!video) return;
+    video.addEventListener('play', function () { disparar('Video_Play'); });
+    video.addEventListener('timeupdate', function () { avaliar(video.currentTime, video.duration); });
+    video.addEventListener('ended', function () { avaliar(video.duration, video.duration); });
+  }
+
+  window.RMVideo = { youtube: youtube, html5: html5 };
+})();

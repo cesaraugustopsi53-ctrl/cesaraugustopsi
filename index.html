@@ -887,7 +887,8 @@ function loadVSL(el) {
   el.style.display = 'none';
   var player = document.getElementById('vsl-player');
   var iframe = player.querySelector('iframe');
-  iframe.src = iframe.getAttribute('data-src');
+  if (window.RMVideo) RMVideo.youtube(iframe); // liga a medição e carrega o vídeo
+  else iframe.src = iframe.getAttribute('data-src');
   player.style.display = 'block';
 }
 
@@ -923,6 +924,13 @@ if (firstFaq) firstFaq.classList.add('open');
 </script>
 
 <script>
+  // Teste de sites fase 1 · variante A (site atual). Video_Pitch aos 75% do vídeo atual.
+  window.RM_VIDEO = { variante: 'site-atual', pitchSeg: null };
+  window.RM_TESTE_SRC = 'teste-site-atual';
+</script>
+<script src="js/video-medicao.js?v=1"></script>
+
+<script>
 // Checkout Hotmart: InitiateCheckout no Pixel + repassa UTMs do anúncio (tráfego pago) para a venda
 (function () {
   var incoming = new URLSearchParams(location.search);
@@ -933,7 +941,10 @@ if (firstFaq) firstFaq.classList.add('open');
     var botao = url.searchParams.get('utm_content') || 'site';
     if (temAnuncio) {
       incoming.forEach(function (v, k) { if (/^(utm_|src$|sck$|fbclid$)/.test(k)) url.searchParams.set(k, v); });
-      if (!incoming.has('src')) url.searchParams.set('src', botao);
+      // Anúncio do teste de sites: src da variante (é o que separa as vendas na Hotmart)
+      var teste = /^rm-teste-sites/.test(incoming.get('utm_campaign') || '') && window.RM_TESTE_SRC;
+      if (teste) url.searchParams.set('src', window.RM_TESTE_SRC);
+      else if (!incoming.has('src')) url.searchParams.set('src', botao);
       a.href = url.toString();
     }
     a.addEventListener('click', function () {
