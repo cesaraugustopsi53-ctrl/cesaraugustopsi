@@ -444,7 +444,7 @@
         </div>
       </div>
       <div id="vsl-player" style="display:none" class="yt-wrapper yt-vertical">
-        <iframe src="" data-src="https://www.youtube.com/embed/VSL_NOVA_ID?autoplay=1&rel=0&playsinline=1" title="Reconstrução Masculina — César Augusto" allowfullscreen allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+        <iframe src="" data-src="https://iframe.mediadelivery.net/embed/BUNNY_BIBLIOTECA/BUNNY_VIDEO?autoplay=true&preload=true&responsive=true" title="Reconstrução Masculina — César Augusto" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
       </div>
     </div>
     <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-hero" class="btn-primary" id="btn-hero">Quero iniciar minha restauração</a>
@@ -890,7 +890,7 @@ function loadVSL(el) {
   el.style.display = 'none';
   var player = document.getElementById('vsl-player');
   var iframe = player.querySelector('iframe');
-  if (window.RMVideo) RMVideo.youtube(iframe); // liga a medição e carrega o vídeo
+  if (window.RMVideo) RMVideo.bunny(iframe); // VSL nova no Bunny Stream: liga a medição e carrega o vídeo
   else iframe.src = iframe.getAttribute('data-src');
   player.style.display = 'block';
 }
@@ -931,7 +931,7 @@ if (firstFaq) firstFaq.classList.add('open');
   window.RM_VIDEO = { variante: 'site-vsl-nova', pitchSeg: 988 };
   window.RM_TESTE_SRC = 'teste-site-vsl-nova';
 </script>
-<script src="../js/video-medicao.js?v=1"></script>
+<script src="../js/video-medicao.js?v=2"></script>
 
 <script>
 // Checkout Hotmart: InitiateCheckout no Pixel + repassa UTMs do anúncio (tráfego pago) para a venda

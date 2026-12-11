@@ -90,5 +90,27 @@
     video.addEventListener('ended', function () { avaliar(video.duration, video.duration); });
   }
 
-  window.RMVideo = { youtube: youtube, html5: html5 };
+  // Bunny Stream: iframe.mediadelivery.net/embed/<biblioteca>/<video> + player.js
+  function bunny(iframe) {
+    if (!iframe) return;
+    iframe.src = iframe.getAttribute('data-src') || iframe.src;
+    function montar() {
+      var player = new playerjs.Player(iframe);
+      var duracao = 0;
+      player.on('ready', function () {
+        player.getDuration(function (d) { duracao = d; });
+        player.on('play', function () { disparar('Video_Play'); });
+        player.on('timeupdate', function (t) { avaliar(t.seconds, t.duration || duracao); });
+        player.on('ended', function () { avaliar(duracao, duracao); });
+      });
+    }
+    if (window.playerjs) return montar();
+    var s = document.createElement('script');
+    s.src = 'https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js';
+    s.onload = montar;
+    s.onerror = function () { console.warn('RMVideo: player.js do Bunny não carregou, progresso não será medido'); };
+    document.head.appendChild(s);
+  }
+
+  window.RMVideo = { youtube: youtube, html5: html5, bunny: bunny };
 })();
