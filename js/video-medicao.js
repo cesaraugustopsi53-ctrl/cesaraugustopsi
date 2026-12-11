@@ -36,7 +36,8 @@
     if (!duracao || duracao < 1) return;
     var pct = atual / duracao * 100;
     MARCOS.forEach(function (m) { if (pct >= m) disparar('Video_' + m, { segundo: Math.round(atual) }); });
-    var pitch = CFG.pitchSeg ? atual >= CFG.pitchSeg : pct >= 75;
+    // pitchSeg fora do vídeo (ex.: vídeo reeditado mais curto) cai para 75%, para não perder o evento
+    var pitch = CFG.pitchSeg && CFG.pitchSeg < duracao ? atual >= CFG.pitchSeg : pct >= 75;
     if (pitch) disparar('Video_Pitch', { segundo: Math.round(atual) });
     if (duracao - atual <= 1.5) disparar('Video_Completo', { duracao: Math.round(duracao) });
   }
@@ -100,7 +101,12 @@
       player.on('ready', function () {
         player.getDuration(function (d) { duracao = d; });
         player.on('play', function () { disparar('Video_Play'); });
-        player.on('timeupdate', function (t) { avaliar(t.seconds, t.duration || duracao); });
+        // Com autoplay o 'play' pode acontecer antes de os ouvintes existirem: o tempo andando também conta como play
+        player.getPaused(function (pausado) { if (!pausado) disparar('Video_Play'); });
+        player.on('timeupdate', function (t) {
+          if (t.seconds > 0.5) disparar('Video_Play');
+          avaliar(t.seconds, t.duration || duracao);
+        });
         player.on('ended', function () { avaliar(duracao, duracao); });
       });
     }
