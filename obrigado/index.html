@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compra Confirmada — Reconstrução Masculina</title>
-<meta name="robots" content="noindex,nofollow">
-
+<title>Compra aprovada | Reconstrução Masculina</title>
+<meta name="robots" content="noindex">
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VS98RGD9JY"></script>
@@ -14,7 +13,6 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js',new Date());
   gtag('config','G-VS98RGD9JY');
-  gtag('event','purchase',{currency:'BRL',value:297.00});
 </script>
 
 <!-- Microsoft Clarity -->
@@ -28,276 +26,46 @@
 
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --bege: #EFEBE3;
-    --verde: #1B3A2D;
-    --dourado: #C9A84C;
-    --branco: #ffffff;
-    --texto: #2a2a2a;
-    --cinza: #666;
-  }
-
-  html { scroll-behavior: smooth; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bege); color: var(--texto); overflow-x: hidden; line-height: 1.6; }
-
-  .container { max-width: 540px; margin: 0 auto; padding: 0 20px; }
-
-  header {
-    background: var(--verde); padding: 16px 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    text-align: center;
-  }
-  header span { color: #fff; font-weight: 700; font-size: 17px; }
-
-  /* CONFIRMACAO */
-  .confirmacao {
-    background: var(--verde);
-    padding: 52px 20px 48px;
-    text-align: center;
-    color: #fff;
-  }
-  .check-badge {
-    width: 72px; height: 72px; border-radius: 50%;
-    background: rgba(201,168,76,0.15);
-    border: 2px solid var(--dourado);
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 24px;
-  }
-  .check-badge svg {
-    width: 34px; height: 34px;
-    stroke: var(--dourado); stroke-width: 2.5;
-    fill: none; stroke-linecap: round; stroke-linejoin: round;
-  }
-  .label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
-    text-transform: uppercase; color: var(--dourado);
-    display: block; margin-bottom: 14px;
-  }
-  .confirmacao h1 {
-    font-size: clamp(26px, 6vw, 38px); font-weight: 800;
-    line-height: 1.15; margin-bottom: 18px; color: #fff;
-  }
-  .confirmacao p {
-    font-size: 1rem; color: rgba(255,255,255,0.7);
-    max-width: 440px; margin: 0 auto;
-  }
-  .confirmacao p strong { color: #fff; }
-
-  /* CARDS */
-  .secao { padding: 40px 20px; }
-  .card {
-    background: var(--branco); border-radius: 16px;
-    padding: 32px 28px;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-    margin-bottom: 16px;
-  }
-  .card h2 {
-    font-size: 1.2rem; font-weight: 800; color: var(--verde);
-    margin-bottom: 12px;
-  }
-  .card p {
-    font-size: 0.97rem; color: var(--cinza);
-    line-height: 1.7; margin-bottom: 0;
-  }
-  .card p strong { color: var(--texto); }
-
-  .btn-primary {
-    display: block; width: 100%;
-    background: var(--dourado); color: #fff;
-    font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.05rem;
-    padding: 18px 24px; border-radius: 12px; border: none; cursor: pointer;
-    text-decoration: none; text-align: center;
-    transition: opacity 0.2s; margin-top: 20px;
-  }
-  .btn-primary:hover { opacity: 0.9; }
-
-  .btn-wpp {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; background: #fff; color: var(--verde);
-    font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.95rem;
-    padding: 15px 24px; border-radius: 12px; border: 2px solid var(--verde);
-    text-decoration: none; text-align: center;
-    transition: background 0.2s; margin-top: 12px;
-  }
-  .btn-wpp:hover { background: #f0f0f0; }
-
-  /* DIVISOR */
-  .divisor {
-    text-align: center; padding: 0 20px;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.18em;
-    text-transform: uppercase; color: var(--cinza);
-    display: flex; align-items: center; gap: 12px;
-    max-width: 540px; margin: 0 auto;
-  }
-  .divisor::before, .divisor::after {
-    content: ''; flex: 1; height: 1px; background: #d9d3c9;
-  }
-
-  /* UPSELL */
-  .upsell { padding: 32px 20px 16px; }
-  .upsell-intro { text-align: center; margin-bottom: 24px; }
-  .upsell-intro h2 {
-    font-size: clamp(22px, 5vw, 30px); font-weight: 800;
-    color: var(--verde); line-height: 1.2; margin-bottom: 12px;
-  }
-  .upsell-intro p { font-size: 0.97rem; color: var(--cinza); line-height: 1.7; }
-
-  .card-upsell {
-    background: var(--branco); border-radius: 16px;
-    padding: 28px 24px;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-    margin-bottom: 16px;
-    border-top: 4px solid var(--verde);
-    position: relative;
-  }
-  .card-upsell.destaque { border-top-color: var(--dourado); }
-  .tag-destaque {
-    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
-    background: var(--dourado); color: #fff;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
-    text-transform: uppercase; padding: 4px 16px; border-radius: 20px;
-    white-space: nowrap;
-  }
-  .card-upsell h3 {
-    font-size: 1.15rem; font-weight: 800; color: var(--verde);
-    margin-bottom: 14px; margin-top: 6px;
-  }
-  .card-upsell ul { list-style: none; margin-bottom: 20px; }
-  .card-upsell ul li {
-    font-size: 0.93rem; color: var(--cinza);
-    padding: 8px 0; border-bottom: 1px solid #f0ece6;
-    display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
-  }
-  .card-upsell ul li:last-child { border-bottom: none; }
-  .card-upsell ul li::before {
-    content: '';
-    width: 18px; height: 18px; min-width: 18px;
-    border-radius: 50%; background: var(--verde);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A84C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
-    background-size: 11px; background-repeat: no-repeat; background-position: center;
-    margin-top: 2px;
-  }
-  .preco {
-    background: var(--bege); border-radius: 12px;
-    padding: 16px 20px; margin-bottom: 16px;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-  }
-  .preco-de { font-size: 12px; color: var(--cinza); text-decoration: line-through; }
-  .preco-por { font-size: 2rem; font-weight: 800; color: var(--verde); line-height: 1; }
-  .preco-por span { font-size: 1rem; font-weight: 500; margin-right: 2px; }
-  .preco-obs { font-size: 12px; color: var(--cinza); }
-
-  .btn-upsell {
-    display: block; width: 100%;
-    background: var(--verde); color: #fff;
-    font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem;
-    padding: 17px 24px; border-radius: 12px; border: none; cursor: pointer;
-    text-decoration: none; text-align: center; transition: opacity 0.2s;
-  }
-  .btn-upsell:hover { opacity: 0.88; }
-  .btn-upsell.gold { background: var(--dourado); }
-  .btn-upsell small {
-    display: block; font-size: 11px; font-weight: 400;
-    margin-top: 4px; color: rgba(255,255,255,0.65);
-  }
-
-  .btn-nao {
-    display: block; text-align: center;
-    font-size: 13px; color: var(--cinza);
-    padding: 20px; text-decoration: none;
-    transition: color 0.15s; cursor: pointer;
-  }
-  .btn-nao:hover { color: var(--texto); }
-
-  footer {
-    padding: 32px 20px;
-    text-align: center;
-    border-top: 1px solid #ddd8d0;
-  }
-  footer p { font-size: 12px; color: var(--cinza); line-height: 1.8; }
+  :root { --bege: #EFEBE3; --verde: #1B3A2D; --dourado: #C9A84C; --texto: #2a2a2a; --cinza: #5a5a5a; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bege); color: var(--texto); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+  .container { max-width: 540px; margin: 0 auto; padding: 0 22px; }
+  header { background: var(--verde); padding: 16px 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.25); text-align: center; }
+  header span { color: #fff; font-weight: 700; font-size: 17px; letter-spacing: 0.01em; }
+  .topo { background: var(--verde); color: #fff; text-align: center; padding: 40px 0 44px; }
+  .check { width: 68px; height: 68px; border-radius: 50%; background: rgba(201,168,76,0.15); border: 2px solid var(--dourado); display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; }
+  .check svg { width: 32px; height: 32px; stroke: var(--dourado); stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-size: clamp(26px, 6.6vw, 34px); font-weight: 800; line-height: 1.18; }
+  h1 em { font-style: normal; color: var(--dourado); }
+  main { flex: 1; }
+  .texto { padding: 34px 0 40px; }
+  .texto p { font-size: 17px; margin-bottom: 18px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 8px; padding: 18px 20px; border-radius: 10px; background: var(--verde); color: #fff; font-weight: 700; font-size: 17px; text-decoration: none; text-align: center; box-shadow: 0 6px 18px rgba(27,58,45,0.25); }
+  .btn svg { width: 22px; height: 22px; flex: 0 0 22px; fill: #fff; }
+  .btn:active { transform: translateY(1px); }
+  .assinatura { margin-top: 26px; font-size: 15px; color: var(--cinza); }
+  .assinatura strong { color: var(--verde); }
 </style>
 </head>
 <body>
 
 <header>
-  <span>cesaraugustopsi.com.br</span>
+  <span>Reconstrução Masculina</span>
 </header>
 
-<!-- CONFIRMACAO -->
-<section class="confirmacao">
+<section class="topo">
   <div class="container">
-    <div class="check-badge">
-      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-    </div>
-    <span class="label">Compra confirmada</span>
-    <h1>Você tomou a decisão certa.</h1>
-    <p>
-      Você acaba de abrir uma porta que poucos homens têm coragem de abrir.<br><br>
-      <strong>Seu acesso chega por e-mail em até 5 minutos.</strong>
-    </p>
+    <div class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h1>Compra aprovada!</h1>
   </div>
 </section>
 
-<!-- ACESSO -->
-<section class="secao">
-  <div class="container">
-    <div class="card">
-      <h2>Como acessar o curso</h2>
-      <p>
-        A Hotmart vai te enviar um <strong>e-mail com seu login e senha</strong> em até 5 minutos.<br>
-        Se não encontrar na caixa de entrada, verifique a pasta de <strong>spam ou promoções.</strong>
-      </p>
-      <a href="https://member.hotmart.com" class="btn-primary">Acessar área de membros</a>
-    </div>
-
-    <div class="card">
-      <h2>Não recebeu o e-mail?</h2>
-      <p>Se passaram mais de 10 minutos e nada chegou, me chama direto no WhatsApp. Resolvo na hora.</p>
-      <a href="https://wa.me/31991550421?text=Ol%C3%A1%20C%C3%A9sar%2C%20comprei%20o%20Reconstru%C3%A7%C3%A3o%20Masculino%20e%20ainda%20nao%20recebi%20meu%20acesso%20por%20email." target="_blank" class="btn-wpp">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="#1B3A2D"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Falar com o suporte
-      </a>
-    </div>
+<main class="container">
+  <div class="texto">
+    <p>Você vai receber no seu e-mail o acesso ao Reconstrução Masculina. Se não encontrar, olhe na caixa de spam.</p>
+    <p>Bons estudos. Estou com você nessa caminhada.</p>
+    <p class="assinatura"><strong>César Augusto</strong> · Psicanalista</p>
   </div>
-</section>
-
-<!-- DIVISOR -->
-<div class="divisor">
-  <span>Seu próximo passo</span>
-</div>
-
-<!-- GRUPO WHATSAPP -->
-<section class="upsell">
-  <div class="container">
-    <div class="upsell-intro">
-      <span class="label">Grupo de acompanhamento</span>
-      <h2>Entre no grupo do WhatsApp</h2>
-      <p>Você não vai fazer essa reconstrução sozinho. No grupo você tira dúvidas e troca experiências com outros alunos que estão na mesma jornada.</p>
-    </div>
-
-    <div class="card-upsell destaque">
-      <h3>Comunidade Reconstrução Masculina</h3>
-      <ul>
-        <li>Espaço para tirar dúvidas sobre o seu caso</li>
-        <li>Troca de experiências com outros alunos</li>
-        <li>Suporte durante toda a sua reconstrução</li>
-      </ul>
-      <a href="https://chat.whatsapp.com/IcDEAKXGDXJ63QGJQpibif" target="_blank" class="btn-upsell gold">
-        Entrar no grupo do WhatsApp
-      </a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <p>
-      César Augusto Psicanálise &bull; cesaraugustopsi.com.br<br>
-      Dúvidas? Entre em contato pelo WhatsApp: (31) 99155-0421
-    </p>
-  </div>
-</footer>
+</main>
 
 </body>
 </html>
