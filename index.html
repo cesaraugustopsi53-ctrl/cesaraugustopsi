@@ -942,9 +942,12 @@ if (firstFaq) firstFaq.classList.add('open');
     if (temAnuncio) {
       incoming.forEach(function (v, k) { if (/^(utm_|src$|sck$|fbclid$)/.test(k)) url.searchParams.set(k, v); });
       // Anúncio do teste de sites: src da variante (é o que separa as vendas na Hotmart)
-      var teste = /^rm-teste-sites/.test(incoming.get('utm_campaign') || '') && window.RM_TESTE_SRC;
+      // Aceita o nome do link (rm-teste-sites-...) e o nome dinâmico da Meta (RM Teste Sites A ...)
+      var teste = (/teste[\s_-]*sites/i.test(incoming.get('utm_campaign') || '') || incoming.get('utm_content') === 'site-atual') && window.RM_TESTE_SRC;
       if (teste) url.searchParams.set('src', window.RM_TESTE_SRC);
       else if (!incoming.has('src')) url.searchParams.set('src', botao);
+      // Qual botão levou à compra vai no sck, para não apagar a origem guardada no src
+      if (!incoming.has('sck')) url.searchParams.set('sck', botao);
       a.href = url.toString();
     }
     a.addEventListener('click', function () {

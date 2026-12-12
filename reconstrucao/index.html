@@ -985,6 +985,8 @@ if (firstFaq) firstFaq.classList.add('open');
       var teste = window.RM_TESTE_SRC; // esta URL só existe para o teste
       if (teste) url.searchParams.set('src', window.RM_TESTE_SRC);
       else if (!incoming.has('src')) url.searchParams.set('src', botao);
+      // Qual botão levou à compra vai no sck, para não apagar a origem guardada no src
+      if (!incoming.has('sck')) url.searchParams.set('sck', botao);
       a.href = url.toString();
     }
     a.addEventListener('click', function () {
