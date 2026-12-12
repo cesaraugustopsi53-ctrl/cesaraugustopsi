@@ -69,6 +69,15 @@
   .texto p { font-size: 17px; margin-bottom: 18px; }
   .destaque { font-size: 19px !important; font-weight: 700; color: var(--verde); line-height: 1.4; }
 
+  /* PASSOS */
+  .passos { list-style: none; margin: 4px 0 18px; }
+  .passos li { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; }
+  .passos li + li { border-top: 1px solid #ddd5c6; }
+  .passos .n { flex: 0 0 32px; width: 32px; height: 32px; border-radius: 50%; background: var(--verde); color: var(--dourado); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .passos p { font-size: 16px; margin: 0; }
+  .passos strong { color: var(--verde); }
+  .preco .garantia { max-width: 340px; margin: 14px auto 0; font-size: 14px; color: var(--cinza); line-height: 1.5; }
+
   /* O QUE VOCE LEVA */
   .leva {
     background: var(--branco); border-radius: 14px;
@@ -116,21 +125,27 @@
 <main class="container">
   <div class="texto">
     <p class="destaque">O Reconstrução Masculina te mostra o caminho. No Plano de Reconstrução Individual, eu olho para o seu caso.</p>
-    <p><strong>É um encontro com começo, meio e fim.</strong> Em 1h30 a gente segue uma estrutura: olha para onde você está, encontra o que está te prendendo e define juntos os seus próximos passos. Você sai da conversa sabendo o que fazer.</p>
+    <p><strong>É um encontro com começo, meio e fim.</strong> São 1h30, só nós dois, por chamada de vídeo:</p>
+    <ol class="passos">
+      <li><span class="n">1</span><p><strong>Onde você está:</strong> a gente olha com calma para a sua história e o momento de agora.</p></li>
+      <li><span class="n">2</span><p><strong>O que está te prendendo:</strong> identificamos o ponto que mais trava a sua reconstrução.</p></li>
+      <li><span class="n">3</span><p><strong>Seus próximos passos:</strong> você sai com um plano claro do que fazer nas próximas semanas.</p></li>
+    </ol>
   </div>
 
   <div class="leva">
     <h2>O que você leva</h2>
     <ul>
-      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>1h30 individual comigo, por chamada de vídeo</span></li>
+      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>1h30 individual comigo</span></li>
       <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Um plano de próximos passos feito para o seu momento</span></li>
-      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Agendamento direto comigo</span></li>
+      <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Agendamento direto comigo pelo WhatsApp</span></li>
     </ul>
   </div>
 
   <div class="preco">
     <span class="valor">R$ 1.000</span>
     <span class="parcelas">em até 12x no cartão</span>
+    <p class="garantia">Garantia de 7 dias depois da sessão. Se não fizer sentido para você, devolvo o valor.</p>
   </div>
 
   <div class="widget">
@@ -147,7 +162,7 @@ checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
   </div>
 </main>
 
-<footer>César Augusto · Terapeuta masculino e psicanalista</footer>
+<footer>César Augusto · Psicanalista</footer>
 
 </body>
 </html>
