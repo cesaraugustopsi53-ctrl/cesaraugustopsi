@@ -15,6 +15,8 @@
   var VARIANTE = CFG.variante || 'desconhecida';
   var CHAVE = 'rm_video_' + VARIANTE;
   var MARCOS = [25, 50, 75, 90];
+  // prefixo: nome próprio dos eventos por variante (ex.: 'VideoB_' no clone), para a Meta separar sem ler parâmetros
+  var PREFIXO = CFG.prefixo || 'Video_';
 
   function enviados() {
     try { return JSON.parse(sessionStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; }
@@ -22,6 +24,7 @@
   var feitos = enviados();
 
   function disparar(nome, extra) {
+    nome = nome.replace(/^Video_/, PREFIXO);
     if (feitos[nome]) return;
     feitos[nome] = 1;
     try { sessionStorage.setItem(CHAVE, JSON.stringify(feitos)); } catch (e) { /* aba privada: segue só em memória */ }
