@@ -931,25 +931,29 @@ if (firstFaq) firstFaq.classList.add('open');
 <script src="js/video-medicao.js?v=6"></script>
 
 <script>
-// Checkout Hotmart: InitiateCheckout no Pixel + repassa UTMs do anúncio (tráfego pago) para a venda
+// Checkout Hotmart: InitiateCheckout no Pixel + origem da venda no src e botão no sck
 (function () {
   var incoming = new URLSearchParams(location.search);
-  var temAnuncio = false;
-  incoming.forEach(function (v, k) { if (/^(utm_|fbclid$)/.test(k)) temAnuncio = true; });
+  function limpo(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); }
+  // Anúncio do teste de sites: aceita o nome do link (rm-teste-sites-...) e o nome dinâmico da Meta (RM Teste Sites A ...)
+  var teste = (/teste[\s_-]*sites/i.test(incoming.get('utm_campaign') || '') || incoming.get('utm_content') === 'site-atual') && window.RM_TESTE_SRC;
+  // Canal de chegada: o Instagram põe sozinho utm_source=ig e utm_content=link_in_bio no link da bio
+  function canal() {
+    if (teste) return window.RM_TESTE_SRC;
+    if (incoming.get('utm_source')) return limpo(incoming.get('utm_source') + '-' + (incoming.get('utm_content') || incoming.get('utm_medium') || ''));
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^(www|l|lm|m)\./, '') : ''; } catch (e) { ref = ''; }
+    if (ref && ref !== location.hostname) return limpo('ref-' + ref.split('.')[0]);
+    return 'direto';
+  }
+  var origem = incoming.get('src') || canal();
   document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function (a) {
     var url = new URL(a.href);
     var botao = url.searchParams.get('utm_content') || 'site';
-    if (temAnuncio) {
-      incoming.forEach(function (v, k) { if (/^(utm_|src$|sck$|fbclid$)/.test(k)) url.searchParams.set(k, v); });
-      // Anúncio do teste de sites: src da variante (é o que separa as vendas na Hotmart)
-      // Aceita o nome do link (rm-teste-sites-...) e o nome dinâmico da Meta (RM Teste Sites A ...)
-      var teste = (/teste[\s_-]*sites/i.test(incoming.get('utm_campaign') || '') || incoming.get('utm_content') === 'site-atual') && window.RM_TESTE_SRC;
-      if (teste) url.searchParams.set('src', window.RM_TESTE_SRC);
-      else if (!incoming.has('src')) url.searchParams.set('src', botao);
-      // Qual botão levou à compra vai no sck, para não apagar a origem guardada no src
-      if (!incoming.has('sck')) url.searchParams.set('sck', botao);
-      a.href = url.toString();
-    }
+    incoming.forEach(function (v, k) { if (/^(utm_|fbclid$)/.test(k)) url.searchParams.set(k, v); });
+    url.searchParams.set('src', origem);
+    url.searchParams.set('sck', incoming.get('sck') || botao);
+    a.href = url.toString();
     a.addEventListener('click', function () {
       if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: botao });
     });
