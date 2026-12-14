@@ -2,25 +2,23 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="facebook-domain-verification" content="on02ffdxxyvvmn3a73xogfikma3r4k">
-  <title>Reconstrução Masculina — César Augusto</title>
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Reconstrução Masculina — César Augusto">
-  <meta property="og:description" content="O método que 600 homens usaram para se reconstruir após a traição. Transformação real, não promessas.">
+  <title>Reconstrução Masculina | César Augusto</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Mais de 800 homens já entraram para o Reconstrução Masculina. O curso de César Augusto para o homem que traiu e quer se tornar o homem que ela merece.">
+  <meta property="og:title" content="Reconstrução Masculina | César Augusto">
+  <meta property="og:description" content="Ainda há tempo de se tornar o homem que ela merece.">
   <meta property="og:image" content="https://cesaraugustopsi.com.br/img/hero-cesar.jpg">
   <meta property="og:url" content="https://cesaraugustopsi.com.br/reconstrucao/">
-  <meta name="robots" content="noindex, nofollow">
   <meta property="og:type" content="website">
-  <meta name="description" content="O método que 600 homens usaram para se reconstruir após a traição e salvar o casamento. César Augusto — Terapeuta masculino e psicanalista.">
+  <meta name="theme-color" content="#0E231A">
+  <script>document.documentElement.className += ' js';</script>
 
-  <!-- Fonts (preconnect first para priorizar carregamento) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500&display=swap" rel="stylesheet">
-
+  <link rel="preconnect" href="https://vz-fdbd1afd-3d1.b-cdn.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Meta Pixel (mesmo da VSL: 991122353694142) -->
   <script>
@@ -44,855 +42,626 @@
   </script>
 
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
     :root {
-      --bege: #EFEBE3;
-      --verde: #1B3A2D;
-      --dourado: #C9A84C;
-      --branco: #ffffff;
-      --texto: #2a2a2a;
-      --cinza: #666;
-      --cinza-claro: #999;
-      --vermelho: #e53e3e;
+      --verde-noite: #0E231A;
+      --verde-clinico: #1B3A2D;
+      --verde-apoio: #2E5747;
+      --dourado: #C9A227;
+      --dourado-claro: #E3C766;
+      --creme: #F5F0E8;
+      --creme-escuro: #EAE0CF;
+      --branco: #FFFFFF;
+      --tinta: #14201A;
+      --texto-suave: #526158;
+      --linha: #D8CDB8;
+      --vermelho-ancora: #B42318;
+      --dourado-escuro: #8A6D12;
+      --sombra: 0 18px 45px rgba(14, 35, 26, .14);
+      --serif: "Fraunces", "Playfair Display", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
     }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--sans); font-size: 17px; line-height: 1.72; color: var(--tinta); background: var(--creme); overflow-x: hidden; padding-bottom: 0; }
+    body.tem-fixo { padding-bottom: 88px; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--serif); color: var(--verde-noite); font-weight: 600; }
+    h2 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.12; margin-bottom: 18px; }
+    h3 { font-size: 1.3rem; line-height: 1.25; }
+    em { font-style: italic; }
+    strong { font-weight: 700; }
 
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--bege); color: var(--texto); overflow-x: hidden; }
+    .col { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .largo { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .estreita { max-width: 620px; margin: 0 auto; padding: 0 20px; }
+    .centro { text-align: center; }
+    .sec { padding: 72px 0; }
+    .sec-branco { background: var(--branco); }
+    .sec-creme { background: var(--creme); }
+    .sec-creme-escuro { background: var(--creme-escuro); }
+    .sec-escuro { background: var(--verde-noite); color: var(--creme); }
+    .sec-escuro h2, .sec-escuro h3 { color: var(--branco); }
+    .eyebrow { font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dourado-escuro); margin-bottom: 14px; }
+    .sec-escuro .eyebrow { color: var(--dourado-claro); }
+    .lead { color: var(--texto-suave); max-width: 720px; margin-bottom: 32px; }
 
-    /* CONTAINERS */
-    .container { max-width: 540px; margin: 0 auto; padding: 0 20px; }
+    /* Botão principal */
+    .btn {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      width: 100%; max-width: 520px; min-height: 62px; margin: 0 auto; padding: 18px 28px;
+      border-radius: 14px; border: 0; text-decoration: none; cursor: pointer;
+      background: linear-gradient(180deg, var(--dourado-claro), var(--dourado));
+      color: var(--verde-noite); font: 700 1.05rem/1.2 var(--sans);
+      box-shadow: 0 14px 30px rgba(201, 162, 39, .28);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(.96); }
+    .btn:focus-visible { outline: 3px solid var(--verde-clinico); outline-offset: 3px; }
+    .micro { font-size: 13px; line-height: 1.5; color: var(--texto-suave); text-align: center; margin-top: 12px; }
+    .sec-escuro .micro { color: rgba(245, 240, 232, .7); }
 
-    /* HEADER */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--verde); padding: 16px 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    }
-    header span { color: #fff; font-weight: 700; font-size: 17px; letter-spacing: 0.01em; }
+    /* 0. Barra superior */
+    .topbar { background: var(--verde-noite); color: var(--creme); min-height: 40px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; padding: 8px 14px; font: 600 12px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-align: center; }
+    .topbar i, .confianca i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--dourado); vertical-align: middle; }
 
-    /* BUTTONS */
-    .btn-primary {
-      display: block; width: 100%;
-      background: var(--dourado); color: #fff;
-      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1.05rem;
-      padding: 18px 24px; border-radius: 12px; border: none; cursor: pointer;
-      text-decoration: none; text-align: center; letter-spacing: 0.01em;
-      transition: opacity 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.9; }
+    /* 1-2. Hero */
+    .hero { background: radial-gradient(120% 70% at 50% 0%, #fffaf1 0%, var(--creme) 60%); padding: 36px 0 48px; text-align: center; }
+    .marca { font: 700 12px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--verde-apoio); margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(2.15rem, 7vw, 4.4rem); line-height: 1.04; font-weight: 700; max-width: 15ch; margin: 0 auto; letter-spacing: -.01em; }
+    .hero h1 em { color: var(--dourado-escuro); }
+    .sub { font-size: clamp(1.05rem, 2.6vw, 1.35rem); line-height: 1.55; color: var(--texto-suave); max-width: 680px; margin: 16px auto 26px; }
+    .vsl-nota { font-size: 15px; line-height: 1.55; color: var(--texto-suave); max-width: 460px; margin: 16px auto 22px; }
+    .confianca { margin-top: 14px; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--verde-apoio); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; }
 
-    /* SECTION TITLES */
-    .section-title {
-      font-size: 1.9rem; font-weight: 800; color: var(--verde);
-      line-height: 1.18; margin-bottom: 28px;
-    }
-    .section-title-white { color: #fff; }
+    /* VSL (mesmo player e medição da versão anterior) */
+    .vsl-facade-wrap { padding: 14px; margin: 0 auto; max-width: 460px; border-radius: 30px; background: radial-gradient(90% 90% at 50% 30%, var(--verde-apoio) 0%, var(--verde-noite) 75%); box-shadow: var(--sombra); }
+    .yt-wrapper { position: relative; overflow: hidden; border-radius: 22px; }
+    .yt-vertical { aspect-ratio: 9 / 16; width: min(100%, 430px, calc((100svh - 230px) * 9 / 16)); margin: 0 auto; background: #000; border: 1px solid rgba(227, 199, 102, .35); }
+    .yt-vertical video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+    .vsl-som { position: absolute; inset: 0; z-index: 2; width: 100%; border: 0; cursor: pointer; background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.2) 30%, rgba(0,0,0,0) 45%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 9% 16px 0; color: #fff; font-family: var(--sans); }
+    .vsl-som-ico { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(180deg, var(--dourado-claro), var(--dourado)); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,.45); }
+    .vsl-som-ico svg { width: 28px; height: 28px; fill: none; stroke: var(--verde-noite); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .vsl-som-txt { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .9; margin-top: 6px; }
+    .vsl-som-cta { font-size: 1.15rem; font-weight: 700; }
 
-    /* ── HERO ── */
-    #hero { background: var(--bege); padding: 52px 0 48px; text-align: center; }
-    #hero h1 {
-      font-size: 2.5rem; font-weight: 800; line-height: 1.12;
-      color: var(--verde); margin-bottom: 20px; letter-spacing: -0.01em;
-    }
-    #hero .sub {
-      font-size: 1.05rem; color: var(--cinza); line-height: 1.65;
-      margin-bottom: 32px; max-width: 440px; margin-left: auto; margin-right: auto;
-    }
-    .hero-img { margin-top: 36px; }
-    .hero-img img { width: 100%; display: block; border-radius: 16px; }
+    /* 3. Prova rápida */
+    #prova .eyebrow { text-align: center; }
+    .numero-prova { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-bottom: 30px; }
+    .numero-prova strong { font: 700 clamp(3.2rem, 12vw, 5rem)/1 var(--serif); color: var(--verde-clinico); }
+    .numero-prova span { max-width: 420px; color: var(--texto-suave); }
+    .dep-destaque { position: relative; max-width: 760px; margin: 0 auto 22px; background: var(--branco); border: 1px solid var(--linha); border-radius: 22px; padding: 34px 28px 28px; box-shadow: var(--sombra); text-align: center; }
+    .aspas { display: block; font: 700 72px/.6 var(--serif); color: var(--dourado); height: 34px; }
+    .dep-destaque blockquote { font: 600 clamp(1.5rem, 5vw, 2.1rem)/1.25 var(--serif); color: var(--verde-noite); margin: 6px 0 18px; }
+    .dep-destaque figcaption strong { display: block; font-size: 15px; }
+    .dep-destaque figcaption span { font-size: 14px; color: var(--texto-suave); }
+    .dep-grid { display: grid; gap: 18px; }
+    .dep-card { background: var(--branco); border: 1px solid var(--linha); border-radius: 18px; padding: 24px 22px; box-shadow: 0 8px 22px rgba(14, 35, 26, .06); }
+    .dep-situacao { font: 700 12px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--dourado-escuro); margin-bottom: 10px; }
+    .dep-card blockquote { font-size: 16.5px; line-height: 1.6; }
+    .dep-card blockquote strong { color: var(--verde-clinico); }
+    .dep-card figcaption { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--texto-suave); }
 
-    /* ── STATS ── */
-    #stats { padding: 8px 0 48px; }
-    .stat-card {
-      background: #fff; border-radius: 16px; padding: 36px 24px;
-      text-align: center; margin-bottom: 16px;
-      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-    }
-    .stat-icon { margin-bottom: 14px; }
-    .stat-icon svg { width: 36px; height: 36px; stroke: var(--dourado); fill: none; stroke-width: 1.6; }
-    .stat-num { font-size: 2.8rem; font-weight: 800; color: var(--dourado); line-height: 1; margin-bottom: 8px; }
-    .stat-label { font-size: 0.97rem; color: var(--cinza); }
+    /* 4. Esposa */
+    .carta { background: var(--branco); border-left: 4px solid var(--dourado); border-radius: 18px; padding: 32px 24px; box-shadow: var(--sombra); }
+    .carta h2 { font-size: clamp(1.6rem, 4.6vw, 2.4rem); }
+    .carta p { margin-bottom: 16px; }
+    .carta .btn { margin-top: 26px; }
 
-    /* ── BADGES ── */
-    #badges { padding: 0 0 48px; }
-    .badge-pill {
-      display: flex; align-items: center; gap: 12px;
-      background: #fff; border: 1.5px solid rgba(201,168,76,0.28);
-      border-radius: 50px; padding: 14px 22px; margin-bottom: 12px;
-      font-size: 0.97rem; font-weight: 500; color: var(--texto);
-      box-shadow: 0 1px 6px rgba(0,0,0,0.05);
-    }
-    .badge-pill svg { width: 20px; height: 20px; stroke: var(--dourado); fill: none; stroke-width: 1.8; flex-shrink: 0; }
+    /* 5. Perguntas */
+    .perguntas { list-style: none; margin: 8px 0 30px; display: grid; gap: 10px; }
+    .perguntas li { display: flex; gap: 14px; align-items: flex-start; background: var(--branco); border: 1px solid var(--linha); border-radius: 14px; padding: 15px 18px; font-size: 16.5px; line-height: 1.5; font-weight: 500; }
+    .perguntas span { flex: 0 0 auto; font: 700 1.5rem/1 var(--serif); color: var(--dourado); margin-top: 1px; }
+    .fumaca { background: var(--verde-noite); color: var(--creme); border-radius: 22px; padding: 32px 26px; text-align: center; }
+    .fumaca-frase { font: 600 clamp(1.6rem, 5.4vw, 2.4rem)/1.15 var(--serif); color: var(--branco); margin-bottom: 14px; }
+    .fumaca-frase em { color: var(--dourado-claro); }
+    .fumaca p:last-child { color: rgba(245, 240, 232, .85); }
 
-    /* ── PARA QUEM ── */
-    #para-quem { padding: 0 0 60px; text-align: center; }
-    .yt-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 14px; }
-    .yt-vertical video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; background: #000; }
-    .yt-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 14px; }
-    /* VSL nova é vertical 9:16: player inteiro, sem cortar, cabendo na tela */
-    /* Capa no mesmo formato vertical da VSL, para não pular de tamanho ao dar play */
-    .vsl-facade-wrap .vsl-thumbnail { aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 40px) * 9 / 16)); margin: 0 auto; }
-    .vsl-facade-wrap .vsl-thumbnail img.vsl-bg { object-position: center; }
-    .vsl-facade-wrap .vsl-overlay { justify-content: flex-start; padding-top: 16%; background: linear-gradient(to bottom, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0) 75%); }
-    .vsl-som { position: absolute; inset: 0; z-index: 2; width: 100%; border: 0; cursor: pointer; background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 30%, rgba(0,0,0,0) 45%); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 9% 16px 0; color: #fff; font-family: inherit; border-radius: 14px; }
-    .vsl-som-ico { width: 64px; height: 64px; border-radius: 50%; background: var(--dourado); display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.45); animation: vsl-pulso 1.6s ease-in-out infinite; }
-    .vsl-som-txt { font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: .85; margin-top: 6px; }
-    .vsl-som-cta { font-size: 1.15rem; font-weight: 800; }
-    @keyframes vsl-pulso { 50% { transform: scale(1.08); } }
-    @media (prefers-reduced-motion: reduce) { .vsl-som-ico { animation: none; } }
-    #hero .vsl-facade-wrap + .sub { margin-top: 4px; }
-    .yt-vertical { padding-bottom: 0; height: auto; aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 40px) * 9 / 16)); margin: 0 auto; background: #000; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+    /* 6. Fases */
+    #fases h2, #fases .eyebrow { text-align: center; }
+    .fases { list-style: none; display: grid; gap: 18px; margin-top: 30px; position: relative; }
+    .fase { position: relative; background: var(--verde-clinico); border: 1px solid rgba(227, 199, 102, .45); border-radius: 18px; padding: 26px 22px 24px 82px; }
+    .fase-n { position: absolute; left: 22px; top: 22px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--dourado); display: flex; align-items: center; justify-content: center; font: 700 1.5rem/1 var(--serif); color: var(--dourado-claro); background: var(--verde-noite); }
+    .fase h3 { color: var(--branco); margin-bottom: 8px; }
+    .fase p { color: rgba(245, 240, 232, .85); font-size: 16px; line-height: 1.6; }
+    .fase-res { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(227, 199, 102, .3); color: var(--creme) !important; }
+    .fase-res strong { color: var(--dourado-claro); }
 
-    /* ── VSL THUMBNAIL FACADE ── */
-    .vsl-facade-wrap { margin-bottom: 28px; }
-    .vsl-thumbnail {
-      position: relative; border-radius: 14px; overflow: hidden;
-      cursor: pointer; aspect-ratio: 16/9;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.35);
-    }
-    .vsl-thumbnail img.vsl-bg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
-    .vsl-thumbnail:hover img.vsl-bg { transform: scale(1.02); }
-    .vsl-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.72) 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px 20px; gap: 18px;
-    }
-    .vsl-phrase {
-      font-size: 1.3rem; font-weight: 800; font-style: italic;
-      color: #fff; text-align: center; line-height: 1.38;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
-    }
-    .vsl-phrase em { color: var(--dourado); font-style: normal; }
-    .vsl-play-btn {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: rgba(201,168,76,0.9); backdrop-filter: blur(4px);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.45);
-      transition: transform 0.2s, background 0.2s;
-    }
-    .vsl-thumbnail:hover .vsl-play-btn { transform: scale(1.1); background: var(--dourado); }
-    .vsl-play-btn svg { width: 28px; height: 28px; fill: #fff; margin-left: 5px; }
-    .vsl-hint { font-size: 0.78rem; color: rgba(255,255,255,0.7); text-align: center; letter-spacing: 0.06em; text-transform: uppercase; }
+    /* 7. 30 dias */
+    .semanas { list-style: none; display: grid; gap: 18px; }
+    .semanas li { background: var(--branco); border: 1px solid var(--linha); border-radius: 18px; padding: 22px; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "selo selo" "ico txt"; gap: 12px 14px; align-items: center; }
+    .selo-semana { grid-area: selo; justify-self: start; font: 700 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--verde-noite); background: var(--creme-escuro); border-radius: 999px; padding: 8px 12px; }
+    .semanas svg { grid-area: ico; width: 28px; height: 28px; fill: none; stroke: var(--verde-clinico); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .semanas p { grid-area: txt; font-size: 16.5px; line-height: 1.5; font-weight: 500; }
 
-    /* ── HERO PARCELAS ── */
-    .hero-parcelas { text-align: center; font-size: 0.88rem; color: var(--cinza); margin-top: 10px; }
+    /* 8. Conteúdo */
+    .modulos { list-style: none; margin-top: 10px; }
+    .modulos li { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--linha); }
+    .modulos li:first-child { border-top: 1px solid var(--linha); }
+    .mod-n { flex: 0 0 auto; font: 700 1.7rem/1 var(--serif); color: var(--dourado); min-width: 42px; }
+    .modulos h3 { margin-bottom: 6px; }
+    .modulos p { font-size: 16.5px; line-height: 1.6; color: var(--texto-suave); }
+    .modulos p strong { color: var(--verde-noite); }
+    .fecho-conteudo { margin-top: 26px; font-weight: 600; color: var(--verde-clinico); }
 
-    /* ── DEPOIMENTOS ── */
-    #depoimentos { background: var(--verde); padding: 60px 0; }
-    .dep-quote {
-      font-size: 1.2rem; font-weight: 600; font-style: italic; color: var(--dourado);
-      line-height: 1.5; margin-bottom: 12px; text-align: center;
-    }
-    .dep-sub { font-size: 0.95rem; color: rgba(255,255,255,0.75); text-align: center; margin-bottom: 36px; line-height: 1.5; }
-    .dep-label-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(201,168,76,0.35);
-      border-radius: 50px; padding: 9px 18px; margin-bottom: 10px;
-      font-size: 0.87rem; font-weight: 600; color: var(--dourado);
-    }
-    .dep-img-wrapper {
-      border: 1.5px solid rgba(201,168,76,0.38); border-radius: 14px;
-      overflow: hidden; margin-bottom: 24px;
-    }
-    .dep-img-wrapper img { width: 100%; display: block; }
-    .mini-cta-dep {
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(201,168,76,0.28);
-      border-radius: 16px; padding: 28px 24px; text-align: center; margin-top: 8px;
-    }
-    .mini-cta-dep h3 { color: #fff; font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
-    .btn-outline-gold {
-      display: inline-block; border: 2px solid var(--dourado); color: var(--dourado);
-      font-weight: 700; font-size: 0.95rem; padding: 13px 32px; border-radius: 10px;
-      text-decoration: none; letter-spacing: 0.02em; transition: background 0.2s;
-    }
-    .btn-outline-gold:hover { background: rgba(201,168,76,0.1); }
+    /* 9. Para quem */
+    .quem { display: grid; gap: 18px; }
+    .quem-card { border-radius: 18px; padding: 28px 24px; }
+    .quem-card h2 { font-size: clamp(1.45rem, 4vw, 2rem); }
+    .quem-card ul { list-style: none; }
+    .quem-card li { position: relative; padding: 10px 0 10px 34px; font-size: 16.5px; line-height: 1.55; }
+    .quem-card li + li { border-top: 1px solid var(--linha); }
+    .quem-card li::before { position: absolute; left: 0; top: 11px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 13px/1 var(--sans); }
+    .quem-sim { background: var(--branco); border: 1px solid var(--linha); box-shadow: 0 8px 22px rgba(14, 35, 26, .06); }
+    .quem-sim li::before { content: "✓"; background: #E3EEE7; color: var(--verde-clinico); }
+    .quem-nao { background: var(--creme-escuro); }
+    .quem-nao li::before { content: "✕"; background: #F3DDD9; color: var(--vermelho-ancora); }
 
-    /* ── MAIS DEPOIMENTOS ── */
-    #mais-depoimentos { background: var(--verde); padding: 60px 0 50px; }
-    .container-wide { max-width: 900px; }
-    .mais-dep-sub { font-size: 0.95rem; color: rgba(255,255,255,0.75); text-align: center; margin-bottom: 32px; line-height: 1.5; }
-    .dep-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px; margin-bottom: 32px;
-    }
-    .dep-grid-item {
-      border: 1.5px solid rgba(201,168,76,0.3); border-radius: 12px;
-      overflow: hidden; background: rgba(255,255,255,0.03);
-    }
-    .dep-grid-item img { width: 100%; display: block; }
-    .dep-grid-item.destaque { grid-column: span 2; }
-    @media (max-width: 560px) { .dep-grid-item.destaque { grid-column: span 1; } }
+    /* 10. Autoridade */
+    .autoridade { display: grid; gap: 30px; align-items: center; }
+    .autor-foto { width: 100%; max-width: 380px; margin: 0 auto; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 25%; border-radius: 24px; box-shadow: var(--sombra); }
+    .autor-texto p { margin-bottom: 14px; }
+    .numeros { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+    .numeros div { border: 1px solid var(--linha); border-radius: 16px; padding: 18px 16px; text-align: center; }
+    .numeros strong { display: block; font: 700 2.2rem/1 var(--serif); color: var(--verde-clinico); }
+    .numeros span { display: block; margin-top: 8px; font: 700 11px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-suave); }
 
-    /* ── DOR ── */
-    #dor { padding: 60px 0; text-align: center; }
-    #dor h2 { font-size: 1.85rem; font-weight: 800; color: var(--verde); line-height: 1.22; margin-bottom: 32px; }
-    .talvez { font-size: 1.05rem; color: var(--cinza); margin-bottom: 16px; }
-    .insight-card {
-      background: #fff; border-left: 4px solid var(--dourado); border-radius: 12px;
-      padding: 28px 24px; text-align: center; margin: 28px 0;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    }
-    .insight-card p { font-size: 1.05rem; color: var(--cinza); line-height: 1.7; margin-bottom: 12px; }
-    .insight-card p:last-child { margin-bottom: 0; }
-    .transformacao-txt { font-size: 1.1rem; font-weight: 700; color: var(--verde); line-height: 1.5; text-align: center; }
+    /* 11. Prints */
+    #depoimentos h2, #depoimentos .eyebrow { text-align: center; }
+    .prints { display: grid; gap: 18px; margin-top: 28px; align-items: start; }
+    .print { background: var(--branco); border-radius: 16px; padding: 10px; box-shadow: 0 8px 22px rgba(14, 35, 26, .08); }
+    .print img { width: 100%; height: auto; border-radius: 10px; }
+    .print figcaption { font-size: 13px; font-weight: 600; color: var(--texto-suave); padding: 8px 4px 2px; }
 
-    /* ── SE NADA MUDAR ── */
-    #se-nada-mudar { padding: 0 0 60px; }
-    .nada-mudar-card {
-      background: #fff; border-radius: 16px; padding: 32px 24px;
-      box-shadow: 0 2px 14px rgba(0,0,0,0.07);
-    }
-    .nada-mudar-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--verde); margin-bottom: 24px; }
-    .x-item {
-      display: flex; align-items: center; gap: 14px;
-      padding: 14px 0; border-bottom: 1px solid #eee;
-      font-size: 1rem; color: var(--texto);
-    }
-    .x-item:last-of-type { border-bottom: none; }
-    .x-item svg { width: 22px; height: 22px; flex-shrink: 0; }
-    .nada-mudar-divider { height: 1px; background: #e5e5e5; margin: 20px 0; }
-    .nada-mudar-footer { font-size: 1rem; color: var(--cinza); text-align: center; line-height: 1.65; margin-bottom: 24px; }
-    .nada-mudar-footer strong { color: var(--texto); }
+    /* 12. Sigilo */
+    .sigilo { text-align: center; }
+    .cadeado { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: #E3EEE7; display: flex; align-items: center; justify-content: center; }
+    .cadeado svg { width: 28px; height: 28px; fill: none; stroke: var(--verde-clinico); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .sigilo > p { color: var(--texto-suave); max-width: 620px; margin: 0 auto; }
+    .sigilo-itens { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+    .sigilo-itens li { border: 1px solid var(--linha); border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 600; color: var(--verde-clinico); }
 
-    /* ── TRANSFORMACAO ANTES/DEPOIS ── */
-    #transformacao { padding: 0 0 60px; }
-    .trf-arrow { text-align: center; font-size: 1.8rem; color: var(--dourado); margin: 16px 0; font-weight: 300; }
-    .trf-card {
-      background: #fff; border-radius: 16px; padding: 28px 24px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    }
-    .trf-card.crise { border-left: 4px solid var(--vermelho); margin-bottom: 0; }
-    .trf-card.restaurado { border-left: 4px solid var(--dourado); }
-    .trf-header { text-align: center; margin-bottom: 20px; }
-    .trf-header svg { width: 36px; height: 36px; }
-    .trf-title { font-size: 1.1rem; font-weight: 700; color: var(--verde); margin-top: 10px; }
-    .trf-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 0.97rem; color: var(--cinza); }
-    .trf-item::before { content: '•'; font-size: 1.2rem; line-height: 1; }
-    .trf-card.crise .trf-item::before { color: var(--vermelho); }
-    .trf-card.restaurado .trf-item::before { color: var(--dourado); }
+    /* 13. Oferta */
+    #oferta .eyebrow { text-align: center; }
+    .oferta { background: var(--branco); border: 1px solid var(--dourado); border-radius: 26px; padding: 30px 22px; box-shadow: 0 24px 60px rgba(14, 35, 26, .18); }
+    .oferta h2 { text-align: center; font-size: clamp(1.7rem, 5vw, 2.5rem); }
+    .pilha { list-style: none; margin: 8px 0 22px; }
+    .pilha li { position: relative; padding: 13px 0 13px 34px; border-bottom: 1px dashed var(--linha); }
+    .pilha li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 18px; height: 18px; border-radius: 50%; background: var(--dourado) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E231A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    .pilha b { display: block; font-weight: 600; font-size: 16.5px; line-height: 1.4; }
+    .pilha span { display: block; font-size: 14.5px; line-height: 1.5; color: var(--texto-suave); margin-top: 2px; }
+    .comparacao { background: var(--creme); border-radius: 14px; padding: 16px 18px; font-size: 15.5px; line-height: 1.6; color: var(--verde-clinico); margin-bottom: 26px; }
+    .preco-de { text-align: center; font-size: 15px; color: var(--texto-suave); }
+    .preco-de s { color: var(--vermelho-ancora); text-decoration-thickness: 2px; }
+    .preco-hoje { text-align: center; font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--dourado-escuro); margin-top: 6px; }
+    .preco-grande { text-align: center; font: 700 clamp(2.4rem, 8vw, 4rem)/1.05 var(--serif); color: var(--verde-noite); }
+    .preco-vista { text-align: center; font-weight: 600; color: var(--verde-clinico); margin: 4px 0 22px; }
 
-    /* ── O QUE APRENDER ── */
-    #aprender { background: var(--verde); padding: 60px 0; }
-    .learn-card {
-      background: rgba(255,255,255,0.09); border-radius: 14px; padding: 22px 20px;
-      text-align: center; margin-bottom: 12px; font-size: 1rem; color: #fff; font-weight: 500;
-    }
+    /* 14. Garantia */
+    .garantia { display: grid; gap: 22px; justify-items: center; text-align: center; }
+    .garantia p { color: rgba(245, 240, 232, .88); margin-bottom: 14px; }
+    .garantia-fecho { font: 600 1.25rem/1.4 var(--serif); color: var(--dourado-claro) !important; }
+    .selo { width: 132px; height: 132px; border-radius: 50%; background: var(--verde-noite); border: 3px solid var(--dourado); box-shadow: 0 0 0 6px var(--verde-noite), 0 0 0 7px var(--dourado); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .selo-n { font: 700 1.7rem/1 var(--serif); color: var(--dourado-claro); text-transform: uppercase; }
+    .selo-t { font: 700 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--creme); margin-top: 8px; }
 
-    /* ── ESTE CURSO TRANSFORMA ── */
-    #transforma { background: var(--verde); padding: 0 0 60px; text-align: center; }
-    #transforma h2 { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 20px; }
-    #transforma .sub2 { font-size: 1.1rem; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 16px; }
-    #transforma .txt { font-size: 0.97rem; color: rgba(255,255,255,0.75); margin-bottom: 32px; line-height: 1.65; }
+    /* 15. Caminhos */
+    .caminhos { display: grid; gap: 18px; margin: 28px 0 30px; }
+    .caminho { border-radius: 18px; padding: 26px 24px; }
+    .caminho-tag { font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+    .caminho-1 { background: var(--creme-escuro); color: var(--texto-suave); }
+    .caminho-1 .caminho-tag { color: var(--vermelho-ancora); }
+    .caminho-2 { background: var(--verde-noite); border: 1px solid var(--dourado); color: var(--creme); }
+    .caminho-2 .caminho-tag { color: var(--dourado-claro); }
+    .caminhos-fecho { font: 600 clamp(1.25rem, 3.6vw, 1.6rem)/1.35 var(--serif); color: var(--verde-noite); margin-bottom: 26px; }
 
-    /* ── AUTORIDADE ── */
-    #autoridade { background: var(--verde); padding: 0 0 60px; }
-    .aut-photo { border-radius: 16px; overflow: hidden; margin-bottom: 28px; }
-    .aut-photo img { width: 100%; display: block; border-radius: 16px; }
-    .aut-title { font-size: 1.45rem; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 8px; }
-    .aut-gold { color: var(--dourado); }
-    .aut-italic { font-style: italic; color: rgba(255,255,255,0.8); font-size: 0.97rem; line-height: 1.65; margin-bottom: 24px; }
-    .aut-divider { height: 1px; background: rgba(255,255,255,0.12); margin: 24px 0; }
-    .aut-bio { font-size: 0.97rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 16px; }
-    .aut-metodo { font-size: 1.05rem; font-weight: 700; color: #fff; line-height: 1.5; margin-bottom: 4px; }
+    /* 16. FAQ */
+    .faq { margin-top: 26px; border-top: 1px solid var(--linha); }
+    .faq-item { border-bottom: 1px solid var(--linha); }
+    .faq-q { width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; background: none; border: 0; text-align: left; font: 700 16.5px/1.4 var(--sans); color: var(--verde-noite); cursor: pointer; }
+    .faq-q::after { content: "+"; flex: 0 0 auto; font: 400 26px/1 var(--sans); color: var(--dourado); transition: transform .2s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { display: none; padding: 0 0 18px; color: var(--texto-suave); }
+    .faq-item.open .faq-a { display: block; }
 
-    /* ── ESTRUTURA ── */
-    #estrutura { padding: 60px 0; }
-    .bonus-card-gold {
-      background: var(--dourado); border-radius: 16px; padding: 36px 24px;
-      text-align: center; margin-bottom: 28px;
-    }
-    .bonus-card-gold .bonus-icon { font-size: 2rem; margin-bottom: 12px; }
-    .bonus-card-gold h3 { font-size: 1rem; font-weight: 800; color: #fff; letter-spacing: 0.06em; margin-bottom: 16px; text-transform: uppercase; }
-    .bonus-card-gold p { font-size: 0.97rem; color: rgba(255,255,255,0.92); line-height: 1.65; }
-    .bonus-card-gold strong { font-weight: 700; color: #fff; }
-    .modulo-card {
-      background: #fff; border-radius: 16px; padding: 28px 24px; margin-bottom: 16px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    }
-    .modulo-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--verde); margin-bottom: 20px; }
-    .modulo-item {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid #f0f0f0;
-      font-size: 0.95rem; color: var(--cinza);
-    }
-    .modulo-item:last-child { border-bottom: none; }
-    .modulo-item svg { width: 19px; height: 19px; stroke: var(--verde); fill: none; stroke-width: 2.2; flex-shrink: 0; margin-top: 2px; }
+    /* 17. P.S. */
+    .ps { font-size: 18px; line-height: 1.7; margin-bottom: 26px; }
+    .ps span { font: 700 1.5rem/1 var(--serif); color: var(--dourado-escuro); margin-right: 4px; }
 
-    /* ── FOTO CASAL ── */
-    #foto-casal { padding: 0 0 60px; }
-    .casal-photo { border-radius: 16px; overflow: hidden; margin-bottom: 28px; }
-    .casal-photo img { width: 100%; display: block; border-radius: 16px; }
-    #foto-casal h2 { font-size: 1.6rem; font-weight: 700; color: var(--verde); margin-bottom: 16px; }
-    #foto-casal p { font-size: 1rem; color: var(--cinza); line-height: 1.7; }
+    footer { background: var(--verde-noite); color: rgba(245, 240, 232, .6); text-align: center; font-size: 13px; line-height: 1.7; padding: 28px 20px; }
+    footer a { color: rgba(245, 240, 232, .8); }
 
-    /* ── OFERTA ── */
-    #oferta { padding: 32px 0 60px; }
-    .oferta-card {
-      background: #fff; border: 2px solid var(--dourado); border-radius: 20px;
-      padding: 44px 24px 32px; position: relative; margin-top: 24px;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-    }
-    .oferta-badge {
-      position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
-      background: #e53e3e; color: #fff; font-weight: 700; font-size: 1rem;
-      padding: 10px 24px; border-radius: 50px; white-space: nowrap;
-    }
-    .oferta-title { font-size: 1.5rem; font-weight: 800; color: var(--verde); text-align: center; margin-bottom: 24px; }
-    .oferta-itens {
-      background: var(--bege); border-radius: 12px; padding: 20px; margin-bottom: 28px;
-    }
-    .oferta-itens h4 { font-size: 0.95rem; font-weight: 700; color: var(--verde); margin-bottom: 14px; }
-    .oferta-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      font-size: 0.95rem; color: var(--cinza); margin-bottom: 10px; line-height: 1.45;
-    }
-    .oferta-item:last-child { margin-bottom: 0; }
-    .oferta-item svg { width: 18px; height: 18px; stroke: var(--dourado); fill: none; stroke-width: 2.5; flex-shrink: 0; margin-top: 2px; }
-    .preco-de { font-size: 1.05rem; color: var(--cinza-claro); text-align: center; text-decoration: line-through; margin-bottom: 8px; }
-    .preco-por { font-size: 1rem; font-weight: 500; color: var(--cinza); text-align: center; margin-bottom: 14px; }
-    .preco-parcela-destaque { font-size: 2.8rem; font-weight: 800; color: var(--dourado); text-align: center; line-height: 1; margin-bottom: 4px; }
-    .preco-parcela-label { font-size: 0.95rem; color: var(--cinza); text-align: center; margin-bottom: 14px; }
-    .economia-badge {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      background: #2e7d32; color: #fff; font-size: 0.88rem; font-weight: 700;
-      padding: 7px 16px; border-radius: 50px; width: fit-content; margin: 0 auto 12px;
-    }
-    .preco-parcelas { font-size: 0.9rem; color: var(--cinza); text-align: center; margin-bottom: 24px; }
-    .garantia-mini {
-      display: flex; align-items: flex-start; gap: 14px;
-      background: var(--bege); border-radius: 12px; padding: 16px; margin-top: 20px;
-    }
-    .garantia-mini svg { width: 32px; height: 32px; fill: var(--dourado); flex-shrink: 0; }
-    .garantia-mini h4 { font-size: 0.93rem; font-weight: 700; color: var(--verde); margin-bottom: 4px; }
-    .garantia-mini p { font-size: 0.85rem; color: var(--cinza); line-height: 1.5; }
+    /* Botão fixo no celular */
+    .fixo { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(14, 35, 26, .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 -6px 24px rgba(0,0,0,.2); transform: translateY(110%); transition: transform .25s ease; }
+    .fixo.on { transform: none; }
+    .fixo-preco { display: flex; flex-direction: column; line-height: 1.25; flex: 0 0 auto; }
+    .fixo-preco strong { color: var(--dourado-claro); font-size: 15px; white-space: nowrap; }
+    .fixo-preco span { color: rgba(245, 240, 232, .75); font-size: 12px; white-space: nowrap; }
+    .btn-fixo { min-height: 52px; padding: 12px 18px; border-radius: 999px; font-size: 1rem; box-shadow: none; flex: 1 1 auto; }
 
-    /* ── GARANTIA SEÇÃO ── */
-    #garantia { padding: 0 0 60px; }
-    .garantia-box {
-      background: #fff; border: 2px solid var(--dourado); border-radius: 20px;
-      padding: 40px 24px; text-align: center;
+    /* Entrada suave, uma vez por bloco */
+    .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .btn, .fixo { transition: none; } }
+
+    @media (min-width: 640px) {
+      .dep-grid { grid-template-columns: 1fr 1fr; }
+      .prints { grid-template-columns: 1fr 1fr; }
+      .semanas { grid-template-columns: 1fr 1fr; }
+      .carta { padding: 40px 40px; }
+      .oferta { padding: 44px 44px; }
+      .col, .largo, .estreita { padding: 0 32px; }
     }
-    .garantia-icon-circle {
-      width: 72px; height: 72px; background: var(--dourado); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+    @media (min-width: 900px) {
+      body { font-size: 18px; }
+      .topbar { font-size: 13px; }
+      .sec { padding: 104px 0; }
+      .hero { padding: 64px 0 72px; }
+      .col, .largo, .estreita { padding: 0 40px; }
+      .prints { grid-template-columns: 1fr 1fr 1fr; }
+      .fases { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .fases::before { content: ""; position: absolute; left: 12%; right: 12%; top: 44px; height: 1px; background: rgba(227, 199, 102, .5); }
+      .fase { padding: 84px 24px 26px; text-align: center; }
+      .fase-n { left: 50%; top: 22px; transform: translateX(-50%); }
+      .semanas { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+      .quem { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .autoridade { grid-template-columns: 380px 1fr; gap: 56px; }
+      .garantia { grid-template-columns: auto 1fr; text-align: left; justify-items: start; align-items: center; gap: 36px; }
+      .caminhos { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .fixo { display: none; }
+      body.tem-fixo { padding-bottom: 0; }
     }
-    .garantia-icon-circle svg { width: 36px; height: 36px; fill: #fff; }
-    .garantia-box h2 { font-size: 1.4rem; font-weight: 800; color: var(--dourado); line-height: 1.3; margin-bottom: 16px; }
-    .garantia-box p { font-size: 0.97rem; color: var(--cinza); line-height: 1.7; margin-bottom: 20px; }
-    .risco-card { background: var(--bege); border-radius: 12px; padding: 20px; }
-    .risco-card p { font-size: 1.05rem; font-weight: 700; color: var(--verde); line-height: 1.5; margin: 0; }
-
-    /* ── FAQ ── */
-    #faq { padding: 60px 0; }
-    #faq h2 { font-size: 1.9rem; font-weight: 800; color: var(--verde); margin-bottom: 32px; }
-    .faq-item { border-bottom: 1px solid #d8d4cc; }
-    .faq-question {
-      width: 100%; display: flex; justify-content: space-between; align-items: center;
-      padding: 18px 0; background: none; border: none; cursor: pointer;
-      text-align: left; font-family: 'DM Sans', sans-serif; font-size: 0.97rem;
-      font-weight: 500; color: var(--texto); gap: 12px;
-    }
-    .faq-chevron { flex-shrink: 0; transition: transform 0.25s; color: var(--cinza); font-size: 1.2rem; display: block; }
-    .faq-item.open .faq-chevron { transform: rotate(180deg); }
-    .faq-answer { display: none; padding: 0 0 18px; font-size: 0.93rem; color: var(--cinza); line-height: 1.7; }
-    .faq-item.open .faq-answer { display: block; }
-
-    /* ── CTA FINAL ── */
-    #cta-final { background: var(--verde); padding: 60px 0; text-align: center; }
-    #cta-final h2 { font-size: 1.9rem; font-weight: 800; color: #fff; margin-bottom: 20px; line-height: 1.2; }
-    #cta-final p { font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 32px; line-height: 1.65; }
-
-    /* ── FOOTER ── */
-    footer { background: var(--verde); padding: 32px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
-    footer p { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 4px; }
-
-    /* ── STICKY CTA ── */
-    .sticky-cta-bar {
-      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 98;
-      background: var(--verde); padding: 12px 20px;
-      box-shadow: 0 -2px 16px rgba(0,0,0,0.25);
-    }
-    .sticky-cta-bar.visible { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; }
-
-    .sticky-price-info { display: flex; flex-direction: column; line-height: 1.3; flex-shrink: 0; }
-    .sticky-price-main { font-size: 1.1rem; font-weight: 800; color: var(--dourado); white-space: nowrap; }
-    .sticky-price-parcelas { font-size: 0.68rem; color: rgba(255,255,255,0.7); white-space: nowrap; }
-    .sticky-cta-bar .btn-primary { white-space: nowrap; font-size: 0.88rem; padding: 13px 18px; flex-shrink: 0; min-width: 0; }
-
-    @media (max-width: 400px) {
-      .sticky-cta-bar.visible { flex-wrap: wrap; row-gap: 8px; }
-      .sticky-cta-bar .btn-primary { flex: 1 1 100%; text-align: center; }
+    @media (max-width: 899px) {
+      .fases::before { content: ""; position: absolute; left: 44px; top: 30px; bottom: 30px; width: 1px; background: rgba(227, 199, 102, .5); }
     }
   </style>
+
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=991122353694142&ev=PageView&noscript=1" alt=""/></noscript>
 
-<!-- HEADER -->
-<header>
-  <div class="container">
-    <span>Reconstrução Masculina</span>
-  </div>
-</header>
+<!-- 0. BARRA SUPERIOR -->
+<div class="topbar">Acesso imediato <i></i> Compra discreta <i></i> Garantia de 7 dias</div>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <h1>Você traiu, feriu e quase perdeu a mulher da sua vida?</h1>
+<!-- 1-2. HEADLINE + VSL -->
+<section id="hero" class="hero">
+  <div class="col">
+    <p class="marca">Reconstrução Masculina</p>
+    <h1>Você traiu, feriu e quase perdeu <em>a mulher da sua vida?</em></h1>
+    <p class="sub">Ainda há tempo de se tornar o homem que ela merece. O Reconstrução Masculina reconstrói o homem. O casamento responde como consequência.</p>
+
     <!-- VSL nova: já entra tocando sem som; o toque liga o som e recomeça do início -->
     <div class="vsl-facade-wrap">
       <div id="vsl-player" class="yt-wrapper yt-vertical">
         <video id="vsl-video" muted autoplay playsinline preload="auto" poster="https://vz-fdbd1afd-3d1.b-cdn.net/28ebc2b8-bcbe-43b6-b5f3-70a05f9185f3/thumbnail.jpg"></video>
         <button type="button" class="vsl-som" id="vsl-som" aria-label="Ativar o som e assistir do início">
-          <span class="vsl-som-ico" aria-hidden="true">🔊</span>
+          <span class="vsl-som-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>
           <span class="vsl-som-txt">Seu vídeo já começou</span>
           <span class="vsl-som-cta">Toque para ouvir</span>
         </button>
       </div>
     </div>
-    <p class="sub">Aprenda o caminho para se tornar um homem confiável novamente e reconstruir a confiança, a admiração e o vínculo com sua esposa.</p>
-    <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-hero" class="btn-primary" id="btn-hero">Quero iniciar minha restauração</a>
-    <p class="hero-parcelas">12x de R$43,61</p>
-    <div class="hero-img">
-      <img src="../img/casal-cesar.jpg" alt="Casal reconstruindo o relacionamento" fetchpriority="high">
-    </div>
+    <p class="vsl-nota">Assiste até o final. No vídeo eu te mostro por que você fez o que fez e o caminho para sair desse padrão.</p>
+
+    <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-hero" class="btn" id="btn-hero">Quero iniciar minha reconstrução</a>
+    <p class="micro">12x de R$43,61 no cartão ou R$397,90 à vista. Acesso imediato.</p>
+    <p class="confianca">Compra discreta <i></i> Acesso imediato <i></i> Garantia de 7 dias</p>
   </div>
 </section>
 
-<!-- STATS -->
-<section id="stats">
-  <div class="container">
-    <div class="stat-card">
-      <div class="stat-icon">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      </div>
-      <div class="stat-num">800+</div>
-      <div class="stat-label">Alunos transformados</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">
-        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      </div>
-      <div class="stat-num">100%</div>
-      <div class="stat-label">Método testado em campo</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      </div>
-      <div class="stat-num">1 ano</div>
-      <div class="stat-label">Acesso ao conteúdo</div>
-    </div>
-  </div>
-</section>
-
-<!-- TRUST BADGES -->
-<section id="badges">
-  <div class="container">
-    <div class="badge-pill">
-      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      Garantia de 7 dias
-    </div>
-    <div class="badge-pill">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Acesso imediato
-    </div>
-    <div class="badge-pill">
-      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      Método comprovado
-    </div>
-  </div>
-</section>
-
-<!-- PARA QUEM -->
-<section id="para-quem">
-  <div class="container">
-    <h2 class="section-title" style="text-align:center">Este curso é para você se...</h2>
-    <div class="badge-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Você traiu sua esposa e foi descoberto</div>
-    <div class="badge-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Você quer salvar o casamento de verdade</div>
-    <div class="badge-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Você quer entender por que traiu e parar de repetir</div>
-    <div class="badge-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Você quer se tornar um homem diferente, não só pedir desculpa</div>
-  </div>
-</section>
-
-<!-- DEPOIMENTOS -->
-<section id="depoimentos">
-  <div class="container">
-    <h2 class="section-title section-title-white">O que os alunos estão dizendo</h2>
-    <p class="dep-quote">"O que 3 anos de terapia não fez, o curso fez em 3 aulas"</p>
-    <p class="dep-sub">Prints reais de mensagens que recebo dos homens que passaram pelo curso</p>
-
-    <div class="dep-label-pill">⭐ Aluno após 3 aulas</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-1.jpeg" alt="Depoimento — aluno após 3 aulas">
-    </div>
-
-    <div class="dep-label-pill">⭐ Esposa sobre terapia</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-2.jpeg" alt="Depoimento — esposa sobre terapia">
-    </div>
-
-    <div class="dep-label-pill">⭐ Recuperando o casamento</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-3.jpeg" alt="Depoimento — recuperando o casamento">
-    </div>
-
-    <div class="dep-label-pill">⭐ Círculo RM: quase 40 anos reaprendendo</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-novo-1-circulo-rm.jpeg" alt="Depoimento — Círculo RM, reaprendendo o que é ser homem">
-    </div>
-
-    <div class="dep-label-pill">⭐ Esposa e pornografia: a chave virou</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-novo-2-esposa-real.jpeg" alt="Depoimento — reflexão sobre pornografia e a esposa real">
-    </div>
-
-    <div class="dep-label-pill">⭐ Traindo e reconstruindo</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-novo-3-traicao-reconstrucao.jpeg" alt="Depoimento — depois de trair, reconstruindo o casamento">
-    </div>
-
-    <div class="dep-label-pill">⭐ Direcionamento como homem</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/IMG_1998.JPEG" alt="Depoimento — direcionamento como homem">
-    </div>
-
-    <div class="dep-label-pill">⭐ Melhorei em muitos aspectos</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/IMG_2521.JPEG" alt="Depoimento — melhorei em muitos aspectos">
-    </div>
-
-    <div class="dep-label-pill">⭐ Poucos dias após a traição ser descoberta</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-novo-4-traicao-recente.jpeg" alt="Depoimento — reconstrução começando dias após a traição">
-    </div>
-
-    <div class="dep-label-pill">⭐ 23 anos de casamento, filhos, separação</div>
-    <div class="dep-img-wrapper">
-      <img src="../img/dep-novo-5-23-anos.jpeg" alt="Depoimento — 23 anos de casamento em reconstrução">
-    </div>
-
-    <div class="mini-cta-dep">
-      <h3>Quer ser o próximo?</h3>
-      <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-dep1" class="btn-outline-gold">Ver oferta especial</a>
-    </div>
-  </div>
-</section>
-
-<!-- DOR -->
-<section id="dor">
-  <div class="container">
-    <h2>Você não está aqui por curiosidade.<br>Você está aqui porque algo se quebrou.</h2>
-    <p class="talvez">Talvez houve traição.</p>
-    <p class="talvez">Talvez mentiras.</p>
-    <p class="talvez">Talvez distância emocional.</p>
-    <p class="talvez">E no fundo você já percebeu:</p>
-    <div class="insight-card">
-      <p>Pedir desculpa não reconstrói confiança.</p>
-      <p>Prometer mudança não sustenta nada.</p>
-    </div>
-    <p class="transformacao-txt">O que restaura é transformação interna sustentada.</p>
-  </div>
-</section>
-
-<!-- SE NADA MUDAR -->
-<section id="se-nada-mudar">
-  <div class="container">
-    <div class="nada-mudar-card">
-      <h3>Se nada mudar, a tendência é clara:</h3>
-      <div class="x-item">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e53e3e" stroke-width="2"/><path d="M15 9l-6 6M9 9l6 6" stroke="#e53e3e" stroke-width="2" stroke-linecap="round"/></svg>
-        A frieza aumenta
-      </div>
-      <div class="x-item">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e53e3e" stroke-width="2"/><path d="M15 9l-6 6M9 9l6 6" stroke="#e53e3e" stroke-width="2" stroke-linecap="round"/></svg>
-        A distância cresce
-      </div>
-      <div class="x-item">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e53e3e" stroke-width="2"/><path d="M15 9l-6 6M9 9l6 6" stroke="#e53e3e" stroke-width="2" stroke-linecap="round"/></svg>
-        O respeito diminui
-      </div>
-      <div class="x-item">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e53e3e" stroke-width="2"/><path d="M15 9l-6 6M9 9l6 6" stroke="#e53e3e" stroke-width="2" stroke-linecap="round"/></svg>
-        O casamento morre em silêncio
-      </div>
-      <div class="nada-mudar-divider"></div>
-      <p class="nada-mudar-footer">Não por falta de amor.<br>Mas por falta de <strong>segurança</strong>.</p>
-      <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-nada-mudar" class="btn-primary">Começar agora</a>
-    </div>
-  </div>
-</section>
-
-<!-- TRANSFORMACAO -->
-<section id="transformacao">
-  <div class="container">
-    <h2 class="section-title">A transformação que te espera</h2>
-    <div class="trf-card crise">
-      <div class="trf-header">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#e53e3e" stroke-width="2"/><path d="M15 9l-6 6M9 9l6 6" stroke="#e53e3e" stroke-width="2" stroke-linecap="round"/></svg>
-        <div class="trf-title">Homem em crise</div>
-      </div>
-      <div class="trf-item">Perdido sem direção</div>
-      <div class="trf-item">Inseguro emocionalmente</div>
-      <div class="trf-item">Distante e ausente</div>
-      <div class="trf-item">Repetindo os mesmos erros</div>
-      <div class="trf-item">Sem controle dos impulsos</div>
-    </div>
-    <div class="trf-arrow">&#x2192;</div>
-    <div class="trf-card restaurado">
-      <div class="trf-header">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C9A84C" stroke-width="2"/><path d="M8 12l3 3 5-5" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div class="trf-title">Homem restaurado</div>
-      </div>
-      <div class="trf-item">Com propósito claro</div>
-      <div class="trf-item">Confiante e maduro</div>
-      <div class="trf-item">Presente e atencioso</div>
-      <div class="trf-item">Quebrando padrões destrutivos</div>
-      <div class="trf-item">Com autocontrole real</div>
-    </div>
-  </div>
-</section>
-
-<!-- O QUE APRENDER -->
-<section id="aprender">
-  <div class="container">
-    <h2 class="section-title section-title-white" style="text-align:center">O que você vai aprender</h2>
-    <div class="learn-card">Reconstruir sua identidade masculina</div>
-    <div class="learn-card">Quebrar padrões inconscientes</div>
-    <div class="learn-card">Desenvolver autocontrole sexual</div>
-    <div class="learn-card">Construir maturidade emocional</div>
-    <div class="learn-card">Tornar-se um Porto Seguro para sua esposa</div>
-    <div class="learn-card">Sustentar mudança real ao longo do tempo</div>
-  </div>
-</section>
-
-<!-- ESTE CURSO TRANSFORMA -->
-<section id="transforma">
-  <div class="container">
-    <h2>Este curso transforma você em um homem diferente.</h2>
-    <p class="sub2">E homens diferentes constroem relacionamentos diferentes.</p>
-    <p class="txt">A mudança começa em você, e o relacionamento reflete essa transformação.</p>
-    <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-transforma" class="btn-primary">Começar agora</a>
-  </div>
-</section>
-
-<!-- AUTORIDADE -->
-<section id="autoridade">
-  <div class="container">
-    <div class="aut-photo">
-      <img src="../img/hero-cesar.jpg" alt="César Augusto — Terapeuta masculino e psicanalista">
-    </div>
-    <p class="aut-title">Reconstrução Masculina não é sobre "salvar casamento".</p>
-    <p class="aut-title aut-gold">É sobre reconstruir o homem.</p>
-    <p class="aut-italic">Porque quando o homem muda de verdade, o relacionamento responde.</p>
-    <div class="aut-divider"></div>
-    <p class="aut-bio">Terapeuta masculino, psicanalista, cristão e casado.</p>
-    <p class="aut-bio">Atendo há anos homens em crise conjugal. Já acompanhei centenas de casos de adultério, frieza, afastamento emocional e relacionamentos à beira do fim.</p>
-    <div class="aut-divider"></div>
-    <p class="aut-metodo">Este curso nasceu da prática clínica.<br>Não é teoria. Não é motivação.</p>
-    <p class="aut-metodo aut-gold">É método.</p>
-  </div>
-</section>
-
-<!-- ESTRUTURA DO CURSO -->
-<section id="estrutura">
-  <div class="container">
-    <h2 class="section-title">Estrutura Real do Curso</h2>
-    <div class="bonus-card-gold">
-      <div class="bonus-icon">🎁</div>
-      <h3>Bônus Exclusivo Incluído</h3>
-      <p>Além dos 2 módulos principais, você recebe acesso ao módulo bônus <strong>"Vença a Pornografia"</strong> — estratégias práticas para romper o ciclo e reconstruir intimidade real.</p>
-    </div>
-    <div class="yt-wrapper" style="margin-bottom:28px">
-      <iframe src="https://www.youtube.com/embed/QL-c1oVlZ5E" title="Por dentro do curso — César Augusto" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
-    </div>
-    <div class="modulo-card">
-      <h3>Módulo 01 — Reconstrução do Homem</h3>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Padrões inconscientes</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Autossabotagem</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Impulso sexual</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Masculinidade</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Disciplina mental</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Autoestima</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Sustentar mudança</div>
-    </div>
-    <div class="modulo-card">
-      <h3>Módulo 02 — Reconstrução do Relacionamento</h3>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Verdade brutal</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Perdão e ferida</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Reconquista da confiança</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Desejo e intimidade</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Linguagens do amor</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>O novo homem</div>
-    </div>
-    <div class="modulo-card">
-      <h3>Bônus — Vença a Pornografia</h3>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Estratégias práticas para romper o ciclo</div>
-      <div class="modulo-item"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Reconstrução da intimidade real</div>
-    </div>
-  </div>
-</section>
-
-<!-- FOTO CASAL + TRANSFORMACAO POSSIVEL -->
-<section id="foto-casal">
-  <div class="container">
-    <div class="casal-photo">
-      <img src="../img/casamento.jpeg" alt="César Augusto e esposa — a transformação é possível">
-    </div>
-    <h2>A transformação é possível</h2>
-    <p>Relacionamentos podem ser reconstruídos quando há compromisso real com a mudança. O trabalho é interno, mas os frutos aparecem na vida a dois.</p>
-  </div>
-</section>
-
-<!-- OFERTA -->
-<section id="oferta">
-  <div class="container">
-    <div class="oferta-card">
-      <div class="oferta-badge">🔥 Oferta Especial</div>
-      <h2 class="oferta-title">Garanta seu acesso agora</h2>
-      <div class="oferta-itens">
-        <h4>O que você recebe:</h4>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Módulo 1: Reconstrução do Homem</div>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Módulo 2: Restauração do Casamento</div>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Bônus: Vença a Pornografia</div>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Bônus: +3 horas de encontros ao vivo gravados</div>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Bônus: Ebook Depois da Traição</div>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Comunidade exclusiva no grupo do WhatsApp</div>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Acesso por 1 ano completo</div>
-        <div class="oferta-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Assista no celular, tablet ou PC</div>
-      </div>
-      <p class="preco-de">De R$597</p>
-      <p class="preco-parcela-destaque">12x de R$43,61</p>
-      <p class="preco-parcela-label">no cartão</p>
-      <div class="economia-badge">💰 Economia de R$200</div>
-      <p class="preco-por">ou R$397,90 à vista</p>
-      <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-oferta" class="btn-primary" id="btn-oferta">Quero começar agora</a>
-      <div class="garantia-mini">
-        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <div>
-          <h4>Garantia Incondicional de 7 Dias</h4>
-          <p>Se não for para você, devolvemos 100% do seu investimento</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MAIS DEPOIMENTOS -->
-<section id="mais-depoimentos">
-  <div class="container container-wide">
-    <h2 class="section-title section-title-white">Mais homens, mais histórias reais</h2>
-    <p class="mais-dep-sub">Só nas últimas semanas, dezenas de mensagens como estas chegaram no meu WhatsApp e Instagram</p>
-
+<!-- 3. PROVA RÁPIDA -->
+<section class="sec sec-branco" id="prova">
+  <div class="largo">
+    <p class="eyebrow">Prova real</p>
+    <div class="numero-prova"><strong>800+</strong><span>Mais de 800 homens já entraram para o Reconstrução Masculina.</span></div>
+    <figure class="dep-destaque reveal">
+      <span class="aspas" aria-hidden="true">“</span>
+      <blockquote>3 aulas valeram mais que 3 anos de terapia.</blockquote>
+      <figcaption><strong>Aluno do Reconstrução Masculina</strong><span>Mensagem de um aluno depois de 3 aulas</span></figcaption>
+    </figure>
     <div class="dep-grid">
-      <div class="dep-grid-item destaque"><img loading="lazy" src="../img/mais-dep-13-caderno.jpeg" alt="Depoimento — caderno de anotações e propósitos"></div>
-      <div class="dep-grid-item destaque"><img loading="lazy" src="../img/mais-dep-03-esposa.jpeg" alt="Depoimento — esposa relatando a mudança do marido"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-10.jpeg" alt="Depoimento — curso, terapia e reconstrução masculina"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-11.jpeg" alt="Depoimento — motivação para não continuar numa vida medíocre"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-01.jpeg" alt="Depoimento — vou ficar sempre fazendo"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-02.jpeg" alt="Depoimento — mudou minha mente e minha vida"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-04.jpeg" alt="Depoimento — ensinamentos vão transformar a vida de muitas pessoas"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-05.jpeg" alt="Depoimento — pornografia é um vício que destrói qualquer relacionamento"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-06.jpeg" alt="Depoimento — o curso me ajudou a descobrir quem eu era"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-07.jpeg" alt="Depoimento — tenho me tornado um homem melhor"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-08.jpeg" alt="Depoimento — consegui dar espaço para ela conversar sem defensiva"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-09.jpeg" alt="Depoimento — já comprei reconstrução masculina e adorei o conteúdo"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-12.jpeg" alt="Depoimento — âncora emocional, simples e mágico"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-14.jpeg" alt="Depoimento — quero meu casamento renovado"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-15.jpeg" alt="Depoimento — minha filha merece um pai melhor"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-16.jpeg" alt="Depoimento — desejo reconstruir um homem de verdade"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-17.jpeg" alt="Depoimento — primeiro preciso me reconstruir como homem"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-18.jpeg" alt="Depoimento — vou levar cada ensinamento dos módulos"></div>
-      <div class="dep-grid-item"><img loading="lazy" src="../img/mais-dep-19.jpeg" alt="Depoimento — já comecei a perceber as causas da minha situação"></div>
-    </div>
-
-    <div class="mini-cta-dep">
-      <h3>Quer ser o próximo?</h3>
-      <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-dep2" class="btn-outline-gold">Ver oferta especial</a>
+      <figure class="dep-card reveal">
+        <p class="dep-situacao">Aluno que traiu a esposa</p>
+        <blockquote>“Seu conteúdo tá me fazendo refletir e <strong>entender o porquê, mesmo amando, eu traí</strong>. Hoje, depois de ter destruído minha mulher, tento reconstruir, e de imediato abominei da minha vida conteúdo adulto e as mentiras que nos assombravam.”</blockquote>
+        <figcaption>Aluno do Reconstrução Masculina</figcaption>
+      </figure>
+      <figure class="dep-card reveal">
+        <p class="dep-situacao">Esposa de aluno</p>
+        <blockquote>“<strong>De 2 semanas para cá tudo mudou</strong>, sexo melhorou, qualquer encostada ele investe, <strong>me sinto olhada e desejada novamente!</strong> Ele diz não consumir mais pornografia há 2 meses.”</blockquote>
+        <figcaption>Esposa de aluno</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- GARANTIA -->
-<section id="garantia">
-  <div class="container">
-    <div class="garantia-box">
-      <div class="garantia-icon-circle">
-        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+<!-- 4. ESPOSA COMPRADORA -->
+<section class="sec sec-creme-escuro" id="esposa">
+  <div class="col">
+    <div class="carta reveal">
+      <h2>Se você é a esposa e chegou até aqui, lê isso.</h2>
+      <p>Você pode dar o primeiro passo por ele. Quem quebrou a confiança foi ele. Quem reconstrói é ele. Você compra no seu nome, manda o acesso para ele e deixa a decisão de assistir com ele.</p>
+      <p>A decisão de não ficar parada esperando ele mudar de ideia é sua. Muita esposa entra exatamente assim, comprando para o marido, até de presente.</p>
+      <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-esposa" class="btn">Garantir o acesso para ele</a>
+      <p class="micro">12x de R$43,61 ou R$397,90 à vista. Garantia de 7 dias.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PERGUNTAS -->
+<section class="sec sec-creme" id="perguntas">
+  <div class="col">
+    <p class="eyebrow">A raiz do padrão</p>
+    <h2>As perguntas que ficam martelando na sua cabeça</h2>
+    <ol class="perguntas">
+      <li class="reveal"><span>?</span>Por que eu fiz isso com a mulher que eu amo?</li>
+      <li class="reveal"><span>?</span>Por que eu prometo mudar e volto para o mesmo padrão?</li>
+      <li class="reveal"><span>?</span>Por que a pornografia tomou o lugar do desejo pela minha esposa?</li>
+      <li class="reveal"><span>?</span>Ela vai conseguir confiar em mim de novo algum dia?</li>
+      <li class="reveal"><span>?</span>O que eu faço quando ela traz a dor de novo e eu travo?</li>
+      <li class="reveal"><span>?</span>Como eu sustento a mudança quando a vontade de recair aparece?</li>
+    </ol>
+    <div class="fumaca reveal">
+      <p class="fumaca-frase">Traição é fumaça. <em>O incêndio é outro.</em></p>
+      <p>Enquanto a raiz do padrão continua intacta, a promessa dura duas semanas e o ciclo recomeça. É a raiz que o Reconstrução Masculina trata.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. MECANISMO EM 3 FASES -->
+<section class="sec sec-escuro" id="fases">
+  <div class="largo">
+    <p class="eyebrow">O caminho</p>
+    <h2>A Reconstrução em 3 fases</h2>
+    <ol class="fases">
+      <li class="fase reveal">
+        <span class="fase-n">1</span>
+        <h3>Reconstrução do Homem</h3>
+        <p>Você entende a raiz do seu padrão: validação, vazio, ego frágil, infância e figura paterna.</p>
+        <p class="fase-res"><strong>Resultado:</strong> você para de fugir da própria responsabilidade e começa a construir caráter.</p>
+      </li>
+      <li class="fase reveal">
+        <span class="fase-n">2</span>
+        <h3>Restauração do Relacionamento</h3>
+        <p>Você aprende a assumir o erro sem se defender, acolher ela na dor e reconstruir confiança com atitude repetida.</p>
+        <p class="fase-res"><strong>Resultado:</strong> ela volta a enxergar um homem em quem pode confiar.</p>
+      </li>
+      <li class="fase reveal">
+        <span class="fase-n">3</span>
+        <h3>Vença a Pornografia</h3>
+        <p>Você corta o consumo escondido, entende o que ele ocupava dentro de você e aprende a sustentar a liberdade.</p>
+        <p class="fase-res"><strong>Resultado:</strong> o desejo volta para a sua esposa e a recaída perde a força.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. PRIMEIROS 30 DIAS -->
+<section class="sec sec-creme" id="trinta">
+  <div class="largo">
+    <p class="eyebrow">Plano de entrada</p>
+    <h2>Os primeiros 30 dias</h2>
+    <p class="lead">Você recebe uma ordem de começo. Uma aula por dia, registro diário simples de vitória e recaída, e uma ferramenta para o momento em que a vontade aperta.</p>
+    <ol class="semanas">
+      <li class="reveal"><span class="selo-semana">Semana 1</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><p>Diagnóstico do padrão e corte da pornografia.</p></li>
+      <li class="reveal"><span class="selo-semana">Semana 2</span><svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg><p>Raiz e responsabilidade.</p></li>
+      <li class="reveal"><span class="selo-semana">Semana 3</span><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><p>Conversas difíceis e acolhimento da dor dela.</p></li>
+      <li class="reveal"><span class="selo-semana">Semana 4</span><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg><p>Caráter, desejo e sustentação da mudança.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8. O QUE TEM DENTRO -->
+<section class="sec sec-branco" id="conteudo">
+  <div class="col">
+    <p class="eyebrow">Conteúdo</p>
+    <h2>O que você recebe dentro do Reconstrução Masculina</h2>
+    <ol class="modulos">
+      <li class="reveal">
+        <span class="mod-n">01</span>
+        <div><h3>Reconstrução do Homem</h3>
+        <p>Padrões inconscientes, autossabotagem, impulso sexual, masculinidade, disciplina mental, autoestima e como sustentar a mudança. <strong>Você entende de onde vem o que você fez.</strong></p></div>
+      </li>
+      <li class="reveal">
+        <span class="mod-n">02</span>
+        <div><h3>Restauração do Relacionamento</h3>
+        <p>Verdade, perdão e ferida, reconquista da confiança, desejo e intimidade, linguagens do amor e o novo homem. <strong>Você aprende o que fazer com a dor dela.</strong></p></div>
+      </li>
+      <li class="reveal">
+        <span class="mod-n">03</span>
+        <div><h3>Vença a Pornografia</h3>
+        <p>Estratégias práticas para romper o ciclo e reconstruir a intimidade real. <strong>A recaída perde a força.</strong></p></div>
+      </li>
+      <li class="reveal">
+        <span class="mod-n">04</span>
+        <div><h3>Biblioteca de ebooks</h3>
+        <p>Depois da Traição, Da Culpa à Responsabilidade, Vença o Vício e Você Não É o Que Você Pensa. <strong>Leitura para aprofundar entre uma aula e outra.</strong></p></div>
+      </li>
+      <li class="reveal">
+        <span class="mod-n">05</span>
+        <div><h3>Encontros ao vivo gravados</h3>
+        <p>Mais de 3 horas de encontros ao vivo, gravados. <strong>As dúvidas reais de outros homens, respondidas.</strong></p></div>
+      </li>
+    </ol>
+    <p class="fecho-conteudo">Tudo gravado, 100% online, para assistir no celular, no seu ritmo, quantas vezes precisar, durante 1 ano.</p>
+  </div>
+</section>
+
+<!-- 9. PARA QUEM É -->
+<section class="sec sec-creme" id="para-quem">
+  <div class="largo">
+    <div class="quem">
+      <div class="quem-card quem-sim reveal">
+        <h2>Para quem é o Reconstrução Masculina</h2>
+        <ul>
+          <li>Homem casado que traiu e quer reconstruir a confiança.</li>
+          <li>Homem que usa pornografia escondido e percebeu que ela roubou o desejo pela esposa.</li>
+          <li>Esposa que quer colocar o caminho na frente do marido.</li>
+          <li>Homem que já tentou prometer, já tentou terapia e continua repetindo o padrão.</li>
+        </ul>
       </div>
-      <h2>Garantia Incondicional de 7 Dias</h2>
-      <p>Se dentro de 7 dias você sentir que o curso não é pra você, basta me enviar um email e eu devolvo <strong>100% do seu investimento</strong>. Sem perguntas, sem burocracia.</p>
-      <div class="risco-card">
-        <p>O risco é todo meu.<br>Você não tem nada a perder.</p>
+      <div class="quem-card quem-nao reveal">
+        <h2>Para quem não serve</h2>
+        <ul>
+          <li>Quem quer uma frase mágica para ela esquecer o que aconteceu.</li>
+          <li>Quem quer continuar traindo sem ser descoberto.</li>
+          <li>Quem não está disposto a olhar para a própria raiz e assumir 100% da responsabilidade.</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="container">
-    <h2>Perguntas Frequentes</h2>
-    <div class="faq-item">
-      <button class="faq-question">Em quanto tempo vejo resultados? <span class="faq-chevron">&#8964;</span></button>
-      <div class="faq-answer">Muitos alunos relatam mudanças internas já nas primeiras aulas. Resultados visíveis no relacionamento costumam aparecer em semanas, dependendo do seu comprometimento com o processo.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">Funciona mesmo que minha esposa esteja fria? <span class="faq-chevron">&#8964;</span></button>
-      <div class="faq-answer">Sim. O curso foca na sua transformação interna. Quando o homem muda de verdade, a esposa percebe — e o relacionamento começa a responder naturalmente.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">E se minha esposa não quiser me perdoar? <span class="faq-chevron">&#8964;</span></button>
-      <div class="faq-answer">O curso não controla a decisão dela. Mas ele te equipa para ser o homem que dá a ela motivos reais para escolher ficar — e para lidar com qualquer desfecho com maturidade.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">Funciona para casos graves de traição? <span class="faq-chevron">&#8964;</span></button>
-      <div class="faq-answer">Sim. O curso foi criado especificamente para situações de crise profunda — traição descoberta, relacionamento à beira do fim. Quanto mais grave, mais necessário.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">Posso acessar pelo celular? <span class="faq-chevron">&#8964;</span></button>
-      <div class="faq-answer">Sim. O curso está disponível em qualquer dispositivo — celular, tablet ou computador. Acesse quando e onde quiser.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">Por quanto tempo terei acesso? <span class="faq-chevron">&#8964;</span></button>
-      <div class="faq-answer">1 ano completo a partir da data de compra. Tempo suficiente para assistir, rever e aplicar todo o conteúdo com calma.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question">O curso substitui terapia? <span class="faq-chevron">&#8964;</span></button>
-      <div class="faq-answer">Não. O curso é complementar à terapia, não substituto. Ele entrega o método que César desenvolveu na prática clínica — mas acompanhamento individual tem seu valor insubstituível.</div>
+<!-- 10. AUTORIDADE -->
+<section class="sec sec-branco" id="autoridade">
+  <div class="largo autoridade">
+    <img class="autor-foto reveal" src="../img/w/cesar-480.webp" srcset="../img/w/cesar-480.webp 480w, ../img/w/cesar-800.webp 800w" sizes="(min-width: 900px) 380px, 86vw" width="800" height="1000" alt="César Augusto, psicanalista e terapeuta de homens" loading="lazy" decoding="async">
+    <div class="autor-texto">
+      <p class="eyebrow">Quem conduz</p>
+      <h2>Quem te conduz nessa reconstrução</h2>
+      <p>Eu sou César Augusto, psicanalista e terapeuta de homens. Mais de 1.000 atendimentos individuais e mais de 800 alunos no Reconstrução Masculina.</p>
+      <p>Eu trabalho com o homem que traiu, com o homem preso na pornografia e com o homem que perdeu o desejo pela própria esposa. Meu trabalho é direto: responsabilidade total, raiz do padrão e caráter construído na prática.</p>
+      <div class="numeros">
+        <div><strong>1.000+</strong><span>Atendimentos individuais</span></div>
+        <div><strong>800+</strong><span>Alunos no curso</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CTA FINAL -->
-<section id="cta-final">
-  <div class="container">
-    <h2>O momento de mudar é agora</h2>
-    <p>Você pode continuar prometendo mudança.<br>Ou pode se tornar um homem diferente.</p>
-    <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-final" class="btn-primary">Começar minha transformação</a>
+<!-- 11. PROVA EM VOLUME -->
+<section class="sec sec-creme-escuro" id="depoimentos">
+  <div class="largo">
+    <p class="eyebrow">Prova real</p>
+    <h2>Homens e esposas que já estão nesse caminho</h2>
+    <div class="prints">
+      <figure class="print reveal"><img src="../img/w/dep-2-640.webp" width="640" height="314" loading="lazy" decoding="async" alt="Print: nem em 3 meses de terapia ele chegou onde chegou hoje com o seu curso"><figcaption>Esposa de aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/mais-dep-08-640.webp" width="640" height="281" loading="lazy" decoding="async" alt="Print: consegui dar espaço para ela conversar sem ficar na defensiva"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/img_1998-640.webp" width="640" height="423" loading="lazy" decoding="async" alt="Print: aluno sobre o direcionamento que recebeu como homem"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/mais-dep-02-640.webp" width="640" height="477" loading="lazy" decoding="async" alt="Print: o curso mudou minha mente e minha vida"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/dep-3-640.webp" width="640" height="648" loading="lazy" decoding="async" alt="Print: recuperando o casamento"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/mais-dep-05-640.webp" width="640" height="413" loading="lazy" decoding="async" alt="Print: pornografia é um vício que destrói qualquer relacionamento"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/img_2521-640.webp" width="640" height="509" loading="lazy" decoding="async" alt="Print: melhorei em muitos aspectos"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/mais-dep-12-640.webp" width="640" height="303" loading="lazy" decoding="async" alt="Print: âncora emocional, simples e mágico"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/mais-dep-06-640.webp" width="640" height="877" loading="lazy" decoding="async" alt="Print: o curso me ajudou a descobrir quem eu era"><figcaption>Aluno</figcaption></figure>
+      <figure class="print reveal"><img src="../img/w/mais-dep-07-640.webp" width="640" height="215" loading="lazy" decoding="async" alt="Print: tenho me tornado um homem melhor"><figcaption>Aluno</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- 12. SIGILO -->
+<section class="sec sec-branco" id="sigilo">
+  <div class="col sigilo reveal">
+    <span class="cadeado" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+    <h2>Ninguém precisa saber</h2>
+    <p>A compra é discreta e o acesso chega por email. Ele assiste no celular dele, no ritmo dele, sem grupo, sem exposição e sem precisar contar para ninguém. A crise de vocês continua sendo de vocês.</p>
+    <ul class="sigilo-itens">
+      <li>Compra discreta</li>
+      <li>Acesso por email</li>
+      <li>Assiste no celular</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 13. OFERTA -->
+<section class="sec sec-creme" id="oferta">
+  <div class="col">
+    <p class="eyebrow">Oferta e garantia</p>
+    <div class="oferta reveal" id="oferta-box">
+      <h2>Tudo que você recebe hoje</h2>
+      <ul class="pilha">
+        <li><b>Reconstrução Masculina completo</b><span>As 3 fases gravadas: Reconstrução do Homem, Restauração do Relacionamento e Vença a Pornografia.</span></li>
+        <li><b>Plano dos primeiros 30 dias</b><span>Ordem de começo, registro diário e ferramenta para a hora da vontade.</span></li>
+        <li><b>Ebook Depois da Traição</b></li>
+        <li><b>Ebook Da Culpa à Responsabilidade</b></li>
+        <li><b>Ebook Vença o Vício</b></li>
+        <li><b>Ebook Você Não É o Que Você Pensa</b></li>
+        <li><b>Encontros ao vivo gravados</b><span>Mais de 3 horas.</span></li>
+        <li><b>Acesso por 1 ano</b><span>Em qualquer dispositivo, quantas vezes quiser.</span></li>
+      </ul>
+      <div class="comparacao">Uma única sessão individual comigo custa mais do que o curso inteiro parcelado. Terapia de casal por meses custa várias vezes o investimento daqui. E aqui o trabalho vai direto na raiz do padrão dele.</div>
+      <p class="preco-de">De <s>R$597</s></p>
+      <p class="preco-hoje">Hoje por</p>
+      <p class="preco-grande">12x de R$43,61</p>
+      <p class="preco-vista">ou R$397,90 à vista</p>
+      <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-oferta" class="btn" id="btn-oferta">Quero iniciar minha reconstrução</a>
+      <p class="micro">Pagamento seguro pela Hotmart. Acesso imediato após a confirmação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14. GARANTIA -->
+<section class="sec sec-escuro" id="garantia">
+  <div class="col garantia reveal">
+    <div class="selo" aria-hidden="true"><span class="selo-n">7 dias</span><span class="selo-t">Garantia</span></div>
+    <div>
+      <h2>Garantia de 7 dias, sem pergunta</h2>
+      <p>Entra, assiste às primeiras aulas e mostra para ele. Se em 7 dias você entender que não faz sentido para vocês, pede o reembolso e devolvemos cada centavo. Sem burocracia e sem ressentimento.</p>
+      <p class="garantia-fecho">O risco de tentar fica comigo. O risco de continuar igual fica com vocês.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15. DOIS CAMINHOS -->
+<section class="sec sec-creme" id="caminhos">
+  <div class="largo">
+    <h2 class="centro">Daqui a 30 dias, você vai estar em um de dois lugares</h2>
+    <div class="caminhos">
+      <div class="caminho caminho-1 reveal">
+        <p class="caminho-tag">Caminho 1</p>
+        <p>No mesmo ciclo. Promessa, duas semanas de melhora, recaída, ela medindo cada palavra dentro da própria casa.</p>
+      </div>
+      <div class="caminho caminho-2 reveal">
+        <p class="caminho-tag">Caminho da reconstrução</p>
+        <p>Com ele assistindo, assumindo o erro, acolhendo ela na dor, voltando a olhar para a esposa com desejo e construindo caráter.</p>
+      </div>
+    </div>
+    <div class="col centro">
+      <p class="caminhos-fecho">O tempo vai passar dos dois jeitos. A escolha de hoje decide qual dos dois você vive.</p>
+      <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-fechamento" class="btn">Quero iniciar minha reconstrução</a>
+      <p class="micro">12x de R$43,61 ou R$397,90 à vista. Garantia de 7 dias.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16. FAQ -->
+<section class="sec sec-branco" id="faq">
+  <div class="col">
+    <h2 class="centro">Perguntas frequentes</h2>
+    <div class="faq">
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Ele não vai querer fazer. E aí?</button><div class="faq-a"><p>Muita esposa compra primeiro e manda o acesso. Quem quebrou a confiança foi ele, quem reconstrói é ele. Você abre a porta. Entrar é responsabilidade dele.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Posso comprar para ele de presente?</button><div class="faq-a"><p>Pode. Você compra no seu nome e envia o acesso para o email dele. A compra é discreta.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Funciona se ele ainda usa pornografia?</button><div class="faq-a"><p>A fase 3 trata exatamente disso, junto com a raiz que alimenta o consumo.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Funciona se ela já pediu separação?</button><div class="faq-a"><p>O curso reconstrói o homem primeiro. Homem reconstruído muda a forma como ela enxerga o futuro ao lado dele. Nenhuma promessa de resultado, trabalho real dos dois lados, começando por ele.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Quanto tempo dura o acesso?</button><div class="faq-a"><p>1 ano, em qualquer dispositivo, quantas vezes quiser assistir.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Preciso fazer terapia junto?</button><div class="faq-a"><p>O curso tem estrutura e direcionamento próprios. Muita gente faz só o curso. Terapia individual continua sendo um caminho complementar para quem quiser aprofundar.</p></div></div>
+      <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">E se eu me arrepender?</button><div class="faq-a"><p>Você tem 7 dias de garantia total, com reembolso sem pergunta.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. PÓS ESCRITO -->
+<section class="sec sec-creme" id="ps">
+  <div class="estreita">
+    <p class="ps"><span>P.S.</span> Se você chegou até aqui, você já sabe que promessa sozinha não reconstrói confiança. O que reconstrói é padrão tratado, caráter construído e atitude repetida. Começa hoje, com garantia de 7 dias e acesso imediato.</p>
+    <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-final" class="btn" id="btn-final">Quero iniciar minha reconstrução</a>
+    <p class="micro">Garantia de 7 dias. Acesso imediato.</p>
+  </div>
+</section>
+
 <footer>
-  <p>© 2026 Reconstrução Masculina. Todos os direitos reservados.</p>
+  <p>Reconstrução Masculina · César Augusto, psicanalista</p>
   <p>Este curso não substitui acompanhamento terapêutico profissional quando necessário.</p>
+  <p><a href="../termos.html">Termos</a> · <a href="../privacidade.html">Privacidade</a></p>
 </footer>
 
-<!-- STICKY CTA BAR -->
-<div class="sticky-cta-bar" id="stickyBar">
-  <div class="sticky-price-info">
-    <span class="sticky-price-main">12x de R$43,61</span>
-    <span class="sticky-price-parcelas">ou R$397,90 à vista</span>
-  </div>
-  <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-sticky" class="btn-primary">Quero começar agora</a>
+<!-- BOTÃO FIXO NO CELULAR -->
+<div class="fixo" id="fixo" aria-hidden="true">
+  <div class="fixo-preco"><strong>12x de R$43,61</strong><span>Garantia de 7 dias</span></div>
+  <a href="https://pay.hotmart.com/K106821212I?checkoutMode=10&utm_source=organico&utm_medium=site&utm_campaign=reconstrucao-masculina&utm_content=btn-sticky" class="btn btn-fixo" tabindex="-1">Começar agora</a>
 </div>
 
 <script>
-// VSL facade — troca thumbnail pelo iframe ao clicar
 // VSL: vídeo do Bunny tocando direto na página (HLS), mudo no autoplay; o toque liga o som e volta ao início.
 // Precisa ser <video> na própria página: dentro do iframe do Bunny o navegador não deixa o toque daqui ligar o som.
 document.addEventListener('DOMContentLoaded', function () {
@@ -932,35 +701,53 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// Sticky CTA bar — show after hero, hide when #oferta is visible
-(function() {
-  var bar = document.getElementById('stickyBar');
-  var hero = document.getElementById('hero');
-  var oferta = document.getElementById('oferta');
-  function update() {
-    var heroBottom = hero ? hero.getBoundingClientRect().bottom : 0;
-    var ofertaTop = oferta ? oferta.getBoundingClientRect().top : 9999;
-    if (heroBottom < 0 && ofertaTop > window.innerHeight) {
-      bar.classList.add('visible');
-    } else {
-      bar.classList.remove('visible');
-    }
-  }
-  window.addEventListener('scroll', update, {passive: true});
-  update();
-})();
+</script>
 
-// FAQ accordion — primeiro item aberto por padrão
-document.querySelectorAll('.faq-question').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var item = btn.parentElement;
-    var isOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
-    if (!isOpen) item.classList.add('open');
+<script>
+// Entrada suave dos blocos, botão fixo do celular e FAQ
+(function () {
+  var blocos = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    blocos.forEach(function (b) { io.observe(b); });
+  } else {
+    blocos.forEach(function (b) { b.classList.add('in'); });
+  }
+
+  // Botão fixo: aparece depois do botão do topo e some quando a oferta ou o botão final estão na tela
+  var fixo = document.getElementById('fixo');
+  var topo = document.getElementById('btn-hero');
+  var alvos = [document.getElementById('oferta-box'), document.getElementById('btn-final')];
+  function atualizar() {
+    if (!fixo || !topo) return;
+    var passou = topo.getBoundingClientRect().bottom < 0;
+    var h = window.innerHeight;
+    var cobre = alvos.some(function (el) { if (!el) return false; var r = el.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
+    var mostrar = passou && !cobre;
+    fixo.classList.toggle('on', mostrar);
+    fixo.setAttribute('aria-hidden', mostrar ? 'false' : 'true');
+    var link = fixo.querySelector('a');
+    if (link) link.tabIndex = mostrar ? 0 : -1;
+  }
+  document.body.classList.add('tem-fixo');
+  window.addEventListener('scroll', atualizar, { passive: true });
+  window.addEventListener('resize', atualizar);
+  atualizar();
+
+  // FAQ: primeira pergunta aberta
+  var itens = document.querySelectorAll('.faq-item');
+  itens.forEach(function (item, i) {
+    var q = item.querySelector('.faq-q');
+    if (i === 0) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    q.addEventListener('click', function () {
+      var aberto = item.classList.contains('open');
+      itens.forEach(function (o) { o.classList.remove('open'); o.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (!aberto) { item.classList.add('open'); q.setAttribute('aria-expanded', 'true'); }
+    });
   });
-});
-var firstFaq = document.querySelector('.faq-item');
-if (firstFaq) firstFaq.classList.add('open');
+})();
 </script>
 
 <script>
