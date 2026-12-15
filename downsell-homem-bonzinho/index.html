@@ -70,8 +70,19 @@
       <p class="preco">R$37</p>
       <p class="garantia">Garantia de 7 dias.</p>
 
-      <!-- HOTMART_WIDGET_AQUI: inserir aqui o widget HTML da etapa de downsell gerado pela Hotmart. -->
-      <div class="hotmart-widget" id="hotmart-widget-downsell"></div>
+      <div class="hotmart-widget" id="hotmart-widget-downsell">
+<link rel="stylesheet" type="text/css" href="https://checkout.hotmart.com/css/hotmart-fb.min.css">
+<div id="box_hotmart"></div>
+<script src="https://checkout.hotmart.com/js/hotmart.upsell_checkout.js"></script>
+<script>
+opts = {
+key: 'USL-139052-330774-9db3e3a2b3df1e2eac5d1d4e4e54b1d3',
+width: '650' ,
+height: '420'
+};
+Upsell.Widget.show(opts);
+</script>
+      </div>
 
       <p class="seguro">Compra segura pela Hotmart.</p>
     </section>
