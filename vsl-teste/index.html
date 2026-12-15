@@ -30,22 +30,21 @@
 </script>
   <style>
     *,*::before,*::after{box-sizing:border-box}
-    html{background:#070707}
-    body{margin:0;background:#070707;color:#f7f2e8;font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-    main{width:min(100%,760px);margin:0 auto;padding:28px 18px 44px;text-align:center}
-    h1{max-width:680px;margin:0 auto 24px;font-size:clamp(30px,7.2vw,52px);line-height:1.08;letter-spacing:-.035em;font-weight:800}
-    h1 strong{color:#d6a84f;font-weight:800}
-    .player{position:relative;width:min(100%,430px);aspect-ratio:9/16;max-height:72vh;margin:0 auto;background:#111;border:1px solid #2b251c;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+    html{background:#fff}
+    body{margin:0;background:#fff;color:#111;font-family:"DM Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    main{width:min(100%,760px);margin:0 auto;padding:24px 18px 44px;text-align:center}
+    h1{max-width:680px;margin:0 auto 20px;font-size:clamp(29px,6.4vw,46px);line-height:1.12;letter-spacing:-.03em;font-weight:800}
+    h1 strong{color:#c1121f;font-weight:800}
+    .player{position:relative;width:min(100%,430px);aspect-ratio:9/16;max-height:72vh;margin:0 auto;background:#111;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.16)}
     .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-    .oferta{display:none;max-width:560px;margin:28px auto 0;padding:26px 20px 8px;border-top:1px solid #2b251c}
+    .oferta{display:none;max-width:560px;margin:24px auto 0;padding:4px 0 8px}
     .oferta.visivel{display:block}
-    .oferta h2{margin:0 0 10px;font-size:30px;line-height:1.12;letter-spacing:-.025em}
-    .preco{margin:0 0 8px;font-size:21px;font-weight:700;color:#fff}
-    .detalhes{margin:0 0 22px;color:#cbbfa9;font-size:16px;line-height:1.5}
-    .botao{display:block;width:100%;padding:18px 20px;border-radius:12px;background:#d6a84f;color:#151006;text-decoration:none;font-size:19px;font-weight:800;line-height:1.2;box-shadow:0 12px 34px rgba(214,168,79,.22)}
-    .botao:hover,.botao:focus-visible{background:#e4ba63}
-    .garantia{margin:14px 0 0;color:#a99b85;font-size:14px}
-    @media (max-width:520px){main{padding-top:22px}h1{margin-bottom:20px}.player{width:min(100%,390px);max-height:68vh}}
+    .botao{display:block;width:100%;padding:19px 20px;border-radius:10px;background:#16a34a;color:#fff;text-decoration:none;font-size:20px;font-weight:800;line-height:1.2;box-shadow:0 10px 28px rgba(22,163,74,.24)}
+    .botao:hover,.botao:focus-visible{background:#15803d}
+    .preco{margin:18px 0 6px;font-size:22px;font-weight:800;color:#111}
+    .detalhes{margin:0;color:#444;font-size:16px;line-height:1.5}
+    .garantia{margin:10px 0 0;color:#666;font-size:14px}
+    @media (max-width:520px){main{padding-top:18px}h1{margin-bottom:16px}.player{width:min(100%,390px);max-height:68vh}.botao{font-size:19px}}
   </style>
 </head>
 <body>
@@ -58,11 +57,10 @@
     </div>
 
     <section class="oferta" id="oferta" aria-live="polite">
-      <h2>Reconstrução Masculina</h2>
+      <a class="botao" id="checkout" href="https://pay.hotmart.com/K106821212I?checkoutMode=10" rel="nofollow">Quero garantir meu acesso agora</a>
       <p class="preco">R$397,90 à vista ou 12x de R$43,61</p>
-      <p class="detalhes">Acesso por 1 ano. Garantia de 7 dias.</p>
-      <a class="botao" id="checkout" href="https://pay.hotmart.com/K106821212I?checkoutMode=10" rel="nofollow">Quero entrar no Reconstrução Masculina</a>
-      <p class="garantia">Compra segura pela Hotmart.</p>
+      <p class="detalhes">Reconstrução Masculina. Acesso por 1 ano.</p>
+      <p class="garantia">Garantia de 7 dias. Compra segura pela Hotmart.</p>
     </section>
   </main>
 
