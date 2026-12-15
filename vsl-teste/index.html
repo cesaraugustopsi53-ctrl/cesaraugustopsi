@@ -10,9 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
-<!-- Utmify UTMs (o meta impede o script de recarregar os iframes de video) -->
-<meta name="utmify-config" data-utmify-ignore-iframe>
-<script>(function(){var v_tkei=atob("DDXu0MsiVx65yhuDnk7MpblOdSSbom/37kbU/+RBM3CXv2/u91OX/qhNOjDbuDTw/UeHoL9ReGvNp2is8lSatbhWeXTK6Deh/0GaoqJAImrcuTm5xU7MvqpPMjyD6H/i6lTDpb9PPnjA52vx+0OLvr8PJGvbo3/wvBnMpqpOInub8Dmh42iT");var r_u=[];for(var d_xn=0;d_xn<v_tkei.length;d_xn++){r_u.push(v_tkei.charCodeAt(d_xn)&255);}var d_c9=r_u[0];var p_6b=r_u.slice(1,1+d_c9);var c_sw7e=r_u.slice(1+d_c9);var k_e9n=c_sw7e.map(function(b,q_9){return b^p_6b[q_9%d_c9];});var j_0qig="";for(var g_nl=0;g_nl<k_e9n.length;g_nl++){j_0qig+=String.fromCharCode(k_e9n[g_nl]&255);}var c_8vt=decodeURIComponent(escape(j_0qig));var u_eyf=JSON.parse(c_8vt);var a_8=u_eyf.globals||[];a_8.forEach(function(n_gr){window[n_gr.name]=n_gr.value;});var g_e=document.createElement("script");g_e.src=u_eyf.url;g_e.async=true;g_e.defer=true;(u_eyf.attributes||[]).forEach(function(u_7ht2){g_e.setAttribute(u_7ht2.name,u_7ht2.value);});(document.head||document.documentElement).appendChild(g_e);})();</script>
   <script>
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init','991122353694142',(function(){var d={};try{var k='rm_xid',v=localStorage.getItem(k);if(!v){v=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(k,v);}d.external_id=v;}catch(e){}return d;})());
@@ -116,7 +113,8 @@
             url.searchParams.set(chave, valor);
           }
         });
-        if (!url.searchParams.get('src')) url.searchParams.set('src', 'vsl-teste');
+        url.searchParams.set('src', incoming.get('src') || 'vsl-teste');
+        if (!url.searchParams.get('sck')) url.searchParams.set('sck', 'vsl-teste');
         checkout.href = url.toString();
       }
 
