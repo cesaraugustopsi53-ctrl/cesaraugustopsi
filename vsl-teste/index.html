@@ -105,11 +105,18 @@
       if (window.RMVideo) RMVideo.bunny(iframe);
 
       function montarCheckout() {
-        var url = new URL(checkout.href);
+        var atual = new URL(checkout.href);
+        var url = new URL('https://pay.hotmart.com/K106821212I');
+        url.searchParams.set('off', 'ov4si51p');
+        url.searchParams.set('checkoutMode', '10');
         incoming.forEach(function (valor, chave) {
-          if (/^(utm_|fbclid$|sck$|xcod$|vk_source$|vk_ad_id$|off$)/.test(chave)) {
+          if (/^(utm_|fbclid$|sck$|xcod$|vk_source$|vk_ad_id$)/.test(chave)) {
             url.searchParams.set(chave, valor);
           }
+        });
+        ['xcod', 'bid'].forEach(function (chave) {
+          var valor = atual.searchParams.get(chave);
+          if (valor) url.searchParams.set(chave, valor);
         });
         url.searchParams.set('src', incoming.get('src') || 'vsl-teste');
         if (!url.searchParams.get('sck')) url.searchParams.set('sck', 'vsl-teste');
