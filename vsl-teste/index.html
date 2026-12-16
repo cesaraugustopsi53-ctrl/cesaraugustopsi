@@ -62,8 +62,7 @@
     <vturb-smartplayer id="vid-6b2254f83a6c9b76652fd806" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer>
     <script type="text/javascript">var s=document.createElement("script");s.src="https://scripts.converteai.net/c8c16286-bf01-429e-ab11-fc60ff146356/players/6b2254f83a6c9b76652fd806/v4/player.js";s.async=!0,document.head.appendChild(s);</script>
 
-    <section class="oferta esconder-botao" id="oferta" aria-live="polite">
-      <a class="botao" id="checkout" href="https://pay.hotmart.com/K106821212I?off=ov4si51p&checkoutMode=10" rel="nofollow">Quero garantir meu acesso agora</a>
+    <section class="oferta visivel" id="oferta" aria-live="polite">
       <div class="esconder-preco"><p class="preco">R$397 à vista ou 12x de R$43,51</p>
       <p class="detalhes">Reconstrução Masculina. Acesso por 1 ano.</p>
       <p class="garantia">Garantia de 7 dias. Compra segura pela Hotmart.</p></div>
@@ -75,7 +74,6 @@
       'use strict';
       var PITCH_SEG = 1573;
       var oferta = document.getElementById('oferta');
-      var checkout = document.getElementById('checkout');
       var incoming = new URLSearchParams(location.search);
       var headlineVariant = incoming.get('headline') === 'ela' ? 'ela' : '800';
       var creative = incoming.get('utm_content') || '';
@@ -92,44 +90,19 @@
       document.addEventListener('player:ready', function (event) {
         var player = (event.detail && event.detail.player) || document.querySelector('vturb-smartplayer');
         if (player && player.displayHiddenElements) {
-          player.displayHiddenElements(1573, ['.esconder-botao'], { persist: true });
           player.displayHiddenElements(1670, ['.esconder-preco'], { persist: true });
-        }
-      });
-
-      function montarCheckout() {
-        var atual = new URL(checkout.href);
-        var url = new URL('https://pay.hotmart.com/K106821212I');
-        url.searchParams.set('off', 'ov4si51p');
-        url.searchParams.set('checkoutMode', '10');
-        incoming.forEach(function (valor, chave) {
-          if (/^(utm_|fbclid$|sck$|xcod$|vk_source$|vk_ad_id$)/.test(chave)) {
-            url.searchParams.set(chave, valor);
+          if (player.injectUrlUpdater) {
+            player.injectUrlUpdater(function (url) {
+              var next = new URL(url, window.location.href);
+              incoming.forEach(function (valor, chave) {
+                if (/^(utm_|fbclid$|sck$|xcod$|vk_source$|vk_ad_id$)/.test(chave)) next.searchParams.set(chave, valor);
+              });
+              return next.toString();
+            });
           }
-        });
-        ['xcod', 'bid'].forEach(function (chave) {
-          var valor = atual.searchParams.get(chave);
-          if (valor) url.searchParams.set(chave, valor);
-        });
-        url.searchParams.set('src', incoming.get('src') || 'vsl-teste');
-        if (!url.searchParams.get('sck')) url.searchParams.set('sck', 'vsl-teste');
-        checkout.href = url.toString();
-      }
-
-      montarCheckout();
-      setTimeout(montarCheckout, 1200);
-      setTimeout(montarCheckout, 3000);
-
-      checkout.addEventListener('click', function () {
-        montarCheckout();
-        if (window.fbq) {
-          fbq('track', 'InitiateCheckout', {
-            content_name: 'Reconstrução Masculina',
-            headline_variant: headlineVariant,
-            creative: creative
-          });
         }
       });
+
     })();
   </script>
 </body>
