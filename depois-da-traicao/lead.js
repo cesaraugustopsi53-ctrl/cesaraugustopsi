@@ -8,7 +8,7 @@
       try { if (window.fbq) fbq('track', 'Lead', { content_name: 'Depois da Traição (grátis)', content_category: 'isca' }); } catch (e) { console.error(e); }
       try { if (window.gtag) gtag('event', 'generate_lead', { origem: origem }); } catch (e) { console.error(e); }
       // pequena espera para o pixel sair antes de trocar de página
-      setTimeout(function () { location.href = a.getAttribute('href') + location.search; }, 250);
+      setTimeout(function () { location.href = a.href; }, 250);
     });
   });
 })();
