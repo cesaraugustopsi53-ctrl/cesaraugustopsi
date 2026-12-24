@@ -15,6 +15,41 @@
 fbq('init','991122353694142',(function(){var d={};try{var k='rm_xid',v=localStorage.getItem(k);if(!v){v=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem(k,v);}d.external_id=v;}catch(e){}return d;})());
 fbq('track','PageView');
 </script>
+<script>
+!function(w,d,c){
+  (w.VKMetrics=w.VKMetrics||{_q:[]})._q.push(['init',c,'page_view']);
+  var s=d.createElement('script');
+  s.src='https://cf.vkdigital.com.br/vk-metrics.js';
+  s.async=1;
+  s.setAttribute('data-no-xcod-url','');
+  d.head.appendChild(s);
+}(window,document,'TBI48wtSbGdaN7KXw40b');
+</script>
+<script>
+window.vkEvento = function (nome, detalhes) {
+  try {
+    var d = detalhes || {};
+    var cookie = (document.cookie.match(/(?:^|; )vk_user_uid=([^;]*)/) || [])[1];
+    var guardado = function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+    var q = new URLSearchParams(location.search);
+    var corpo = {
+      event_type: "site",
+      event_name: String(nome),
+      event_timestamp: new Date().toISOString(),
+      event_details: Object.assign({}, d, {
+        cookie_id: cookie ? decodeURIComponent(cookie) : null,
+        session_id: guardado("vk_session_id"),
+        url: location.host + location.pathname,
+        vk_source: q.get("vk_source"),
+        vk_ad_id: q.get("vk_ad_id")
+      })
+    };
+    if (d.email) corpo.email = String(d.email);
+    if (d.phone) corpo.phone = String(d.phone);
+    fetch("https://pixel.vkdigital.com.br/evento/custom?oid=TBI48wtSbGdaN7KXw40b", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo), keepalive: true });
+  } catch (e) {}
+};
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VS98RGD9JY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VS98RGD9JY');</script>
 <style>
@@ -152,7 +187,7 @@ var st={who:null,i:0,ans:[]};
 var params=new URLSearchParams(location.search);
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function ev(name,data){try{if(window.gtag)gtag('event',name,data||{});}catch(e){}}
+function ev(name,data){try{if(window.gtag)gtag('event',name,data||{});}catch(e){}try{if(window.vkEvento)vkEvento(name,Object.assign({origem:params.get('para')==='ele'?'link_da_esposa':(params.get('utm_source')||'direto')},data||{}));}catch(e){}}
 function show(html){app.innerHTML='<div class="fade">'+html+'</div>';window.scrollTo(0,0);}
 
 function intro(){
@@ -182,7 +217,7 @@ function ask(){
   q.o.forEach(function(o,j){h+='<button class="opt'+(st.ans[st.i]===j?' sel':'')+'" data-j="'+j+'" type="button">'+esc(o.l)+'</button>';});
   show(h+'</div>');
   app.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){
-    b.classList.add('sel');st.ans[st.i]=+b.getAttribute('data-j');
+    b.classList.add('sel');st.ans[st.i]=+b.getAttribute('data-j');ev('diagnostico_resposta',{quem:st.who,pergunta:st.i+1,resposta:q.o[+b.getAttribute('data-j')].l});
     setTimeout(function(){st.i++;if(st.i<qs.length)ask();else result();},180);
   };});
 }
