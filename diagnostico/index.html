@@ -146,7 +146,7 @@ var Q={
   {t:'Pra reconstruir sua família, o que faz sentido pra você agora?',k:'inv',o:[
    {l:'Começar por um material gratuito',v:'ebook'},
    {l:'Um caminho estruturado, com investimento acessível',v:'rm'},
-   {l:'Acompanhamento individual com o César, mesmo com investimento maior',v:'mentoria'}]}
+   {l:'Fazer terapia individual com o César',v:'terapia'}]}
  ],
  ela:[
   {t:'Há quanto tempo você descobriu a traição?',o:[
@@ -276,11 +276,12 @@ function resEle(r){
     '<p>O caminho que mais de 800 homens já fizeram: entender por que você traiu, reconstruir o seu caráter e voltar a ser alguém em quem ela consegue confiar. Tem um módulo inteiro pra vencer a pornografia.</p>'+
     '<a class="btn" data-go="rm-checkout" href="'+CHECKOUT+'diag-'+p+'">Quero entrar no Reconstrução Masculina</a>'+
     '<a class="link" data-go="rm-pagina" href="/">Ver tudo o que tem no curso</a></div>';
-  if(r.next==='mentoria'){
-    var wt=encodeURIComponent('Oi César, fiz o diagnóstico no site e quero saber sobre o acompanhamento individual com você.');
-    h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>Acompanhamento individual comigo</h3>'+
-      '<p>Pra quem já entendeu que precisa mudar e quer passar por isso comigo de perto, em encontros individuais, com um plano pro seu caso.</p>'+
-      '<a class="btn" data-go="mentoria-wa" href="https://wa.me/'+WA+'?text='+wt+'">Quero saber do acompanhamento</a>'+
+  if(r.next==='terapia'){
+    var wt=encodeURIComponent('Oi César, fiz o diagnóstico no site e quero agendar a terapia com você.');
+    h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>Terapia individual comigo</h3>'+
+      '<p>Sou psicanalista e atendo homens que traíram e querem se reconstruir de verdade. Não é só escuta: eu trago estrutura e direção pra você entender o que te levou a trair e mudar isso na prática.</p>'+
+      li(['Pacote de 4 sessões, uma por semana','Sessões online, comigo, de cerca de 40 minutos','Investimento: R$ 1.500 pelo pacote de 4 sessões'])+
+      '<a class="btn" data-go="terapia-wa" href="https://wa.me/'+WA+'?text='+wt+'" style="margin-top:8px">Quero agendar minha terapia</a>'+
       '<a class="link" data-go="rm-pagina" href="/">Prefiro começar pelo Reconstrução Masculina</a></div>';
   }else if(r.next==='ebook'){
     h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>Comece pelo ebook gratuito Depois da Traição</h3>'+
