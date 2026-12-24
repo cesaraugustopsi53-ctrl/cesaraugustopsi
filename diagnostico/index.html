@@ -46,7 +46,7 @@ window.vkEvento = function (nome, detalhes) {
     };
     if (d.email) corpo.email = String(d.email);
     if (d.phone) corpo.phone = String(d.phone);
-    fetch("https://pixel.vkdigital.com.br/evento/custom?oid=TBI48wtSbGdaN7KXw40b", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo), keepalive: true });
+    fetch("https://pixel.vkdigital.com.br/evento/custom?oid=TBI48wtSbGdaN7KXw40b", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo), keepalive: true }).catch(function(){});
   } catch (e) {}
 };
 </script>
@@ -294,14 +294,14 @@ function resEle(r){
 
 function resEla(r){
   var s=r.s,f=r.f,p=s.mov>s.ego?'movendo':'ego';
-  r.perfil=p;r.next='compartilhar';
+  r.perfil=p;
   var T={
    movendo:['Ele está dando sinais de que quer mudar',
     'Ele assume, escuta e já começou a se mexer. É um bom sinal, e nem todo homem chega aqui.',
     'Só que vontade sem estrutura costuma durar pouco. Quando ele cansa, quem acaba segurando tudo é você.'],
    ego:['Ele ainda está protegendo o próprio ego',
     'Pelas suas respostas, ele se defende, minimiza ou acha que não precisa de ajuda. Enquanto for assim, o casamento não se reconstrói, por mais que você se esforce.',
-    'E isso não acontece porque você fez pouco. Acontece porque a parte mais importante dessa reconstrução não depende de você.']
+    'E isso não é porque você fez pouco.']
   }[p];
   var b=[];
   if(f.orgulho)b.push('Ele diz que resolve sozinho. Se desse, ele já teria resolvido. Isso é orgulho, e orgulho custa família.');
@@ -311,19 +311,27 @@ function resEla(r){
   if(f.separar||f.duvida)b.push('Você está pensando se fica. Pra decidir, olha o que ele faz, e não só o que ele fala.');
   var h='<p class="res-k">Seu diagnóstico</p><h1>'+T[0]+'</h1><p>'+T[1]+'</p><p>'+T[2]+'</p>';
   if(b.length)h+='<div class="card"><h3>O que mais chamou atenção nas suas respostas</h3>'+li(b)+'</div>';
-  h+='<div class="truth"><p>Uma coisa que quase ninguém te fala: você não vai reconstruir esse casamento sozinha. Seu esforço, sua paciência e sua oração não substituem a decisão dele. Quem precisa se reconstruir é ele.</p></div>';
-  var msg=encodeURIComponent('Fiz um diagnóstico sobre o nosso casamento e queria muito que você fizesse a sua parte. São 2 minutos: '+SITE+'/diagnostico/?para=ele');
-  h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>Manda esse diagnóstico pra ele</h3>'+
-    '<p>Ele responde as perguntas dele e vê, com as próprias palavras, o que precisa mudar. A decisão tem que ser dele.</p>'+
-    '<a class="btn" data-go="compartilhar-wa" href="https://wa.me/?text='+msg+'">Enviar pra ele no WhatsApp</a>'+
-    '<a class="link" data-go="rm-pagina" href="/">Ver o que ele faria no Reconstrução Masculina</a></div>';
-  if(new Date()<FIM_DESAFIO){
-    h+='<div class="card"><h3>3 Noites para Restaurar o Casamento</h3>'+
-      '<p>Ao vivo comigo, dias 28, 29 e 30 de dezembro, às 20h. Pra você ter clareza sobre o que está vivendo, sozinha ou com ele.</p>'+
-      '<a class="btn sec" data-go="desafio" href="/3-noites/">Quero participar</a></div>';
+  if(p==='movendo'){
+    r.next='rm-ele';
+    h+='<div class="truth"><p>Seu esforço, sua paciência e sua oração não substituem a decisão dele. Quem precisa se reconstruir é ele. E pelas suas respostas, ele pode estar pronto pra isso.</p></div>';
+    var msg=encodeURIComponent('Achei esse curso do César Augusto, psicanalista, pro homem que traiu e quer se reconstruir de verdade. Acho que é o passo que a gente precisa. Dá uma olhada: '+SITE+'/');
+    h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>Ele assumir a responsabilidade e se reconstruir</h3>'+
+      '<p>É isso que ele vai fazer dentro do Reconstrução Masculina: entender por que traiu, reconstruir o próprio caráter e voltar a ser alguém em quem você consegue confiar. Mais de 800 homens já passaram por esse caminho.</p>'+
+      '<p>Manda pra ele. A decisão de entrar tem que ser dele.</p>'+
+      '<a class="btn" data-go="compartilhar-rm-wa" href="https://wa.me/?text='+msg+'">Enviar o Reconstrução Masculina pra ele</a>'+
+      '<a class="link" data-go="rm-pagina" href="/">Ver o Reconstrução Masculina e mandar pra ele</a></div>';
+  }else{
+    r.next='clareza';
+    h+='<div class="truth"><p>Você não consegue reconstruir esse casamento sozinha. Essa mudança tem que partir dele. E eu não te sugiro ficar lutando sozinha por um relacionamento.</p></div>';
+    h+='<p>O que você pode fazer agora é cuidar de você e ganhar clareza pra decidir, nesse momento de dor.</p>';
+    if(new Date()<FIM_DESAFIO){
+      h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>3 Noites para Restaurar o Casamento</h3>'+
+        '<p>Encontro ao vivo comigo, dias 28, 29 e 30 de dezembro, às 20h. Pra você entender o que está vivendo e o que esperar dele.</p>'+
+        '<a class="btn" data-go="desafio" href="/3-noites/">Quero participar ao vivo</a></div>';
+    }
+    h+='<div class="card"><h3>Ebook gratuito Depois da Traição</h3><p>Pra você ter um pouco de clareza agora, no seu tempo.</p>'+
+      '<a class="btn'+(new Date()<FIM_DESAFIO?' sec':'')+'" data-go="ebook" href="/depois-da-traicao/">Baixar o ebook grátis</a></div>';
   }
-  h+='<div class="card"><h3>Ebook gratuito Depois da Traição</h3><p>Pra entender o que aconteceu e o que precisa mudar, no seu tempo.</p>'+
-    '<a class="btn sec" data-go="ebook" href="/depois-da-traicao/">Baixar grátis</a></div>';
   return h;
 }
 
