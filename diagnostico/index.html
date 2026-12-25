@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Diagnóstico da Reconstrução | César Augusto</title>
-<meta name="description" content="Em 2 minutos, entenda em que ponto está o casamento depois da traição e qual é o próximo passo. Diagnóstico gratuito do psicanalista César Augusto.">
+<meta name="description" content="Em 3 minutos, entenda em que ponto está o casamento depois da traição e qual é o próximo passo. Diagnóstico gratuito do psicanalista César Augusto.">
 <meta property="og:title" content="Diagnóstico da Reconstrução">
-<meta property="og:description" content="Em 2 minutos, entenda em que ponto está o casamento depois da traição e qual é o próximo passo.">
+<meta property="og:description" content="Em 3 minutos, entenda em que ponto está o casamento depois da traição e qual é o próximo passo.">
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -138,6 +138,17 @@ var Q={
    {l:'Pedi desculpa e prometi mudar',s:{culpa:2}},
    {l:'Estou tentando resolver sozinho, do meu jeito',s:{ego:2},f:['sozinho']},
    {l:'Busquei ajuda, terapia ou conteúdo',s:{resp:2}}]},
+  {t:'Ela sabe de tudo, ou ainda tem coisa que você não contou?',o:[
+   {l:'Ela sabe de tudo',s:{resp:2}},
+   {l:'Contei o principal, mas tem detalhe que escondi',s:{ego:1,culpa:1},f:['omite']},
+   {l:'Ela só sabe o que descobriu sozinha',s:{ego:3},f:['omite']}]},
+  {t:'Quando você pensa no que fez, o que vem mais forte?',o:[
+   {l:'Uma vergonha que me paralisa',s:{culpa:3}},
+   {l:'Medo de perder ela e a minha família',s:{culpa:1,ego:1}},
+   {l:'Vontade de mudar de verdade',s:{resp:3}},
+   {l:'Raiva, porque ela não consegue superar',s:{ego:3},f:['raiva']}]},
+  {t:'Vocês têm filhos?',o:[
+   {l:'Sim',f:['filhos']},{l:'Não'}]},
   {t:'E ela, como está hoje?',o:[
    {l:'Quer se separar',f:['separar']},
    {l:'Está em dúvida se fica',f:['duvida']},
@@ -166,10 +177,20 @@ var Q={
    {l:'Fala que vai buscar, mas não faz',s:{ego:1}},
    {l:'Diz que não precisa, que resolve sozinho',s:{ego:3},f:['orgulho']},
    {l:'A gente nunca falou sobre isso'}]},
+  {t:'Ele assume que a escolha foi dele, ou divide a culpa com você?',o:[
+   {l:'Assume que a escolha foi dele',s:{mov:3}},
+   {l:'Assume, mas diz que o casamento não ia bem',s:{ego:2,mov:1}},
+   {l:'Diz que eu também tive culpa',s:{ego:3},f:['culpa_ela']}]},
+  {t:'Hoje ele te dá transparência, como celular e onde está, sem você precisar pedir?',o:[
+   {l:'Sim, por iniciativa dele',s:{mov:3}},
+   {l:'Só quando eu peço',s:{ego:1,mov:1}},
+   {l:'Não, e fica bravo se eu pergunto',s:{ego:3}}]},
   {t:'Ele cresceu vendo o pai trair a mãe ou ser frio com ela?',o:[
    {l:'Sim',f:['pai']},{l:'Não sei'},{l:'Não'}]},
   {t:'A pornografia faz parte disso?',o:[
    {l:'Sim, e isso me machuca',f:['porn']},{l:'Desconfio que sim',f:['porn']},{l:'Acho que não'}]},
+  {t:'Vocês têm filhos?',o:[
+   {l:'Sim',f:['filhos']},{l:'Não'}]},
   {t:'Hoje, como você está nesse casamento?',o:[
    {l:'Quero reconstruir'},
    {l:'Estou em dúvida se fico',f:['duvida']},
@@ -196,7 +217,7 @@ function intro(){
    '<h1>Diagnóstico da Reconstrução</h1>'+
    '<p>Depois de uma traição, todo mundo pergunta se o casamento tem volta. A pergunta certa é outra: o homem que traiu já decidiu mudar?</p>'+
    '<p>Responde com sinceridade. No final você vê em que ponto vocês estão e qual é o próximo passo.</p>'+
-   '<div class="facts"><span><b>8</b> perguntas</span><span><b>2</b> minutos</span><span><b>Grátis</b></span></div>'+
+   '<div class="facts"><span><b>11</b> perguntas</span><span><b>3</b> minutos</span><span><b>Grátis</b></span></div>'+
    '<p style="font-weight:700;color:var(--ink);margin-bottom:4px">Quem está respondendo?</p>'+
    '<div class="who">'+
    '<button class="opt" data-who="ele" type="button">Sou o homem que traiu</button>'+
@@ -266,6 +287,9 @@ function resEle(r){
   var b=[];
   if(f.pai)b.push('Você cresceu vendo esse padrão dentro de casa. Isso explica de onde veio, mas não te obriga a repetir. Repetir ou não é escolha sua.');
   if(f.porn)b.push('A pornografia está ligada a isso. Ela é um hábito construído por escolhas, e um hábito se desmonta.');
+  if(f.omite)b.push('Ainda tem coisa que ela não sabe. Enquanto existir segredo, não tem como ela voltar a confiar em você.');
+  if(f.raiva)b.push('Você sente raiva porque ela não supera. Essa raiva protege você de olhar pro que fez.');
+  if(f.filhos)b.push('Vocês têm filhos. O que você fizer agora é também o que eles vão aprender sobre o que é ser homem.');
   if(f.sozinho)b.push('Você está tentando resolver sozinho. Se desse pra resolver sozinho, você já teria resolvido.');
   if(f.separar)b.push('Ela está perto de ir embora. O tempo pra ela ver mudança de verdade é agora, e não daqui a alguns meses.');
   else if(f.duvida)b.push('Ela ainda está decidindo se fica. O que vai pesar é o que ela vê você fazer, não o que você promete.');
@@ -307,6 +331,8 @@ function resEla(r){
   if(f.orgulho)b.push('Ele diz que resolve sozinho. Se desse, ele já teria resolvido. Isso é orgulho, e orgulho custa família.');
   if(f.pai)b.push('Ele cresceu vendo esse padrão em casa. Isso explica de onde veio, mas não justifica. Ele pode escolher não repetir.');
   if(f.porn)b.push('A pornografia faz parte disso. Ela é um hábito que ele construiu, e que ele pode decidir desmontar.');
+  if(f.culpa_ela)b.push('Ele divide a culpa com você. A traição foi uma escolha dele, não sua.');
+  if(f.filhos)b.push('Vocês têm filhos, e isso pesa em qualquer decisão. Por isso olha com calma o que ele faz, e não só o que ele promete.');
   if(f.sozinha)b.push('Você está tentando salvar tudo sozinha. Esse peso não é seu.');
   if(f.separar||f.duvida)b.push('Você está pensando se fica. Pra decidir, olha o que ele faz, e não só o que ele fala.');
   var h='<p class="res-k">Seu diagnóstico</p><h1>'+T[0]+'</h1><p>'+T[1]+'</p><p>'+T[2]+'</p>';
