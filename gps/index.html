@@ -57,7 +57,7 @@ window.vkEvento = function (nome, detalhes) {
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#101412;--mute:#5C6660;--line:#E3E6E2;--money:#0F3A2A;--money2:#0A2B1F;--gold:#C9A44C;--gold2:#E9CF8B;--w:1140px}
+:root{--ink:#101412;--mute:#5C6660;--line:#E3E6E2;--money:#06241A;--money2:#041A12;--gold:#C9A44C;--gold2:#E9CF8B;--w:1140px}
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Archivo',sans-serif;font-stretch:72%;line-height:.98;letter-spacing:-.005em;font-weight:900}
@@ -84,10 +84,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 /* vida */
 .vida h2{font-size:clamp(38px,6vw,76px);max-width:14ch;margin-bottom:14px}
 .vida .lead{color:var(--mute);font-size:19px;max-width:52ch;margin-bottom:40px}
-.fotos{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:280px 280px;gap:12px}
-.fotos figure{position:relative;overflow:hidden;border-radius:14px;background:#ddd}
-.fotos figure:first-child{grid-row:span 2}
-.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fotos figure{position:relative;overflow:hidden;border-radius:14px;background:#ddd;aspect-ratio:4/5}
+.fotos img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
 .fotos figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 
 /* virada */
@@ -117,7 +116,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 
 /* liberdade */
 .lib .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.lib img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+.lib img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:14px;display:block}
 .lib h2{font-size:clamp(36px,5.4vw,66px);margin-bottom:22px}
 .lib p{font-size:18px;margin-bottom:14px}
 .lib strong{color:var(--money)}
@@ -145,13 +144,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 /* quem */
 .quem{background:var(--money);color:#fff}
 .quem .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
-.quem img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+.quem img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:14px;display:block}
 .quem h2{font-size:clamp(36px,5.4vw,66px);margin-bottom:22px}
 .quem p{color:#D6E2DB;font-size:18px;margin-bottom:14px}
 
 /* oferta */
-.oferta{background:url('/gps/hotel.jpg') center/cover no-repeat;position:relative}
-.oferta:before{content:"";position:absolute;inset:0;background:rgba(10,14,12,.72)}
+.oferta{background:#F4F5F2;position:relative}
+.oferta .box{border:2px solid var(--money)}
 .oferta .wrap{position:relative}
 .box{background:#fff;border-radius:20px;padding:44px 38px;max-width:600px}
 .box h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:20px}
@@ -179,8 +178,9 @@ footer a{color:#8C9590;margin-right:16px}
 
 @media (max-width:820px){
   section{padding:68px 0}
-  .fotos{grid-template-columns:1fr 1fr;grid-template-rows:260px 180px 180px}
-  .fotos figure:first-child{grid-column:span 2;grid-row:auto}
+  .fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -22px;padding:0 22px 6px;scrollbar-width:none}
+  .fotos::-webkit-scrollbar{display:none}
+  .fotos figure{flex:0 0 72%;scroll-snap-align:start}
   .hero{background-position:62% 20%}
   .hero:before{background:linear-gradient(180deg,rgba(6,10,8,.05) 0%,rgba(6,10,8,.35) 35%,rgba(6,10,8,.9) 62%,rgba(6,10,8,.95) 100%)}
   .etapas{grid-template-columns:1fr}
@@ -215,7 +215,6 @@ footer a{color:#8C9590;margin-right:16px}
       <figure><img src="/gps/fuji.jpg" alt="César e Thais no Monte Fuji" width="1170" height="693"><figcaption>Monte Fuji</figcaption></figure>
       <figure><img src="/gps/toquio.jpg" alt="César e Thais em Tóquio" width="1170" height="1308"><figcaption>Tóquio</figcaption></figure>
       <figure><img src="/gps/hotel.jpg" alt="César e Thais no hotel" width="1170" height="1226"><figcaption>Férias de verdade</figcaption></figure>
-      <figure><img src="/gps/dubai.jpg" alt="César em Dubai" width="1148" height="1183"><figcaption>Dubai</figcaption></figure>
     </div>
   </div>
 </section>
@@ -287,7 +286,7 @@ footer a{color:#8C9590;margin-right:16px}
 
 <section class="quem">
   <div class="wrap row">
-    <img src="/gps/abudhabi.jpg" alt="César e Thais" width="1170" height="1275">
+    <img src="/gps/casal.jpg" alt="César e Thais" width="700" height="865">
     <div>
       <h2>César e Thais</h2>
       <p>Psicanalistas, casados e donos de uma clínica construída inteira pelo Instagram. Ele é referência em reconstrução de casamento. Quando uma mulher pensa "meu casamento acabou", é nele que ela pensa.</p>
