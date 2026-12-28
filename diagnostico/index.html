@@ -350,13 +350,8 @@ function resEla(r){
     r.next='clareza';
     h+='<div class="truth"><p>Você não consegue reconstruir esse casamento sozinha. Essa mudança tem que partir dele. E eu não te sugiro ficar lutando sozinha por um relacionamento.</p></div>';
     h+='<p>O que você pode fazer agora é cuidar de você e ganhar clareza pra decidir, nesse momento de dor.</p>';
-    if(new Date()<FIM_DESAFIO){
-      h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>3 Noites para Restaurar o Casamento</h3>'+
-        '<p>Encontro ao vivo comigo, dias 28, 29 e 30 de dezembro, às 20h. Pra você entender o que está vivendo e o que esperar dele.</p>'+
-        '<a class="btn" data-go="desafio" href="/3-noites/">Quero participar ao vivo</a></div>';
-    }
-    h+='<div class="card"><h3>Ebook gratuito Depois da Traição</h3><p>Pra você ter um pouco de clareza agora, no seu tempo.</p>'+
-      '<a class="btn'+(new Date()<FIM_DESAFIO?' sec':'')+'" data-go="ebook" href="/depois-da-traicao/">Baixar o ebook grátis</a></div>';
+    h+='<div class="card"><p class="res-k">Seu próximo passo</p><h3>Ebook gratuito Depois da Traição</h3><p>Pra você ter um pouco de clareza agora, no seu tempo.</p>'+
+      '<a class="btn" data-go="ebook" href="/depois-da-traicao/">Baixar o ebook grátis</a></div>';
   }
   return h;
 }
