@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz do nicho | GPS do Terapeuta</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101412;--mute:#5C6660;--line:#E3E6E2;--money:#06241A;--gold:#C9A44C;--paper:#FAFAF7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;line-height:1.5}
+header{background:var(--money);color:#fff;padding:22px 20px}
+header .in{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Archivo;font-stretch:75%;font-weight:800;letter-spacing:.02em;font-size:18px}
+.logo b{color:var(--gold)}
+.prog{font-size:13px;opacity:.8}
+main{max-width:640px;margin:0 auto;padding:36px 20px 80px}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-bottom:32px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+h1{font-family:Archivo;font-stretch:80%;font-weight:800;font-size:clamp(30px,7vw,44px);line-height:1.05;color:var(--money)}
+h2{font-family:Archivo;font-stretch:85%;font-weight:700;font-size:clamp(22px,5vw,28px);line-height:1.15;color:var(--money);margin-bottom:8px}
+.sub{color:var(--mute);margin:14px 0 28px;font-size:17px}
+.hint{color:var(--mute);font-size:15px;margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:16px 18px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--money)}
+.opt[aria-pressed=true]{border-color:var(--money);background:#EEF3F0;font-weight:500}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.opt[aria-pressed=true] .k{background:var(--money);border-color:var(--money);color:#fff}
+input[type=text]{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;margin-top:10px;background:#fff}
+input[type=text]:focus,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.btn{border:0;border-radius:999px;padding:15px 28px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;background:var(--money);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.gold{background:var(--gold);color:var(--money)}
+.link{background:none;border:0;font:inherit;color:var(--mute);cursor:pointer;text-decoration:underline}
+.card{background:var(--money);color:#fff;border-radius:18px;padding:28px 24px;margin:24px 0}
+.card small{display:block;color:var(--gold);font-weight:700;margin-bottom:10px}
+.card p.frase{font-family:Archivo;font-stretch:85%;font-weight:700;font-size:clamp(22px,5.5vw,30px);line-height:1.2}
+.temas{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:22px 22px 18px;margin-bottom:20px}
+.temas h3{font-size:16px;margin-bottom:12px}
+.temas li{margin:0 0 10px 20px}
+.passo{font-size:15px;color:var(--mute);margin-top:18px}
+.ok{color:var(--money);font-weight:700;margin-left:10px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><span class="logo">GPS <b>do Terapeuta</b></span><span class="prog" id="prog"></span></div></header>
+<main id="app"></main>
+<script>
+const Q=[
+ {id:"quem",t:"Quem você mais gosta de atender?",h:"Pensa nos atendimentos que te deixam com vontade de voltar amanhã.",o:["Mulheres adultas","Homens adultos","Casais","Mães","Pais de crianças e adolescentes","Jovens de 18 a 25 anos","Profissionais e líderes"],outro:true},
+ {id:"dor",t:"Qual dor mais aparece no seu consultório?",o:["Ansiedade e excesso de cobrança","Relacionamento que está se desgastando","Autoestima e insegurança","Traição e quebra de confiança","Dependência emocional","Esgotamento no trabalho","Culpa e cansaço da maternidade","Luto e perdas"],outro:true},
+ {id:"resultado",t:"Quando o atendimento dá certo, o que a pessoa conquista?",o:["Paz e controle da ansiedade","Um relacionamento leve de novo","Segurança para se posicionar","Confiança reconstruída","Liberdade para escolher por si","Energia e limites no trabalho","Prazer em ser mãe sem culpa","Seguir a vida com a saudade no lugar"],outro:true},
+ {id:"momento",t:"Em que momento de vida essa pessoa costuma chegar?",o:["Logo depois de uma crise","Depois de anos tentando sozinha","Antes de tomar uma decisão grande","Quando o corpo começou a cobrar","Quando alguém de fora insistiu"]},
+ {id:"vivencia",t:"Você já viveu algo parecido com o que essa pessoa vive?",h:"Isso não aparece no seu conteúdo se você não quiser. Ajuda a definir o tom.",o:["Sim, e falo sobre isso abertamente","Sim, mas prefiro não expor","Não, conheço pela clínica e pelos estudos"]},
+ {id:"abordagem",t:"Qual é a sua abordagem?",o:["Psicanálise","TCC","Terapia sistêmica ou de casal","Humanista ou Gestalt","Integrativa"],outro:true},
+ {id:"tom",t:"Como você fala quando está à vontade?",o:["Direta e firme","Acolhedora e calma","Bem-humorada","Didática, explico tudo"]},
+ {id:"horas",t:"Sobre qual assunto você conseguiria falar por horas?",h:"Escreve com as suas palavras. Pode ser curto.",livre:true,ph:"ex.: por que a gente repete o padrão dos pais"}
+];
+const TEMAS={
+ "Ansiedade e excesso de cobrança":["Sinais de que a sua ansiedade é cobrança disfarçada","O que acontece no corpo quando você não descansa","A frase que você repete e alimenta a ansiedade"],
+ "Relacionamento que está se desgastando":["Sinais de que o casal virou só sócio da casa","Toma cuidado com a briga que nunca termina","O que muda quando um dos dois para de se defender"],
+ "Autoestima e insegurança":["Sinais de que você se diminui sem perceber","Toma cuidado com a pessoa que só te elogia quando precisa de você","Nota de 0 a 10: como você se trata"],
+ "Traição e quebra de confiança":["Sinais de que o arrependimento é de verdade","Por que ela volta no assunto mesmo depois de perdoar","O que não reconstrói a confiança"],
+ "Dependência emocional":["Sinais de que você confunde amor com medo de ficar só","Toma cuidado com quem some e volta","Por que você escolhe sempre o mesmo tipo de pessoa"],
+ "Esgotamento no trabalho":["Sinais de que você está no limite e chama de rotina","Toma cuidado com o chefe que elogia e sobrecarrega","Como dizer não sem perder o emprego"],
+ "Culpa e cansaço da maternidade":["Sinais de que a culpa está mandando na sua maternidade","A mãe perfeita não existe e o seu filho não precisa dela","Nota de 0 a 10: quanto tempo você tem para você"],
+ "Luto e perdas":["O que ninguém te conta sobre o luto","Sinais de que você está segurando o choro há tempo demais","Frases que machucam quem está de luto"]
+};
+const GEN=["Sinais de que [dor] já está mandando na sua vida","Toma cuidado com o hábito que piora [dor]","Responda com uma nota: como está [resultado] na sua vida hoje"];
+let i=0,R={};const app=document.getElementById("app"),prog=document.getElementById("prog");
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function inicio(){prog.textContent="";app.innerHTML=`<h1>Descubra o seu nicho em 8 perguntas</h1><p class="sub">No fim você recebe a frase do seu posicionamento e três temas para gravar. É essa frase que vai no prompt dos conteúdos virais.</p><button class="btn gold" onclick="i=0;tela()">Começar</button>`}
+function tela(){
+ const q=Q[i];prog.textContent=`${i+1} de ${Q.length}`;
+ const v=R[q.id]||"";const isOutro=q.outro&&v&&!q.o.includes(v);
+ let h=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${q.t}</h2>${q.h?`<p class="hint">${q.h}</p>`:'<p class="hint"></p>'}`;
+ if(q.livre){h+=`<input type="text" id="livre" placeholder="${q.ph}" value="${esc(v)}" oninput="R['${q.id}']=this.value.trim();ok()">`}
+ else{h+=`<div class="opts">`+q.o.map((o,k)=>`<button class="opt" aria-pressed="${v===o}" onclick="pick('${q.id}',${k})"><span class="k">${String.fromCharCode(65+k)}</span>${o}</button>`).join("");
+  if(q.outro)h+=`<button class="opt" aria-pressed="${isOutro}" onclick="outro()"><span class="k">+</span>Outro</button>`;
+  h+=`</div>`;if(q.outro)h+=`<input type="text" id="outro" placeholder="Escreve aqui" style="display:${isOutro?"block":"none"}" value="${isOutro?esc(v):""}" oninput="R['${q.id}']=this.value.trim();ok()">`}
+ h+=`<div class="nav"><button class="link" onclick="voltar()">Voltar</button><button class="btn" id="seg" onclick="seguir()">${i==Q.length-1?"Ver meu nicho":"Continuar"}</button></div>`;
+ app.innerHTML=h;ok();window.scrollTo(0,0);const f=document.getElementById("livre");if(f)f.focus();
+}
+function ok(){const b=document.getElementById("seg");if(b)b.disabled=!R[Q[i].id]}
+function pick(id,k){R[id]=Q[i].o[k];tela();}
+function outro(){const q=Q[i];if(q.o.includes(R[q.id]))delete R[q.id];document.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed","false"));const f=document.getElementById("outro");f.style.display="block";f.focus();document.querySelector(".opts .opt:last-child").setAttribute("aria-pressed","true");ok()}
+function voltar(){if(i==0)return inicio();i--;tela()}
+function seguir(){if(!R[Q[i].id])return;if(i<Q.length-1){i++;tela()}else resultado()}
+function low(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function resultado(){
+ prog.textContent="Seu resultado";
+ const quem=low(R.quem),dor=low(R.dor),res=low(R.resultado);
+ const DOR={"Ansiedade e excesso de cobrança":"ansiedade e excesso de cobrança","Relacionamento que está se desgastando":"um relacionamento desgastado","Autoestima e insegurança":"autoestima baixa e insegurança","Traição e quebra de confiança":"traição e quebra de confiança","Dependência emocional":"dependência emocional","Esgotamento no trabalho":"esgotamento no trabalho","Culpa e cansaço da maternidade":"a culpa e o cansaço da maternidade","Luto e perdas":"o luto e as perdas"};
+ const RES={"Paz e controle da ansiedade":"ter paz e controle da ansiedade","Um relacionamento leve de novo":"ter um relacionamento leve de novo","Segurança para se posicionar":"ter segurança para se posicionar","Confiança reconstruída":"reconstruir a confiança","Liberdade para escolher por si":"ter liberdade para escolher por si","Energia e limites no trabalho":"ter energia e limites no trabalho","Prazer em ser mãe sem culpa":"sentir prazer em ser mãe sem culpa","Seguir a vida com a saudade no lugar":"seguir a vida com a saudade no lugar"};
+ const frase=`Eu ajudo ${quem} que lidam com ${DOR[R.dor]||dor} a ${RES[R.resultado]||res}.`;
+ const temas=(TEMAS[R.dor]||GEN.map(t=>t.replace("[dor]",dor).replace("[resultado]",res)));
+ const tom={"Direta e firme":"direta e firme","Acolhedora e calma":"acolhedora e calma","Bem-humorada":"bem-humorada","Didática, explico tudo":"didática"}[R.tom];
+ const bloco=`MEU NICHO\n${frase}\nMinha abordagem: ${R.abordagem}.\nComo eu falo: ${tom}.\nMomento em que meu paciente chega: ${low(R.momento)}.\nAssunto que eu domino e quero usar: ${R.horas}.${R.vivencia.startsWith("Sim, e")?"\nPosso usar a minha própria história como exemplo.":"\nNão usar a minha história pessoal."}`;
+ app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><h1>O seu nicho</h1>
+ <div class="card"><small>Sua frase de posicionamento</small><p class="frase">${esc(frase)}</p></div>
+ <div class="temas"><h3>Três temas para gravar esta semana</h3><ul>${temas.map(t=>`<li>${esc(t)}</li>`).join("")}<li>E o assunto que você domina: ${esc(R.horas)}</li></ul></div>
+ <p class="hint">Copie o bloco abaixo e cole no lugar de "MEU NICHO" no prompt dos conteúdos virais.</p>
+ <input type="text" readonly value="${esc(bloco.replace(/\n/g," | "))}" aria-label="Bloco do nicho" style="margin:0 0 14px">
+ <button class="btn gold" onclick="copiar()">Copiar para o prompt</button><span class="ok" id="ok" aria-live="polite"></span>
+ <p class="passo">Próximo passo: abra a aula do prompt, cole este bloco e peça os 6 roteiros.</p>
+ <div class="nav"><button class="link" onclick="R={};inicio()">Refazer o quiz</button></div>`;
+ window._bloco=bloco;window.scrollTo(0,0);
+}
+function copiar(){const done=()=>{document.getElementById("ok").textContent="Copiado"};
+ if(navigator.clipboard)navigator.clipboard.writeText(window._bloco).then(done).catch(()=>fallback());else fallback();
+ function fallback(){const t=document.createElement("textarea");t.value=window._bloco;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){}t.remove()}}
+inicio();
+</script>
+</body>
+</html>
