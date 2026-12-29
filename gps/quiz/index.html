@@ -59,7 +59,13 @@ const Q=[
  {id:"vivencia",t:"Você já viveu algo parecido com o que essa pessoa vive?",h:"Isso não aparece no seu conteúdo se você não quiser. Ajuda a definir o tom.",o:["Sim, e falo sobre isso abertamente","Sim, mas prefiro não expor","Não, conheço pela clínica e pelos estudos"]},
  {id:"abordagem",t:"Qual é a sua abordagem?",o:["Psicanálise","TCC","Terapia sistêmica ou de casal","Humanista ou Gestalt","Integrativa"],outro:true},
  {id:"tom",t:"Como você fala quando está à vontade?",o:["Direta e firme","Acolhedora e calma","Bem-humorada","Didática, explico tudo"]},
- {id:"horas",t:"Sobre qual assunto você conseguiria falar por horas?",h:"Escreve com as suas palavras. Pode ser curto.",livre:true,ph:"ex.: por que a gente repete o padrão dos pais"}
+ {id:"horas",t:"Sobre qual assunto você conseguiria falar por horas?",h:"Escreve com as suas palavras. Pode ser curto.",livre:true,ph:"ex.: por que a gente repete o padrão dos pais"},
+ {id:"fala",t:"Qual frase o seu paciente fala na primeira sessão?",h:"Do jeito que ele fala, com as palavras dele. É daqui que saem os ganchos que viralizam.",livre:true,ph:"ex.: eu sei que eu deveria sair, mas não consigo"},
+ {id:"tentou",t:"O que ele já tentou antes de chegar em você?",o:["Ler livros e ver vídeos sozinho","Outra terapia que não funcionou","Conversar com amigos e família","Remédio","Fingir que estava tudo bem","Nada, você é a primeira ajuda"],outro:true},
+ {id:"crenca",t:"Qual crença errada do seu público você mais quer quebrar?",h:"Aquilo que todo mundo repete e você sabe que não é bem assim.",livre:true,ph:"ex.: que ansiedade se resolve só com força de vontade"},
+ {id:"formato",t:"Como você prefere aparecer nos vídeos?",o:["Falando para a câmera","Texto na tela, sem falar","Os dois, depende do dia"]},
+ {id:"atende",t:"Como você atende?",o:["Online","Presencial","Online e presencial"]},
+ {id:"objetivo",t:"Qual é o seu objetivo agora?",o:["Lotar a agenda","Subir o valor da sessão","Lançar um infoproduto","Começar do zero no Instagram"]}
 ];
 const TEMAS={
  "Ansiedade e excesso de cobrança":["Sinais de que a sua ansiedade é cobrança disfarçada","O que acontece no corpo quando você não descansa","A frase que você repete e alimenta a ansiedade"],
@@ -74,7 +80,7 @@ const TEMAS={
 const GEN=["Sinais de que [dor] já está mandando na sua vida","Toma cuidado com o hábito que piora [dor]","Responda com uma nota: como está [resultado] na sua vida hoje"];
 let i=0,R={};const app=document.getElementById("app"),prog=document.getElementById("prog");
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function inicio(){prog.textContent="";app.innerHTML=`<h1>Descubra o seu nicho em 8 perguntas</h1><p class="sub">No fim você recebe a frase do seu posicionamento e três temas para gravar. É essa frase que vai no prompt dos conteúdos virais.</p><button class="btn gold" onclick="i=0;tela()">Começar</button>`}
+function inicio(){prog.textContent="";app.innerHTML=`<h1>Descubra o seu nicho em 14 perguntas</h1><p class="sub">No fim você recebe a frase do seu posicionamento, temas para gravar e o Perfil do seu Nicho, um texto que você cola no Prompt Mestre do GPS para a sua IA te conhecer de verdade.</p><button class="btn gold" onclick="i=0;tela()">Começar</button>`}
 function tela(){
  const q=Q[i];prog.textContent=`${i+1} de ${Q.length}`;
  const v=R[q.id]||"";const isOutro=q.outro&&v&&!q.o.includes(v);
@@ -100,14 +106,52 @@ function resultado(){
  const frase=`Eu ajudo ${quem} que lidam com ${DOR[R.dor]||dor} a ${RES[R.resultado]||res}.`;
  const temas=(TEMAS[R.dor]||GEN.map(t=>t.replace("[dor]",dor).replace("[resultado]",res)));
  const tom={"Direta e firme":"direta e firme","Acolhedora e calma":"acolhedora e calma","Bem-humorada":"bem-humorada","Didática, explico tudo":"didática"}[R.tom];
- const bloco=`MEU NICHO\n${frase}\nMinha abordagem: ${R.abordagem}.\nComo eu falo: ${tom}.\nMomento em que meu paciente chega: ${low(R.momento)}.\nAssunto que eu domino e quero usar: ${R.horas}.${R.vivencia.startsWith("Sim, e")?"\nPosso usar a minha própria história como exemplo.":"\nNão usar a minha história pessoal."}`;
+ const bloco=`PERFIL DO MEU NICHO (gerado pelo Quiz do Nicho do GPS do Terapeuta)
+
+POSICIONAMENTO
+${frase}
+
+QUEM EU ATENDO
+Público: ${R.quem}.
+Dor principal: ${R.dor}.
+Resultado que a pessoa conquista: ${R.resultado}.
+Momento em que o paciente costuma chegar: ${low(R.momento)}.
+O que ele já tentou antes: ${low(R.tentou)}.
+
+AS PALAVRAS DO MEU PACIENTE
+Frase que ele fala na primeira sessão: "${R.fala}"
+(Use esta frase como fonte de linguagem dos ganchos. Fale como o paciente fala, não como o terapeuta.)
+
+O QUE EU QUERO QUEBRAR
+Crença errada do meu público: ${R.crenca}.
+
+QUEM EU SOU
+Abordagem: ${R.abordagem}.
+Atendimento: ${low(R.atende)}.
+Como eu falo: ${tom}.
+Como prefiro aparecer: ${low(R.formato)}.
+Assunto que eu domino e falaria por horas: ${R.horas}.
+${R.vivencia.startsWith("Sim, e")?"Já vivi algo parecido e posso usar a minha história como exemplo.":R.vivencia.startsWith("Sim, mas")?"Já vivi algo parecido, mas não quero expor a minha história.":"Conheço esse tema pela clínica e pelos estudos, sem vivência pessoal."}
+
+MEU OBJETIVO AGORA
+${R.objetivo}.
+
+TEMAS PARA COMEÇAR
+- ${temas.join("\n- ")}
+- ${R.horas}
+
+O QUE EU QUERO QUE VOCÊ FAÇA COM ISSO
+1. Monte o MEU DOSSIÊ GPS a partir deste perfil e me pergunte só o que faltar.
+2. Gere 12 ganchos para o meu nicho, um de cada formato da biblioteca, usando a frase do meu paciente e a crença que eu quero quebrar.
+3. Sugira os 3 formatos que mais combinam com o meu jeito de falar e de aparecer.
+4. Me mostre o menu de agentes.`;
  app.innerHTML=`<div class="bar"><i style="width:100%"></i></div><h1>O seu nicho</h1>
  <div class="card"><small>Sua frase de posicionamento</small><p class="frase">${esc(frase)}</p></div>
  <div class="temas"><h3>Três temas para gravar esta semana</h3><ul>${temas.map(t=>`<li>${esc(t)}</li>`).join("")}<li>E o assunto que você domina: ${esc(R.horas)}</li></ul></div>
- <p class="hint">Copie o bloco abaixo e cole no lugar de "MEU NICHO" no prompt dos conteúdos virais.</p>
- <input type="text" readonly value="${esc(bloco.replace(/\n/g," | "))}" aria-label="Bloco do nicho" style="margin:0 0 14px">
- <button class="btn gold" onclick="copiar()">Copiar para o prompt</button><span class="ok" id="ok" aria-live="polite"></span>
- <p class="passo">Próximo passo: abra a aula do prompt, cole este bloco e peça os 6 roteiros.</p>
+ <p class="hint">Este é o Perfil do seu Nicho. Copie e cole na mesma conversa em que você colou o Prompt Mestre do GPS. A IA usa isso para escrever no seu nicho, com as palavras do seu paciente.</p>
+ <textarea readonly aria-label="Perfil do seu nicho" style="width:100%;height:260px;margin:0 0 14px;font:14px/1.5 inherit;padding:14px;border-radius:12px;border:1.5px solid #E3E6E2;resize:vertical">${esc(bloco)}</textarea>
+ <button class="btn gold" onclick="copiar()">Copiar o Perfil do meu Nicho</button><span class="ok" id="ok" aria-live="polite"></span>
+ <p class="passo">Próximo passo: abra a aula do Prompt Mestre, cole o prompt na sua IA e, logo depois, cole este perfil.</p>
  <div class="nav"><button class="link" onclick="R={};inicio()">Refazer o quiz</button></div>`;
  window._bloco=bloco;window.scrollTo(0,0);
 }
