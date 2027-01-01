@@ -37,7 +37,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <script>
   window.dataLayer=window.dataLayer||[];
   function gtag(){dataLayer.push(arguments);}
@@ -74,125 +74,61 @@ footer p+p{margin-top:8px}
 @media (max-width:760px){body{font-size:17px}section{padding:60px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.topo{padding:18px 0;font-size:14.5px;color:var(--cinza)}
-.topo b{color:var(--tinta);font-weight:700}
-.hero{padding:26px 0 78px}
-.hero .g{display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:center}
-.hero h1{font-size:clamp(38px,5.1vw,66px);line-height:1.12}
-.hero .sub{font-size:23px;line-height:1.38;margin:24px 0 18px;max-width:540px;color:var(--rasgo);font-weight:700}
-.hero .linha{font-size:18.5px;margin:0 0 22px;max-width:520px}
-.ancora{font-size:19px;font-weight:700;margin:0 0 14px}
-.ancora s{color:var(--cinza);font-weight:500;text-decoration-thickness:2px}
-.ancora b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:34px;letter-spacing:.01em;margin-left:6px;vertical-align:-3px}
-.encerra{font-size:15.5px;font-weight:700;color:var(--rasgo);margin:14px 0 0}
-.oferta .ancora{margin:0 0 2px;font-size:18px;color:#D9D2BC}
-.oferta .ancora s{color:#D9D2BC}
-.oferta .encerra{color:#F1C9C2;margin:0 0 18px}
-.capa{position:relative;justify-self:center;width:min(100%,400px)}
-.capa img{width:100%;box-shadow:0 2px 2px rgba(21,19,15,.18),0 26px 50px -18px rgba(21,19,15,.5);border-radius:2px}
-.aprende{background:var(--areia)}
-.aprende ul{list-style:none;border-top:2px solid var(--tinta);margin-bottom:34px}
-.aprende li{padding:19px 0 19px 44px;border-bottom:1px solid var(--linha);font-size:20px;line-height:1.4;font-weight:600;position:relative}
-.aprende li::before{content:"";position:absolute;left:4px;top:27px;width:22px;height:11px;border-left:4px solid var(--verde);border-bottom:4px solid var(--verde);transform:rotate(-45deg)}
-.quem{background:var(--areia)}
-.quem .g{display:grid;grid-template-columns:1fr 1fr;gap:60px}
-.quem h2{font-size:clamp(30px,4vw,42px)}
-.quem ul{list-style:none;border-top:2px solid var(--tinta)}
-.quem li{padding:16px 0;border-bottom:1px solid var(--linha);font-size:18px}
-.cenas{background:var(--areia)}
-.cenas ul{list-style:none;border-top:1px solid var(--linha)}
-.cenas li{padding:20px 0;border-bottom:1px solid var(--linha);font-size:19.5px;line-height:1.5}
-.cenas .fecho{margin-top:34px;font-size:19.5px}
-.cenas .fecho strong{font-weight:700}
-.tese{padding:70px 0 84px}
-.tese .d{font-size:clamp(46px,8vw,104px);line-height:.96;margin-bottom:34px}
-.tese p{max-width:640px;font-size:19.5px}
-.dentro .lead{max-width:640px;margin-bottom:44px;font-size:19.5px}
-.partes{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;border-top:2px solid var(--tinta)}
-.parte{padding:26px 0 28px;border-bottom:1px solid var(--linha)}
-.parte h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:27px;line-height:1.1;margin-bottom:10px;letter-spacing:.01em}
-.parte small{display:block;font-size:14.5px;color:var(--cinza);margin-bottom:6px;font-weight:600}
-.parte p{font-size:17.5px;color:#2A2720}
-.trechos{background:var(--areia)}
-.trechos h2{margin-bottom:10px}
-.trechos .lead{color:var(--cinza);margin-bottom:40px}
-.trechos blockquote{padding:30px 0;border-top:1px solid var(--linha);font-size:clamp(24px,3.5vw,34px);line-height:1.28;font-weight:600;letter-spacing:-.01em}
-.trechos blockquote cite{display:block;font-style:normal;font-weight:500;font-size:15px;color:var(--cinza);margin-top:12px;letter-spacing:0}
-.prova .g{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
-.prova img{border-radius:14px;box-shadow:0 18px 40px -20px rgba(21,19,15,.45)}
-.prova p{font-size:19.5px}
-.autor{padding-top:84px}
-.autor .g{display:grid;grid-template-columns:280px 1fr;gap:52px;align-items:center}
-.autor img{border-radius:3px;aspect-ratio:4/5;object-fit:cover;width:100%}
-.oferta{background:var(--verde);color:#F5F1E4}
-.oferta .g{display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:center}
-.oferta img{box-shadow:0 26px 50px -18px rgba(0,0,0,.6);border-radius:2px}
-.oferta h2{margin-bottom:8px}
-.oferta .st{color:#D9D2BC;margin-bottom:26px}
-.oferta ul{list-style:none;margin-bottom:28px}
-.oferta li{padding:11px 0;border-top:1px solid rgba(245,241,228,.2);font-size:17.5px}
-.oferta li:last-child{border-bottom:1px solid rgba(245,241,228,.2)}
-.preco{font-family:'Anton',Impact,sans-serif;font-size:74px;line-height:1;margin-bottom:6px}
-.preco small{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;color:#D9D2BC;margin-left:10px}
-.oferta .cta{background:#F5F1E4;color:var(--verde);margin-top:18px}
-.oferta .cta:hover{background:#fff}
-.oferta .mini{color:#D9D2BC}
-.faq details{border-top:1px solid var(--linha);padding:20px 0}
-.faq details:last-child{border-bottom:1px solid var(--linha)}
-.faq summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-weight:500;color:var(--cinza)}
-.faq details[open] summary::after{content:"−"}
-.faq details p{margin-top:12px;color:#2A2720}
-.barra{position:fixed;left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linha);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:20;transform:translateY(110%);transition:transform .25s}
-.barra.on{transform:none}
-.barra b{font-size:17px;line-height:1.2}
-.barra b small{display:block;font-weight:500;font-size:13px;color:var(--cinza)}
-.barra .cta{padding:13px 22px;font-size:16.5px}
-@media (max-width:860px){
-  .hero{padding:8px 0 56px}
-  .hero .g{grid-template-columns:1fr;gap:34px}
-  .hero .sub{font-size:20px;margin:18px 0 14px}
-  .hero .linha{font-size:17.5px;margin-bottom:22px}
-  .aprende .cta{display:block;text-align:center}
-  .aprende li{font-size:18.5px}
-  .quem .g{grid-template-columns:1fr;gap:44px}
-  .autor{padding-top:60px}
-  .hero .cta{display:block;text-align:center;font-size:18px;padding:18px 14px}
-  .capa{width:min(78%,320px)}
-  .tese{padding:50px 0 60px}
-  .partes{grid-template-columns:1fr}
-  .prova .g,.autor .g,.oferta .g{grid-template-columns:1fr;gap:34px}
-  .prova img{max-width:340px}
-  .autor img{max-width:220px}
-  .oferta img{max-width:210px}
-  .oferta .cta{display:block;text-align:center}
-  .barra{display:flex}
-}
-@media (prefers-reduced-motion:reduce){.barra{transition:none}}
+body{background:#FBF8EE}
+.faixa{background:var(--verde);color:#F5F1E4;text-align:center;padding:34px 20px 30px}
+.faixa b{display:block;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;letter-spacing:.03em;line-height:1}
+.faixa span{display:block;font-size:14px;letter-spacing:.22em;text-transform:uppercase;margin-top:8px;color:#CFE0D6}
+.c{width:min(100% - 40px,760px);margin-inline:auto;text-align:center}
+.hero{padding:54px 0 18px}
+.hero h1{font-family:'DM Sans',system-ui,sans-serif;font-weight:800;text-transform:none;font-size:clamp(30px,5.6vw,44px);line-height:1.18;letter-spacing:-.015em}
+.hero .sub{font-size:clamp(21px,3.6vw,27px);line-height:1.34;font-weight:800;color:var(--rasgo);margin:26px auto 0;max-width:620px}
+.hero .comece{font-size:19px;margin-top:28px}
+.hero .encerra{font-size:19px;font-weight:700;margin-top:2px}
+.preco{font-size:clamp(20px,3.4vw,25px);font-weight:800;margin:26px 0 22px;line-height:1.35}
+.preco s{color:var(--cinza);font-weight:600}
+.preco b{color:var(--verde)}
+.cta{display:inline-block;background:var(--verde);color:#F5F1E4;text-decoration:none;font-weight:800;font-size:22px;padding:21px 46px;border-radius:10px;box-shadow:0 10px 24px -12px rgba(27,58,45,.7)}
+.bloco{padding:44px 0}
+.bloco h2{font-family:'DM Sans',system-ui,sans-serif;font-weight:800;text-transform:none;font-size:clamp(26px,4.6vw,34px);line-height:1.2;letter-spacing:-.01em;margin-bottom:24px}
+.aprende ul{list-style:none;text-align:left;max-width:600px;margin:0 auto}
+.aprende li{position:relative;padding:11px 0 11px 30px;font-size:19.5px;line-height:1.42;font-weight:600}
+.aprende li::before{content:"";position:absolute;left:4px;top:21px;width:12px;height:12px;border-radius:50%;background:var(--verde)}
+.prog .capa{width:min(62%,250px);margin:0 auto 34px;box-shadow:0 2px 2px rgba(21,19,15,.18),0 24px 44px -18px rgba(21,19,15,.5)}
+.prog .aula{margin-top:28px}
+.prog .aula h3{font-size:21.5px;line-height:1.3;font-weight:800}
+.prog .aula p{margin-top:8px;color:#2B2822}
+.prova p{font-size:20px;font-weight:700;line-height:1.45;max-width:600px;margin:0 auto 26px}
+.prova img{width:min(100%,430px);margin:0 auto;border-radius:18px;box-shadow:0 24px 50px -22px rgba(21,19,15,.55)}
+.quem .item{margin-top:30px}
+.quem .item h3{font-size:22px;line-height:1.28;font-weight:800;color:var(--verde)}
+.quem .item p{margin-top:8px}
+.quem .cta,.num .cta,.bio .cta{margin-top:36px}
+.num p{max-width:600px;margin:0 auto}
+.bio img{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:50% 18%;margin:0 auto 18px}
+.bio h2{margin-bottom:16px}
+.bio p{max-width:620px;margin-left:auto;margin-right:auto}
+footer{padding:30px 0 40px;text-align:center}
+footer a{margin:0 9px}
+@media (max-width:760px){.hero{padding-top:40px}.bloco{padding:36px 0}.cta{display:block;padding:20px 18px;font-size:21px}.faixa b{font-size:30px}}
 </style>
 </head>
 <body>
-<div class="topo"><div class="w">Livro digital de <b>César Augusto</b>, psicanalista</div></div>
+<div class="faixa"><b>César Augusto</b><span>psicanalista</span></div>
 
 <header class="hero">
-  <div class="w g">
-    <div>
-      <h1>Reconstrua a confiança dela depois da traição, sem pedir perdão todo dia e sem esperar o tempo resolver</h1>
-      <p class="sub">Aprenda a reconstruir o homem que quebrou a confiança, pra ela ver a mudança em vez de ouvir mais uma promessa.</p>
-      <p class="linha">Comece hoje. É um livro direto, de 80 páginas, escrito por psicanalista.</p>
-      <p class="ancora">De <s>R$&nbsp;197</s> por <b>R$&nbsp;17</b></p>
-      <a class="cta" data-cta="hero" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Quero o livro por R$&nbsp;17</a>
-      <p class="encerra">Essa oferta encerra em breve.</p>
-      <p class="mini">PDF pra ler no celular. Chega no seu e-mail na hora. Garantia de 7 dias.</p>
-    </div>
-    <div class="capa"><img src="img/capa.jpg" width="720" height="1021" alt="Capa do livro Depois da Traição, de César Augusto"></div>
+  <div class="c">
+    <h1>Reconstrua a confiança dela depois da traição<br>sem pedir perdão todo dia e sem esperar o tempo resolver</h1>
+    <p class="sub">Aprenda a reconstruir o homem que quebrou a confiança, pra ela ver a mudança em vez de ouvir mais uma promessa</p>
+    <p class="comece">Comece agora mesmo a reconstruir a confiança dela</p>
+    <p class="encerra">Essa oferta encerra em breve</p>
+    <p class="preco">DE <s>R$197,00</s> por <b>R$17,00</b> em até 2x de R$9,08</p>
+    <a class="cta" data-cta="hero" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Compre agora!</a>
   </div>
 </header>
 
-<section class="aprende">
-  <div class="e">
-    <h2>No livro você aprende</h2>
+<section class="bloco aprende">
+  <div class="c">
+    <h2>Garanta o seu e aprenda:</h2>
     <ul>
       <li>O erro número 1 do homem quando ela toca no assunto de novo</li>
       <li>Por que pedir perdão e prometer não traz a confiança de volta</li>
@@ -200,109 +136,63 @@ footer p+p{margin-top:8px}
       <li>Como desmontar o hábito da pornografia sem depender de força de vontade</li>
       <li>Os sinais de que a sua mudança é real, e os sinais de que ainda não é</li>
     </ul>
-    <a class="cta" data-cta="aprende" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Quero o livro por R$&nbsp;17</a>
   </div>
 </section>
 
-<section class="dentro">
-  <div class="w">
-    <h2>O que tem dentro</h2>
-    <p class="lead">São 5 partes e 37 capítulos curtos. Dá pra ler em uma noite.</p>
-    <div class="partes">
-      <div class="parte"><small>Parte 1</small><h3>A raiz: por que você traiu</h3><p>A traição é a fumaça. O incêndio começou muito antes. Aqui você entende de onde veio, sem transformar isso em desculpa.</p></div>
-      <div class="parte"><small>Parte 2</small><h3>A reconstrução do homem</h3><p>As três raízes que levam o homem a trair, a raiva que você desconta nela e o que é assumir 100% da responsabilidade.</p></div>
-      <div class="parte"><small>Parte 3</small><h3>A guerra contra a pornografia</h3><p>Pornografia é hábito construído por escolha, e hábito se desmonta. Gatilhos, ambiente e a decisão que vem antes de qualquer estratégia.</p></div>
-      <div class="parte"><small>Parte 4</small><h3>A restauração do casamento</h3><p>O que mais machuca ela é a mentira. Como ouvir sem se defender, abrir o jogo inteiro e voltar a ser um homem previsível.</p></div>
-      <div class="parte"><small>Parte 5</small><h3>A prova real</h3><p>Os sinais de que você ainda não mudou e os sinais de que mudou. Pra você se avaliar com honestidade, e pra ela avaliar também.</p></div>
-      <div class="parte"><small>No fim</small><h3>As três perguntas finais</h3><p>Três perguntas pra você responder sozinho, sobre quem você está sendo quando ninguém vê.</p></div>
-    </div>
+<section class="bloco prog">
+  <div class="c">
+    <h2>O que tem no livro</h2>
+    <img class="capa" src="img/capa.jpg" width="720" height="1021" alt="Capa do livro Depois da Traição, de César Augusto">
+    <div class="aula"><h3>Parte 1 - A raiz: por que você traiu</h3><p>A traição é a fumaça. O incêndio começou muito antes. Aqui você entende de onde veio, sem transformar isso em desculpa.</p></div>
+    <div class="aula"><h3>Parte 2 - A reconstrução do homem</h3><p>As três raízes que levam o homem a trair, a raiva que você desconta nela e o que é assumir 100% da responsabilidade.</p></div>
+    <div class="aula"><h3>Parte 3 - A guerra contra a pornografia</h3><p>Pornografia é hábito construído por escolha, e hábito se desmonta. Gatilhos, ambiente e a decisão que vem antes de qualquer estratégia.</p></div>
+    <div class="aula"><h3>Parte 4 - A restauração do casamento</h3><p>O que mais machuca ela é a mentira. Como ouvir sem se defender, abrir o jogo inteiro e voltar a ser um homem previsível.</p></div>
+    <div class="aula"><h3>Parte 5 - A prova real</h3><p>Os sinais de que você ainda não mudou e os sinais de que mudou. Pra você se avaliar com honestidade, e pra ela avaliar também.</p></div>
   </div>
 </section>
 
-<section class="prova">
-  <div class="w g">
-    <div>
-      <h2>O que uma leitora me mandou</h2>
-      <p>O livro fala com o homem. Mas muita esposa lê junto, pra entender o que aconteceu e pra saber o que cobrar.</p>
-      <p>Essa mensagem chegou no meu Instagram depois que ela terminou a leitura. O nome eu tirei.</p>
-    </div>
+<section class="bloco prova">
+  <div class="c">
+    <p>São 80 páginas, em capítulos curtos. Dá pra ler em uma noite e começar a agir diferente no dia seguinte. Veja a mensagem que eu recebi de uma leitora</p>
     <img src="img/dm.jpg" width="640" height="802" loading="lazy" alt="Mensagem de uma leitora: uma frase que você citou no livro é real: Ela não está te atacando. Ela está sangrando. Seu livro me trouxe muito mais clareza.">
   </div>
 </section>
 
-<section class="quem">
-  <div class="w g">
-    <div>
-      <h2>Pra quem funciona</h2>
-      <ul>
-        <li>Pro homem que traiu e quer reconstruir o casamento.</li>
-        <li>Pro homem que foi descoberto na pornografia e viu a confiança dela quebrar.</li>
-        <li>Pro homem que já se separou e não quer repetir no próximo relacionamento.</li>
-        <li>Pra esposa que quer entender o que aconteceu com ele e saber o que cobrar.</li>
-      </ul>
-    </div>
-    <div>
-      <h2>Pra quem não funciona</h2>
-      <ul>
-        <li>Pra quem procura uma técnica pra ela esquecer rápido.</li>
-        <li>Pra quem acha que a culpa foi do casamento, da rotina ou dela. A traição foi escolha de quem traiu, e é daí que o livro parte.</li>
-      </ul>
-    </div>
+<section class="bloco quem">
+  <div class="c">
+    <h2>Para quem funciona?</h2>
+    <div class="item"><h3>Para o homem que traiu e ela ficou</h3><p>Ela decidiu continuar, mas a casa não voltou ao normal. Ela pergunta de novo, confere o seu celular, chora do nada. Ficar casado e ter a confiança dela de volta são duas coisas diferentes, e a segunda depende do que você faz daqui pra frente.</p></div>
+    <div class="item"><h3>Para quem "já pediu perdão de todo jeito"</h3><p>Você pediu perdão, prometeu, deu presente, e ela continua sem acreditar. Promessa ela já ouviu. Falta ela ver, todo dia, um homem diferente daquele que traiu. O livro mostra por onde essa mudança começa.</p></div>
+    <div class="item"><h3>Para quem não quer esperar o tempo resolver</h3><p>O tempo sozinho não reconstrói nada, ele só passa. Enquanto você espera, ela segue sangrando e você segue se defendendo. Existe um caminho mais direto, e ele começa em você.</p></div>
+    <div class="item"><h3>Para a esposa que quer entender</h3><p>O livro fala com o homem que traiu. Mas tem esposa que lê pra entender o que aconteceu na cabeça dele e pra saber reconhecer uma mudança de verdade. No fim tem os sinais de que ele mudou e os sinais de que ainda não mudou.</p></div>
+    <a class="cta" data-cta="quem" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Esse livro é pra mim. Quero ler</a>
   </div>
 </section>
 
-<section class="autor">
-  <div class="w g">
+<section class="bloco num">
+  <div class="c">
+    <h2>Escrito a partir de mais de 1.000 atendimentos</h2>
+    <p>O que está no livro é o que eu vejo funcionar com os homens que eu atendo e com os mais de 800 alunos do Reconstrução Masculina.</p>
+    <a class="cta" data-cta="prova" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Garanta o seu já</a>
+  </div>
+</section>
+
+<section class="bloco bio">
+  <div class="c">
     <img src="img/cesar.webp" alt="César Augusto" loading="lazy">
-    <div>
-      <h2>Quem escreveu</h2>
-      <p>Eu sou César Augusto, psicanalista e terapeuta masculino. Atendo homens que traíram e querem reconstruir o casamento, e criei o Reconstrução Masculina, curso que já passou de 800 alunos.</p>
-      <p>Eu não passo a mão na cabeça de homem nenhum. E também não acredito que quem traiu está condenado a ser esse homem pra sempre. O livro parte desses dois pontos.</p>
-    </div>
-  </div>
-</section>
-
-<section class="oferta" id="oferta">
-  <div class="w g">
-    <img src="img/capa-p.jpg" width="360" height="511" loading="lazy" alt="Livro Depois da Traição">
-    <div>
-      <h2>Depois da Traição</h2>
-      <p class="st">O que precisa morrer em você para o seu casamento viver</p>
-      <ul>
-        <li>Livro digital em PDF, 80 páginas, pra ler no celular</li>
-        <li>Acesso na hora, pelo e-mail que você colocar na compra</li>
-        <li>Garantia de 7 dias: não serviu, você pede o dinheiro de volta pela Hotmart</li>
-      </ul>
-      <p class="ancora">De <s>R$&nbsp;197</s> por</p>
-      <p class="preco">R$&nbsp;17<small>pagamento único</small></p>
-      <p class="encerra">Essa oferta encerra em breve.</p>
-      <a class="cta" data-cta="oferta" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Quero ler hoje</a>
-      <p class="mini">Pagamento seguro pela Hotmart. Pix ou cartão.</p>
-    </div>
-  </div>
-</section>
-
-<section class="faq">
-  <div class="e">
-    <h2>Perguntas que me fazem</h2>
-    <details><summary>Como eu recebo o livro?</summary><p>Assim que o pagamento é aprovado, a Hotmart manda o acesso pro seu e-mail. É um PDF. Você lê no celular, no computador ou imprime.</p></details>
-            <details><summary>Isso substitui terapia?</summary><p>Não. É leitura. Te dá clareza e direção, mas não substitui acompanhamento psicológico.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias pra pedir o reembolso direto na Hotmart. Sem precisar me explicar nada.</p></details>
-    <details><summary>Qual a diferença pro Reconstrução Masculina?</summary><p>O livro é o mapa. O Reconstrução Masculina é o curso em que eu te levo pelo caminho, passo a passo, com aulas e exercícios. Dá pra começar pelo livro.</p></details>
+    <h2>César Augusto</h2>
+    <p>Eu sou César Augusto, psicanalista e terapeuta masculino. Atendo homens que traíram e querem reconstruir o casamento, e criei o Reconstrução Masculina, curso que já passou de 800 alunos.</p>
+    <p>Eu não passo a mão na cabeça de homem nenhum. E também não acredito que quem traiu está condenado a ser esse homem pra sempre. O livro parte desses dois pontos.</p>
+    <a class="cta" data-cta="bio" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Preciso ler isso hoje</a>
   </div>
 </section>
 
 <footer>
-  <div class="w">
+  <div class="c">
     <p>© 2027 César Augusto. Todos os direitos reservados.</p>
     <p><a href="/termos.html">Termos de uso</a><a href="/privacidade.html">Privacidade</a></p>
   </div>
 </footer>
-
-<div class="barra" id="barra">
-  <b>R$&nbsp;17<small>de <s>R$&nbsp;197</s>. Encerra em breve</small></b>
-  <a class="cta" data-cta="barra" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Quero o livro</a>
-</div>
 
 <script>
 (function(){
@@ -319,9 +209,6 @@ footer p+p{margin-top:8px}
     }catch(e){}
     a.addEventListener('click',function(){try{fbq('track','InitiateCheckout',{content_name:'Livro Depois da Traicao',value:17,currency:'BRL'});gtag('event','begin_checkout',{value:17,currency:'BRL'});}catch(e){}});
   });
-  var b=document.getElementById('barra'),o=document.getElementById('oferta');
-  function v(){var y=window.scrollY||0,r=o.getBoundingClientRect();b.classList.toggle('on',y>560&&!(r.top<window.innerHeight&&r.bottom>0));}
-  window.addEventListener('scroll',v,{passive:true});v();
 })();
 </script>
 </body>
