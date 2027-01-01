@@ -78,11 +78,20 @@ footer p+p{margin-top:8px}
 .topo b{color:var(--tinta);font-weight:700}
 .hero{padding:26px 0 78px}
 .hero .g{display:grid;grid-template-columns:1.12fr .88fr;gap:58px;align-items:center}
-.hero h1{font-size:clamp(58px,9.2vw,124px);line-height:.94}
-.hero h1 span{display:block}
-.hero .sub{font-size:20px;line-height:1.55;margin:28px 0 30px;max-width:520px}
+.hero h1{font-size:clamp(38px,5.1vw,66px);line-height:1.12}
+.hero .sub{font-size:23px;line-height:1.38;margin:24px 0 18px;max-width:540px;color:var(--rasgo);font-weight:700}
+.hero .linha{font-size:18.5px;margin:0 0 26px;max-width:520px}
 .capa{position:relative;justify-self:center;width:min(100%,400px)}
 .capa img{width:100%;box-shadow:0 2px 2px rgba(21,19,15,.18),0 26px 50px -18px rgba(21,19,15,.5);border-radius:2px}
+.aprende{background:var(--areia)}
+.aprende ul{list-style:none;border-top:2px solid var(--tinta);margin-bottom:34px}
+.aprende li{padding:19px 0 19px 44px;border-bottom:1px solid var(--linha);font-size:20px;line-height:1.4;font-weight:600;position:relative}
+.aprende li::before{content:"";position:absolute;left:4px;top:27px;width:22px;height:11px;border-left:4px solid var(--verde);border-bottom:4px solid var(--verde);transform:rotate(-45deg)}
+.quem{background:var(--areia)}
+.quem .g{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.quem h2{font-size:clamp(30px,4vw,42px)}
+.quem ul{list-style:none;border-top:2px solid var(--tinta)}
+.quem li{padding:16px 0;border-bottom:1px solid var(--linha);font-size:18px}
 .cenas{background:var(--areia)}
 .cenas ul{list-style:none;border-top:1px solid var(--linha)}
 .cenas li{padding:20px 0;border-bottom:1px solid var(--linha);font-size:19.5px;line-height:1.5}
@@ -105,7 +114,7 @@ footer p+p{margin-top:8px}
 .prova .g{display:grid;grid-template-columns:1fr 380px;gap:56px;align-items:center}
 .prova img{border-radius:14px;box-shadow:0 18px 40px -20px rgba(21,19,15,.45)}
 .prova p{font-size:19.5px}
-.autor{padding-top:0}
+.autor{padding-top:84px}
 .autor .g{display:grid;grid-template-columns:280px 1fr;gap:52px;align-items:center}
 .autor img{border-radius:3px;aspect-ratio:4/5;object-fit:cover;width:100%}
 .oferta{background:var(--verde);color:#F5F1E4}
@@ -136,7 +145,12 @@ footer p+p{margin-top:8px}
 @media (max-width:860px){
   .hero{padding:8px 0 56px}
   .hero .g{grid-template-columns:1fr;gap:34px}
-  .hero .sub{font-size:18.5px;margin:20px 0 24px}
+  .hero .sub{font-size:20px;margin:18px 0 14px}
+  .hero .linha{font-size:17.5px;margin-bottom:22px}
+  .aprende .cta{display:block;text-align:center}
+  .aprende li{font-size:18.5px}
+  .quem .g{grid-template-columns:1fr;gap:44px}
+  .autor{padding-top:60px}
   .hero .cta{display:block;text-align:center;font-size:18px;padding:18px 14px}
   .capa{width:min(78%,320px)}
   .tese{padding:50px 0 60px}
@@ -157,71 +171,74 @@ footer p+p{margin-top:8px}
 <header class="hero">
   <div class="w g">
     <div>
-      <h1><span>Você traiu.</span><span>Ela ficou.</span><span>E agora?</span></h1>
-      <p class="sub">Pedir perdão você já pediu. Prometer, já prometeu. E ela continua voltando no assunto, porque ainda não viu o que mudou em você. Esse livro te mostra o que precisa mudar e por onde começar.</p>
+      <h1>Reconstrua a confiança dela depois da traição, sem pedir perdão todo dia e sem esperar o tempo resolver</h1>
+      <p class="sub">Aprenda a reconstruir o homem que quebrou a confiança, pra ela ver a mudança em vez de ouvir mais uma promessa.</p>
+      <p class="linha">Comece hoje. É um livro direto, de 80 páginas, escrito por psicanalista.</p>
       <a class="cta" data-cta="hero" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Quero o livro por R$&nbsp;17</a>
-      <p class="mini">PDF com 80 páginas. Chega no seu e-mail na hora. Garantia de 7 dias.</p>
+      <p class="mini">PDF pra ler no celular. Chega no seu e-mail na hora. Garantia de 7 dias.</p>
     </div>
     <div class="capa"><img src="img/capa.jpg" width="720" height="1021" alt="Capa do livro Depois da Traição, de César Augusto"></div>
   </div>
 </header>
 
-<section class="cenas">
+<section class="aprende">
   <div class="e">
-    <h2>Se alguma dessas cenas é a sua casa</h2>
+    <h2>No livro você aprende</h2>
     <ul>
-      <li>Ela toca no assunto de novo e você se irrita, se defende ou sai do cômodo.</li>
-      <li>Você jura que mudou, mas até hoje não sabe responder por que fez.</li>
-      <li>Você cortou contato com a outra e continua na pornografia, escondido.</li>
-      <li>Você faz tudo que ela pede por medo de perder, e no fundo sabe que medo não sustenta mudança nenhuma.</li>
-      <li>Você quer que ela supere logo, pra você parar de se sentir o pior homem do mundo.</li>
+      <li>O erro número 1 do homem quando ela toca no assunto de novo</li>
+      <li>Por que pedir perdão e prometer não traz a confiança de volta</li>
+      <li>As três raízes que levam um homem a trair, e como tratar a sua</li>
+      <li>Como desmontar o hábito da pornografia sem depender de força de vontade</li>
+      <li>Os sinais de que a sua mudança é real, e os sinais de que ainda não é</li>
     </ul>
-    <p class="fecho">Flores, viagem e mais um pedido de desculpa não resolvem nada disso. <strong>O que quebrou a confiança dela foi o homem que você estava sendo.</strong> É esse homem que precisa ser reconstruído, e o trabalho é seu.</p>
-  </div>
-</section>
-
-<svg class="costura" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 C90 6 170 20 260 12 S430 7 520 14 700 19 790 11 980 8 1070 15 1160 12 1200 13" fill="none" stroke="#A3151D" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
-<section class="tese">
-  <div class="w">
-    <p class="d">Quem trai é um homem fraco.</p>
-    <p>Eu falo isso no meu Instagram e incomoda muita gente. Mas é diagnóstico. Fraqueza de identidade: um homem que nunca se construiu por dentro e passou a vida tapando o buraco com validação, tela e mentira.</p>
-    <p>A traição foi escolha sua. E identidade se constrói. Esse livro é o mapa desse trabalho, escrito a partir do que eu vejo todo dia no consultório com homens que traíram e decidiram reconstruir.</p>
+    <a class="cta" data-cta="aprende" href="https://pay.hotmart.com/S109342113T?off=swx7ev9k&checkoutMode=10">Quero o livro por R$&nbsp;17</a>
   </div>
 </section>
 
 <section class="dentro">
   <div class="w">
     <h2>O que tem dentro</h2>
-    <p class="lead">São 5 partes e 37 capítulos curtos, em 80 páginas. Dá pra ler em uma noite. Eu recomendo ler devagar e voltar nos capítulos que doerem mais.</p>
+    <p class="lead">São 5 partes e 37 capítulos curtos. Dá pra ler em uma noite.</p>
     <div class="partes">
       <div class="parte"><small>Parte 1</small><h3>A raiz: por que você traiu</h3><p>A traição é a fumaça. O incêndio começou muito antes. Aqui você entende de onde veio, sem transformar isso em desculpa.</p></div>
       <div class="parte"><small>Parte 2</small><h3>A reconstrução do homem</h3><p>As três raízes que levam o homem a trair, a raiva que você desconta nela e o que é assumir 100% da responsabilidade.</p></div>
       <div class="parte"><small>Parte 3</small><h3>A guerra contra a pornografia</h3><p>Pornografia é hábito construído por escolha, e hábito se desmonta. Gatilhos, ambiente e a decisão que vem antes de qualquer estratégia.</p></div>
       <div class="parte"><small>Parte 4</small><h3>A restauração do casamento</h3><p>O que mais machuca ela é a mentira. Como ouvir sem se defender, abrir o jogo inteiro e voltar a ser um homem previsível.</p></div>
       <div class="parte"><small>Parte 5</small><h3>A prova real</h3><p>Os sinais de que você ainda não mudou e os sinais de que mudou. Pra você se avaliar com honestidade, e pra ela avaliar também.</p></div>
-      <div class="parte"><small>No fim</small><h3>As três perguntas finais</h3><p>Três perguntas pra você responder sozinho, sem plateia, sobre quem você está sendo quando ninguém vê.</p></div>
+      <div class="parte"><small>No fim</small><h3>As três perguntas finais</h3><p>Três perguntas pra você responder sozinho, sobre quem você está sendo quando ninguém vê.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="trechos">
-  <div class="e">
-    <h2>Três frases do livro</h2>
-    <p class="lead">Pra você sentir o tom antes de comprar.</p>
-    <blockquote>Ela não está te atacando. Ela está sangrando.<cite>Capítulo 28</cite></blockquote>
-    <blockquote>Cada dia coerente é uma prova. Cada promessa cumprida é outra.<cite>Capítulo 29, Confiança é previsão</cite></blockquote>
-    <blockquote>Medo não gera transformação. Quando o medo passar, você volta.<cite>Capítulo 34, Sinais de que você ainda não se curou</cite></blockquote>
   </div>
 </section>
 
 <section class="prova">
   <div class="w g">
     <div>
-      <h2>Uma esposa leu e me mandou isso</h2>
+      <h2>O que uma leitora me mandou</h2>
       <p>O livro fala com o homem. Mas muita esposa lê junto, pra entender o que aconteceu e pra saber o que cobrar.</p>
       <p>Essa mensagem chegou no meu Instagram depois que ela terminou a leitura. O nome eu tirei.</p>
     </div>
     <img src="img/dm.jpg" width="640" height="802" loading="lazy" alt="Mensagem de uma leitora: uma frase que você citou no livro é real: Ela não está te atacando. Ela está sangrando. Seu livro me trouxe muito mais clareza.">
+  </div>
+</section>
+
+<section class="quem">
+  <div class="w g">
+    <div>
+      <h2>Pra quem funciona</h2>
+      <ul>
+        <li>Pro homem que traiu e quer reconstruir o casamento.</li>
+        <li>Pro homem que foi descoberto na pornografia e viu a confiança dela quebrar.</li>
+        <li>Pro homem que já se separou e não quer repetir no próximo relacionamento.</li>
+        <li>Pra esposa que quer entender o que aconteceu com ele e saber o que cobrar.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Pra quem não funciona</h2>
+      <ul>
+        <li>Pra quem procura uma técnica pra ela esquecer rápido.</li>
+        <li>Pra quem acha que a culpa foi do casamento, da rotina ou dela. A traição foi escolha de quem traiu, e é daí que o livro parte.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -258,9 +275,7 @@ footer p+p{margin-top:8px}
   <div class="e">
     <h2>Perguntas que me fazem</h2>
     <details><summary>Como eu recebo o livro?</summary><p>Assim que o pagamento é aprovado, a Hotmart manda o acesso pro seu e-mail. É um PDF. Você lê no celular, no computador ou imprime.</p></details>
-    <details><summary>Ela já pediu o divórcio. Ainda serve?</summary><p>Serve. O trabalho do livro é no homem. Com ela do lado ou não, o homem que traiu precisa se reconstruir, senão repete no próximo relacionamento.</p></details>
-    <details><summary>Minha esposa pode ler?</summary><p>Pode. O livro fala com o homem, mas ajuda ela a entender o que aconteceu e a avaliar se a mudança é de verdade. A parte 5 foi escrita pensando nos dois.</p></details>
-    <details><summary>Isso substitui terapia?</summary><p>Não. É leitura. Te dá clareza e direção, mas não substitui acompanhamento psicológico.</p></details>
+            <details><summary>Isso substitui terapia?</summary><p>Não. É leitura. Te dá clareza e direção, mas não substitui acompanhamento psicológico.</p></details>
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias pra pedir o reembolso direto na Hotmart. Sem precisar me explicar nada.</p></details>
     <details><summary>Qual a diferença pro Reconstrução Masculina?</summary><p>O livro é o mapa. O Reconstrução Masculina é o curso em que eu te levo pelo caminho, passo a passo, com aulas e exercícios. Dá pra começar pelo livro.</p></details>
   </div>
